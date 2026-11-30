@@ -315,7 +315,7 @@ function pinIcon(n,on){return L.divIcon({className:"",html:`<div class="pin${on?
 function moverIcon(m){return L.divIcon({className:"",html:`<div class="mover">${MODE[m].icon}</div>`,iconSize:[34,34],iconAnchor:[17,17]});}
 
 function render(i){
-  stop(); day=i; layer.clearLayers(); prepDay(i);
+  stop(); day=i; {const p=document.getElementById("play");if(p)p.disabled=false;} layer.clearLayers(); prepDay(i);
   document.querySelectorAll(".tab").forEach((t,k)=>t.setAttribute("aria-selected",k===i));
   const st=DAYS[i].stops;
   // 흐린 전체 경로 미리보기
@@ -420,8 +420,66 @@ document.getElementById("share").onclick=async()=>{
   catch(e){prompt("이 링크를 복사해서 카톡에 붙여넣으세요",url);}
   setTimeout(()=>b.textContent="카톡으로 공유",2500);
 };
+
+// ---------- 맛집·디저트 탭 (구글 지도 평점·리뷰 수, 2026-11-30 기준) ----------
+const FOOD_CATS=[["all","전체"],["parfait","🍨 시메파르페"],["sweet","🍦 아이스·케이크"],["lamb","🐑 징기스칸"],["ramen","🍜 라멘"],["curry","🍛 스프카레"],["sea","🍣 해산물"]];
+const FOOD=[
+ ["parfait","파르페테리아 팔",[43.05628,141.35594],4.5,2196,"2,000~3,000엔","18:00~24:00","시메파르페 대표 · 줄이 길어 일찍 가기","7369372383325116441"],
+ ["parfait","파르페테리아 미르",[43.05685,141.35074],4.5,1145,"2,000~3,000엔","18:00~24:00","팔의 자매점 · 대기가 조금 짧은 편",'15000722849136469454'],
+ ["parfait","파르페숍 나나카마도",[43.05556,141.35038],4.3,1099,"2,000~3,000엔","18:00~24:00","스스키노 시메파르페","10941545784007158437"],
+ ["parfait","파르페 커피 술 사토",[43.05920,141.35538],4.2,1982,"2,000~3,000엔","13:00~24:00","낮에도 파르페 가능","8707131628208472856"],
+ ["sweet","유키지루시 팔러 본점",[43.06390,141.35268],4.1,2212,"1,000~2,000엔","10:00~19:00","1961년 창업 우유 아이스크림 · 파르페","13476043490693863429"],
+ ["sweet","크리미아 (타누키코지)",[43.05715,141.35121],4.5,486,"약 500엔","13:00~21:00","쿠키콘 소프트크림","9351396121274720782"],
+ ["sweet","이모테리아 젤라보",[43.05816,141.35748],4.9,693,"약 500~800엔","10:00~19:00","고구마 젤라토","11104835306518631649"],
+ ["sweet","교쿠스이엔 (말차 소프트)",[43.05999,141.35831],4.7,656,"약 500엔","08:00~18:00","니조시장 근처 녹차 가게","11264636030417427761"],
+ ["sweet","키노토야 베이크 폴타운점",[43.05756,141.35288],4.6,1271,"약 300엔~","10:00~21:00","갓 구운 치즈타르트 · 오도리 지하상가","16236524850216778594"],
+ ["sweet","키노토야 오도리공원점",[43.06142,141.35229],4.2,1368,"1,000~2,000엔","10:00~20:00","앉아서 먹는 카페 · 소프트·파르페","364283731916036687"],
+ ["sweet","d:matcha Kyoto 삿포로",[43.06374,141.35303],4.9,688,"1,000~2,000엔","09:00~21:00","말차 디저트","4227855689059929385"],
+ ["sweet","Milk & Parfait White Cosy",[43.06801,141.35042],4.2,1337,"1,000~2,000엔","10:00~20:00","삿포로역 스텔라플레이스 B1 · 귀국 전 들르기 좋음","2024411445469289271"],
+ ["lamb","마사진 스스키노 본점",[43.05565,141.35130],4.8,4268,"3,000~7,000엔","17:00~23:00","징기스칸 인기 1순위","15317759984079921025"],
+ ["lamb","아라타나루 본즈 (생양고기)",[43.05491,141.35285],4.9,2952,"3,000~7,000엔","17:00~24:00","생양고기 징기스칸 · 저녁만","14192855097112373317"],
+ ["lamb","ori成 징기스칸",[43.05830,141.35390],4.9,1565,"3,000~6,000엔","11:30~15:00, 17:00~23:00","점심도 가능","15631094352562513161"],
+ ["ramen","라멘 하루카",[43.05495,141.35430],4.8,4950,"1,000~2,000엔","11:00~15:00, 17:00~23:00","스스키노 라멘","18191763978182280290"],
+ ["ramen","데시카가 라멘",[43.05470,141.35450],4.6,3664,"1,000~2,000엔","11:00~15:30, 16:30~01:00","늦게까지 영업","12372647347263809835"],
+ ["ramen","에비소바 이치겐",[43.05127,141.34547],4.3,6476,"1,000~2,000엔","11:00~03:00","새우 육수 라멘 · 새벽까지","133821498680476131"],
+ ["ramen","겐텐 소노2",[43.05814,141.35408],4.7,3701,"1,000~2,000엔","07:30~15:00, 17:00~22:00","아침 라멘 가능","1602861729186159085"],
+ ["curry","오쿠시바쇼텐",[43.05882,141.34994],4.8,7682,"1,000~2,000엔","11:00~15:00, 17:00~20:30","새우 육수 스프카레","4555561406331736458"],
+ ["curry","오쿠시바 에키마에 소세이지",[43.06679,141.35434],4.6,7015,"2,000~3,000엔","11:00~15:00, 17:00~21:00","삿포로역 근처","15253944211594759480"],
+ ["curry","스프카레 킹 센트럴점",[43.05808,141.35356],4.5,2335,"1,000~2,000엔","11:30~15:30, 17:30~21:30","타누키코지 근처","11288501125129571132"],
+ ["sea","스시돈부리 (카이센동)",[43.05683,141.35020],4.7,3087,"2,000~4,000엔","11:30~22:00","타누키코지 쪽 카이센동","13528287860081912187"],
+ ["sea","돈베이 (니조시장)",[43.05867,141.35930],4.5,1544,"2,000~4,000엔","07:00~20:00","아침 카이센동","13429710081302807996"],
+ ["sea","데메킨 (니조시장)",[43.05809,141.35829],4.6,1756,"2,000~6,000엔","07:00~22:00","니조시장 해산물","1203700016887255342"],
+ ["sea","카츠잇센 (초밥)",[43.05615,141.35082],4.2,2692,"2,000~5,000엔","12:00~15:00, 16:30~23:00","스스키노 초밥","10649156200873932661"]];
+const FOOD_IC={parfait:"🍨",sweet:"🍦",lamb:"🐑",ramen:"🍜",curry:"🍛",sea:"🍣"};
+let foodCat="all";
+function renderFood(cat){
+  stop(); foodCat=cat||foodCat; layer.clearLayers();
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.id==="foodTab"));
+  const items=FOOD.filter(x=>foodCat==="all"||x[0]===foodCat);
+  L.marker(HOTEL,{icon:L.divIcon({className:"",html:'<div class="pin on">🏨</div>',iconSize:[26,26],iconAnchor:[13,13]}),zIndexOffset:200}).bindPopup("<b>🏨 숙소</b>").addTo(layer);
+  const mk=items.map(x=>L.marker(x[2],{icon:L.divIcon({className:"",html:`<div class="altpin" style="width:30px;height:30px;font-size:16px;background:var(--panel)">${FOOD_IC[x[0]]}</div>`,iconSize:[30,30],iconAnchor:[15,15]}),zIndexOffset:100})
+    .bindPopup(`<b>${FOOD_IC[x[0]]} ${x[1]}</b><br>★ ${x[3]} (${x[4].toLocaleString()}) · ${x[5]}<br>${x[6]} (목 기준)<br>${x[7]}<br><a href="https://maps.google.com/?cid=${x[8]}" target="_blank" rel="noopener">구글 지도에서 보기</a>`).addTo(layer));
+  map.fitBounds(L.latLngBounds(items.map(x=>x[2]).concat([HOTEL])).pad(.12));
+  document.getElementById("sStops").textContent=items.length+"곳";
+  document.getElementById("sWalk").textContent="숙소 근처";
+  document.getElementById("sWalkMin").textContent="대부분 15분 안";
+  const list=document.getElementById("list"); list.innerHTML="";
+  const chips=document.createElement("div"); chips.className="tabs"; chips.style.margin="4px 0 8px";
+  FOOD_CATS.forEach(([k,n])=>{const b=document.createElement("button");b.className="tab";b.textContent=n;b.setAttribute("aria-pressed",k===foodCat);
+    if(k===foodCat){b.style.background="var(--accent)";b.style.color="#fff";b.style.borderColor="var(--accent)"}b.onclick=()=>renderFood(k);chips.appendChild(b)});
+  list.appendChild(chips);
+  items.forEach((x,k)=>{const el=document.createElement("div");el.className="stop";el.tabIndex=0;
+    el.innerHTML=`<div class="num" style="font-size:15px">${FOOD_IC[x[0]]}</div><div><h3>${x[1]}</h3><div class="meta">★ ${x[3]} (${x[4].toLocaleString()}) · ${x[5]} · ${x[6]}</div><p>${x[7]}</p></div>`;
+    const go=()=>{map.flyTo(x[2],16,{duration:.8});mk[k].openPopup();if(innerWidth<=820)window.scrollTo({top:0,behavior:"smooth"})};
+    el.onclick=go;el.onkeydown=e=>{if(e.key==="Enter")go()};list.appendChild(el)});
+  const note=document.createElement("div");note.className="note";
+  note.textContent="구글 지도 평점·리뷰 수와 목요일 영업시간 기준(2026-11-30). 시메파르페·징기스칸 집은 저녁에 줄이 길어요. 롯카테이·르타오·다루마·스미레·케야키·가라쿠·스아게+·하나마루는 Day 탭 동선에 있어요.";
+  list.appendChild(note);
+  document.getElementById("play").disabled=true;
+}
+{const b=document.createElement("button");b.className="tab";b.id="foodTab";b.setAttribute("role","tab");b.innerHTML=`🍰 맛집·디저트<small>${FOOD.length}곳</small>`;b.onclick=()=>{renderFood();history.replaceState(null,"","#food")};tabs.appendChild(b);}
 let initial=0; const h=location.hash.match(/^#day([1-4])$/); if(h) initial=+h[1]-1;
-render(initial);
+if(location.hash==="#food")renderFood(); else render(initial);
 };
 </script>
 <script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAA9EFrNWCj6KPlz1Rna_ab950MeYht1uo&callback=__gl&loading=async&language=ko&region=JP"></script>
