@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>삿포로 교통 가이드</title>
+<meta name="description" content="신치토세 공항 → 삿포로 → 오타루 JR, 노보리베츠 버스투어 요금·타는 곳·발권·결제·이용 방법">
+<meta property="og:type" content="website">
+<meta property="og:title" content="삿포로 교통 가이드 · 12.3–12.6">
+<meta property="og:description" content="공항→삿포로 1,230엔 · 삿포로→오타루 800엔 · 노보리베츠 투어 · 결제 방법">
+<meta property="og:image" content="https://kkhgold.github.io/sapporo-food-tour/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* 레이아웃: 요약 카드 → 구간별 카드(요금·타는 곳·발권·결제·순서) → 투어 비교 → 결제 정리. 폰 세로 흐름 */
+:root{--bg:#eef3f7;--card:#fff;--fg:#14202c;--muted:#5a6b7b;--line:#d6e0e8;--accent:#c2410c;--ok:#15803d;--warn:#b45309;--snow:#e3edf5;--ink:#1e3a5f;--jr:#2f8f3a;--tour:#7c3aed;
+ --display:"Do Hyeon","Noto Sans KR",system-ui,sans-serif;--body:"Noto Sans KR",system-ui,-apple-system,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d141b;--card:#151e28;--fg:#e6edf3;--muted:#93a3b3;--line:#283543;--accent:#fb923c;--ok:#4ade80;--warn:#fbbf24;--snow:#1b2733;--ink:#bcd3ea;--jr:#5cc46a;--tour:#a78bfa;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d141b;--card:#151e28;--fg:#e6edf3;--muted:#93a3b3;--line:#283543;--accent:#fb923c;--ok:#4ade80;--warn:#fbbf24;--snow:#1b2733;--ink:#bcd3ea;--jr:#5cc46a;--tour:#a78bfa;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;word-break:keep-all;background:var(--bg);color:var(--fg);font:15px/1.6 var(--body);padding:0 max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+.wrap{max-width:760px;margin:0 auto;display:grid;gap:22px}
+header{padding-top:28px;display:grid;gap:6px}
+.eyebrow{font:600 12px var(--mono);letter-spacing:.1em;color:var(--accent)}
+h1{font:400 clamp(30px,8vw,42px)/1.1 var(--display);margin:0;color:var(--ink);text-wrap:balance}
+h2{font:400 24px/1.2 var(--display);margin:0;color:var(--ink)}
+h3{font-size:15px;margin:0}
+.lede{margin:0;color:var(--muted)}
+nav.toc{display:flex;gap:8px;flex-wrap:wrap}
+nav.toc a{font-size:13px;padding:6px 12px;border-radius:20px;background:var(--card);border:1px solid var(--line);color:var(--fg);text-decoration:none}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.sum .c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:2px}
+.sum .c span{font-size:12px;color:var(--muted)}
+.sum .c b{font:600 22px var(--mono);color:var(--accent)}
+.sum .c small{font-size:12px;color:var(--muted)}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;display:grid;gap:14px;scroll-margin-top:12px}
+.tag{display:inline-block;font:600 11px var(--mono);color:#fff;background:var(--jr);border-radius:5px;padding:2px 7px;margin-right:6px;vertical-align:3px}
+.tag.t{background:var(--tour)}
+dl{margin:0;display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px 12px}
+dt{font-size:13px;color:var(--muted);font-weight:500;padding-top:1px}
+dd{margin:0}
+dd b{color:var(--accent);font-family:var(--mono)}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:8px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start}
+ol.steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--snow);color:var(--ink);font:600 13px/26px var(--mono);text-align:center}
+.note{font-size:13px;background:var(--snow);border-radius:10px;padding:10px 12px}
+.warn{font-size:13px;border-left:3px solid var(--warn);padding:4px 0 4px 10px;color:var(--fg)}
+.pay{display:flex;gap:6px;flex-wrap:wrap}
+.pay span{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.pay .y{border-color:var(--ok);color:var(--ok)}.pay .n{color:var(--muted);text-decoration:line-through}
+.tours{display:grid;gap:12px}
+.tour{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px}
+.tour .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.tour .pr{font:600 20px var(--mono);color:var(--accent)}
+.tour a.btn{justify-self:start;font-size:14px;font-weight:700;padding:8px 14px;border-radius:10px;background:var(--tour);color:#fff;text-decoration:none}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:500;background:var(--snow)}
+tr:last-child td{border-bottom:0}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--muted)}
+a{color:var(--ink)}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.foot{font-size:12px;color:var(--muted);display:grid;gap:4px}.foot p{margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">삿포로 2026.12.3(목) – 12.6(일)</div>
+  <h1>공항 · 삿포로 · 오타루 · 노보리베츠 교통</h1>
+  <p class="lede">구간마다 요금, 타는 곳, 표 사는 곳, 결제 방법, 타는 순서를 정리했어요. 요금은 어른 1명 편도 기준이에요.</p>
+  <nav class="toc" aria-label="바로가기"><a href="#air">공항 → 삿포로</a><a href="#otaru">삿포로 → 오타루</a><a href="#nobo">노보리베츠 투어</a><a href="#pay">결제 정리</a></nav>
+</header>
+
+<div class="sum">
+  <div class="c"><span>신치토세 공항 → 삿포로</span><b>1,230엔</b><small>JR 쾌속 에어포트 · 약 37분</small></div>
+  <div class="c"><span>삿포로 → 오타루</span><b>800엔</b><small>JR · 약 32~48분</small></div>
+  <div class="c"><span>공항 → 오타루 직통</span><b>2,040엔</b><small>오타루행 에어포트 · 약 73분</small></div>
+  <div class="c"><span>노보리베츠 당일 버스투어</span><b>5.3만 원~</b><small>한국어 가이드 · 약 10시간</small></div>
+</div>
+
+<section class="card" id="air">
+  <h2><span class="tag">JR</span>신치토세 공항 → 삿포로역</h2>
+  <dl>
+    <dt>열차</dt><dd>쾌속 에어포트(快速エアポート) · 낮에는 시간당 6대, 공항에서 약 10분마다 출발</dd>
+    <dt>요금</dt><dd><b>1,230엔</b> (자유석) · 4호차 지정석 u시트는 <b>+1,000엔</b> (인터넷 티켓리스 800엔)</dd>
+    <dt>시간</dt><dd>쾌속 약 37분 · 특별쾌속 약 33~36분 · 구간쾌속 약 43분</dd>
+    <dt>타는 곳</dt><dd>공항 터미널 <b>지하 1층</b> JR 신치토세공항역(新千歳空港駅). 국내선 2층 센터플라자에서 에스컬레이터로 내려가요. <b>국제선 도착</b>이면 연결 통로로 국내선 터미널까지 걸어간 뒤 같은 길로 가요(10분 남짓).</dd>
+    <dt>표 사는 곳</dt><dd>역 개찰구 앞 <b>자동발매기</b>(자유석) · <b>지정석 발매기</b> · <b>미도리노마도구치</b>(초록색 JR 창구, u시트·카드 결제)</dd>
+    <dt>결제</dt><dd><div class="pay"><span class="y">교통카드(Suica·Kitaca 등)</span><span class="y">현금</span><span class="y">신용카드 (지정석 발매기·창구만)</span><span class="n">QR결제</span></div></dd>
+  </dl>
+  <h3>이용 순서</h3>
+  <ol class="steps">
+    <li><span>입국 후 <b>"JR線 / Train"</b> 표지를 따라 지하 1층 역으로 내려가요.</span></li>
+    <li><span><b>교통카드가 있으면</b> 바로 개찰구에 찍고 들어가요. 없으면 자동발매기에서 <b>"札幌 1,230"</b>을 누르고 <b>현금</b>으로 사요(자동발매기는 현금만 돼요).</span></li>
+    <li><span>카드로 결제하거나 u시트를 사려면 지정석 발매기나 미도리노마도구치로 가요. u시트는 표 1장(승차권)과 지정석권이 따로 나와요.</span></li>
+    <li><span>승강장에서 <b>札幌·小樽 方面</b> 열차를 타요. 자유석은 1~3·5~6호차, u시트는 <b>4호차</b>예요.</span></li>
+    <li><span>삿포로역에서 내려서 표는 개찰구에 넣고(종이표) 나가요. 교통카드는 찍고 나가면 1,230엔이 빠져요.</span></li>
+  </ol>
+  <p class="warn">짐이 많거나 줄이 길면 u시트(4호차) 지정석이 편해요. 겨울 성수기엔 자유석이 꽉 찰 수 있어요.</p>
+</section>
+
+<section class="card" id="otaru">
+  <h2><span class="tag">JR</span>삿포로역 → 오타루역</h2>
+  <dl>
+    <dt>요금</dt><dd><b>800엔</b> (2025년 4월 750엔→800엔 인상) · 교통카드도 800엔</dd>
+    <dt>시간</dt><dd>쾌속 에어포트 약 32~34분 · 보통열차 약 48분</dd>
+    <dt>타는 곳</dt><dd>JR 삿포로역 안 전광판에서 <b>小樽 (오타루)행</b> 열차와 승강장 번호를 확인해요. 쾌속 에어포트 오타루행이나 보통열차(函館本線) 둘 다 돼요.</dd>
+    <dt>표 사는 곳</dt><dd>삿포로역 자동발매기 · 지정석 발매기 · 미도리노마도구치 (결제 방법은 공항역과 같아요)</dd>
+    <dt>결제</dt><dd><div class="pay"><span class="y">교통카드</span><span class="y">현금</span><span class="y">신용카드 (지정석 발매기·창구)</span></div></dd>
+  </dl>
+  <h3>이용 순서</h3>
+  <ol class="steps">
+    <li><span>교통카드를 찍고 들어가거나, 발매기에서 <b>"小樽 800"</b> 표를 사요.</span></li>
+    <li><span>행선지가 <b>小樽</b>인 열차를 타요. <b>手稲(데이네)·ほしみ(호시미)행은 오타루까지 안 가요.</b></span></li>
+    <li><span>오타루역에서 오타루 운하까지는 걸어서 약 8분이에요.</span></li>
+  </ol>
+  <div class="note"><b>공항에서 오타루로 바로 갈 때:</b> 오타루행 에어포트를 타면 갈아타지 않고 약 73분, <b>2,040엔</b>이에요. 오타루행이 아니면 삿포로에서 내려 오타루행으로 갈아타요(요금은 같아요). 중간에 개찰구 밖으로 나가면 표를 새로 사야 해요.</div>
+</section>
+
+<section class="card" id="nobo">
+  <h2><span class="tag t">TOUR</span>노보리베츠 버스투어 (삿포로 출발 당일치기)</h2>
+  <p class="lede" style="margin:0">투어는 모두 <b>미리 인터넷으로 예약·결제</b>해요. 현장 결제는 안 돼요. 식사와 입장료는 따로 내요.</p>
+  <div class="tours">
+    <div class="tour">
+      <div class="top"><h3>① 라쿠투어 · 노보리베츠 + 도야호</h3><span class="pr">약 5.6만 원~</span></div>
+      <dl>
+        <dt>가이드</dt><dd>한국인 가이드 동행</dd>
+        <dt>집합</dt><dd><b>07:30</b> 오도리공원 니시1초메, 삿포로 TV타워 바로 아래 → 07:40 출발</dd>
+        <dt>일정</dt><dd>지옥계곡 · 오유누마 · 곰목장 · 쇼와신잔 · 도야호(점심 자유) · 사이로 전망대</dd>
+        <dt>도착</dt><dd>약 18:00 오도리역 31번 출구</dd>
+        <dt>예약·결제</dt><dd>와그(WAUG) 또는 NOL(인터파크·야놀자)에서 <b>원화 카드 결제</b></dd>
+        <dt>이용 방법</dt><dd>바우처 없이 가이드에게 <b>예약자 이름</b>을 말하면 돼요. 대기 예약이라 확정까지 시간이 걸릴 수 있고, 10명이 안 모이면 취소될 수 있어요. 문의는 카톡 채널 "라쿠투어"예요.</dd>
+      </dl>
+      <a class="btn" href="https://tour.yanolja.com/tna/products/561beb57-6a0e-4365-9812-23bd2cfeffb9" target="_blank" rel="noopener">NOL에서 보기</a>
+    </div>
+    <div class="tour">
+      <div class="top"><h3>② 노보리베츠 + 도야호 + 니세코</h3><span class="pr">약 5.3만 원~</span></div>
+      <dl>
+        <dt>가이드</dt><dd>한국어·영어</dd>
+        <dt>집합</dt><dd>오도리역 31번 출구 <b>08:30</b> 또는 삿포로역 북쪽 광장 공중화장실 앞 <b>08:50</b> (11월~1월 기준)</dd>
+        <dt>일정</dt><dd>지옥계곡 · 도야호(점심) · 요테이산 뷰 로손 · 우유 공방 · 니세코 · 약 10시간</dd>
+        <dt>예약·결제</dt><dd>와그(WAUG)에서 <b>원화 카드 결제</b> · 12/3부터 이용 가능</dd>
+        <dt>이용 방법</dt><dd>집합 장소에서 <b>모바일 바우처</b>를 보여 주고 타요. 전날 10시까지 취소하면 전액 환불돼요.</dd>
+      </dl>
+      <a class="btn" href="https://www.waug.com/ko/activities/152892" target="_blank" rel="noopener">와그에서 보기</a>
+    </div>
+    <div class="tour">
+      <div class="top"><h3>③ Easy GO · 노보리베츠 + 도야호</h3><span class="pr">7,600엔</span></div>
+      <dl>
+        <dt>가이드</dt><dd>일본어·중국어 위주 (한국어 없음)</dd>
+        <dt>집합</dt><dd><b>08:30</b>까지 삿포로 TV타워 1층 관광안내소 입구, "Easy GO" 깃발 → 08:40 출발</dd>
+        <dt>일정</dt><dd>나카야마 고개 · 도야호 · 쇼와신잔 · 노보리베츠 지옥계곡(14:35) · 미쓰이 아울렛 · 18:20 TV타워 도착</dd>
+        <dt>예약·결제</dt><dd>VELTRA에서 <b>엔화 카드 결제</b>(일부 편의점·ATM 결제 가능) · 곰목장 포함 8,500엔</dd>
+        <dt>취소</dt><dd>10영업일 전부터 수수료 20~100%</dd>
+      </dl>
+      <a class="btn" href="https://www.veltra.com/jp/japan/hokkaido/sapporo/a/166508" target="_blank" rel="noopener">VELTRA에서 보기</a>
+    </div>
+  </div>
+  <p class="warn">집합 시간과 장소가 바뀔 수 있어요. 전날 바우처나 카톡 안내를 꼭 확인하세요. 겨울엔 눈 때문에 일정이 바뀔 수 있어요. 가격과 잔여석은 날짜마다 달라요.</p>
+</section>
+
+<section class="card" id="pay">
+  <h2>결제 방법 정리</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>어디서</th><th>현금(엔)</th><th>신용카드</th><th>교통카드</th><th>메모</th></tr></thead>
+    <tbody>
+      <tr><td>JR 자동발매기</td><td class="ok">O</td><td class="no">X</td><td>충전 가능</td><td>자유석 승차권만</td></tr>
+      <tr><td>JR 지정석 발매기</td><td class="ok">O</td><td class="ok">O</td><td>충전 가능</td><td>u시트 · 일부 역에만 있음</td></tr>
+      <tr><td>미도리노마도구치</td><td class="ok">O</td><td class="ok">O</td><td>-</td><td>직원 창구 · 성수기엔 줄이 길어요</td></tr>
+      <tr><td>개찰구 (탑승)</td><td>-</td><td class="no">X (터치 결제 안 됨)</td><td class="ok">O</td><td>Suica·Kitaca·PASMO·ICOCA</td></tr>
+      <tr><td>투어</td><td class="no">X</td><td class="ok">O (사전)</td><td>-</td><td>와그·NOL 원화, VELTRA 엔화</td></tr>
+    </tbody>
+  </table></div>
+  <h3>교통카드 준비</h3>
+  <ol class="steps">
+    <li><span><b>아이폰:</b> 지갑 앱에서 Suica를 추가하거나 <b>Welcome Suica Mobile</b> 앱을 쓰면 폰으로 개찰구를 통과해요. 충전은 앱에 등록한 카드로 해요. 한국 카드는 브랜드에 따라 안 될 수 있으니 출국 전에 소액으로 시험해 보세요.</span></li>
+    <li><span><b>실물 카드:</b> 공항역 발매기나 창구에서 <b>Kitaca</b>를 사요(보증금 포함). <b>Kitaca 충전은 현금만</b> 돼요.</span></li>
+    <li><span>교통카드 하나로 JR(공항·오타루)과 삿포로 지하철·전차, 편의점 결제까지 돼요.</span></li>
+  </ol>
+  <div class="note"><b>엔화 현금</b>을 조금 꼭 챙기세요. JR 자동발매기와 Kitaca 충전은 현금만 받아요. 투어 중 점심·입장료(곰목장, 우스산 로프웨이 2,000엔 등)도 현금이 편해요.</div>
+</section>
+
+<section class="card">
+  <h2>1명 교통비 예시</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>구간</th><th>요금</th></tr></thead>
+    <tbody>
+      <tr><td>공항 → 삿포로 (도착일)</td><td>1,230엔</td></tr>
+      <tr><td>삿포로 ↔ 오타루 왕복</td><td>1,600엔</td></tr>
+      <tr><td>노보리베츠 투어 (①)</td><td>약 5.6만 원 + 점심·입장료</td></tr>
+      <tr><td>삿포로 → 공항 (귀국일)</td><td>1,230엔</td></tr>
+      <tr><td><b>JR 합계</b></td><td><b>4,060엔</b> (u시트 쓰면 +1,000엔씩)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<footer class="foot">
+  <p>2026-11-30에 JR 홋카이도 공식 안내와 각 예약 사이트를 보고 정리했어요. 요금·시간표·집합 장소는 바뀔 수 있으니 출발 전에 확인하세요.</p>
+  <p>출처: <a href="https://www.jrhokkaido.co.jp/airport/">JR 홋카이도 쾌속 에어포트</a> · <a href="https://www.jrhokkaido.co.jp/global/korean/travel/airport.html">JR 홋카이도 한국어 안내</a> · <a href="https://www.hokkaido-airports.com/ja/new-chitose/access/jr/">신치토세공항 JR 안내</a> · <a href="https://guide.cotaru.co/post/a2-shinchitose-otaru-access">공항→오타루</a> · <a href="https://www.cotaru.co/post/a1-sapporo-otaru-access">삿포로→오타루</a> · <a href="https://www.veltra.com/jp/japan/hokkaido/sapporo/a/166508">VELTRA</a></p>
+  <p><a href="trip.html">← 삿포로 여행 준비</a> · <a href="index.html">동선 지도</a></p>
+</footer>
+</div>
+</body>
+</html>
