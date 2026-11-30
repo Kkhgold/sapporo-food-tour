@@ -62,11 +62,22 @@ tr:last-child td{border-bottom:0}
 .ok{color:var(--ok);font-weight:700}.no{color:var(--muted)}
 a{color:var(--ink)}
 a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.mapbox{position:sticky;top:0;z-index:5;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left)));background:var(--bg)}
+#map{height:42vh;min-height:270px;max-height:440px;background:var(--snow);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px max(16px,env(safe-area-inset-left));border-bottom:1px solid var(--line);background:var(--bg)}
+.chips button{flex:none;appearance:none;font:inherit;font-size:13px;font-weight:700;padding:7px 12px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.toast{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:6px 14px;border-radius:20px;font-size:14px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1}
+.mapwrap{position:relative}
+.see{justify-self:start;appearance:none;font:inherit;font-size:13px;font-weight:700;padding:7px 12px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
 .foot{font-size:12px;color:var(--muted);display:grid;gap:4px}.foot p{margin:0}
 </style>
 </head>
 <body>
 <div class="wrap">
+<div class="mapbox"><div class="mapwrap"><div id="map" role="region" aria-label="교통 경로 지도"></div><div class="toast" id="toast"></div></div>
+ <div class="chips" id="chips"><button data-r="air">🚆 공항→삿포로</button><button data-r="otaru">🚆 삿포로→오타루</button><button data-r="nobo">🚌 노보리베츠 투어</button><button data-r="all">전체</button></div></div>
 <header>
   <div class="eyebrow">삿포로 2026.12.3(목) – 12.6(일)</div>
   <h1>공항 · 삿포로 · 오타루 · 노보리베츠 교통</h1>
@@ -83,6 +94,7 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 <section class="card" id="air">
   <h2><span class="tag">JR</span>신치토세 공항 → 삿포로역</h2>
+  <button class="see" data-r="air">▶ 지도에서 이동 보기</button>
   <dl>
     <dt>열차</dt><dd>쾌속 에어포트(快速エアポート) · 낮에는 시간당 6대, 공항에서 약 10분마다 출발</dd>
     <dt>요금</dt><dd><b>1,230엔</b> (자유석) · 4호차 지정석 u시트는 <b>+1,000엔</b> (인터넷 티켓리스 800엔)</dd>
@@ -104,6 +116,7 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 <section class="card" id="otaru">
   <h2><span class="tag">JR</span>삿포로역 → 오타루역</h2>
+  <button class="see" data-r="otaru">▶ 지도에서 이동 보기</button>
   <dl>
     <dt>요금</dt><dd><b>800엔</b> (2025년 4월 750엔→800엔 인상) · 교통카드도 800엔</dd>
     <dt>시간</dt><dd>쾌속 에어포트 약 32~34분 · 보통열차 약 48분</dd>
@@ -122,6 +135,7 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 <section class="card" id="nobo">
   <h2><span class="tag t">TOUR</span>노보리베츠 버스투어 (삿포로 출발 당일치기)</h2>
+  <button class="see" data-r="nobo">▶ 지도에서 투어 경로 보기 (①번 기준)</button>
   <p class="lede" style="margin:0">투어는 모두 <b>미리 인터넷으로 예약·결제</b>해요. 현장 결제는 안 돼요. 식사와 입장료는 따로 내요.</p>
   <div class="tours">
     <div class="tour">
@@ -203,5 +217,48 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <p><a href="trip.html">← 삿포로 여행 준비</a> · <a href="index.html">동선 지도</a></p>
 </footer>
 </div>
+<script>
+const S={ncs:[42.7875,141.6810],mchitose:[42.8237,141.6528],eniwa:[42.8828,141.5786],kitahiro:[42.9846,141.5634],shinsap:[43.0381,141.4729],shiroishi:[43.0482,141.4057],sapporo:[43.0687,141.3508],kotoni:[43.0796,141.3060],teine:[43.1215,141.2440],hoshimi:[43.1540,141.1720],zenibako:[43.1576,141.1265],asari:[43.1677,141.0600],chikko:[43.1955,141.0215],minotaru:[43.1913,141.0056],otaru:[43.1975,140.9939],canal:[43.1990,141.0010],
+ tv:[43.0611,141.3564],odori31:[43.0604,141.3553],northplaza:[43.0699,141.3505],
+ kitahiroic:[42.9760,141.5510],tomakomai:[42.6560,141.5400],shiraoi:[42.5600,141.3600],nobori:[42.4966,141.1478],oyunuma:[42.5020,141.1520],showa:[42.5430,140.8620],toya:[42.5650,140.8180],sairo:[42.6160,140.8590],nakayama:[42.8650,141.1120],jozankei:[42.9670,141.1630],minamiku:[43.0000,141.3300]};
+const P=k=>S[k];
+const RT={
+ air:{title:"신치토세 공항 → 삿포로",legs:[{ic:"🚆",col:"--jr",t:"신치토세공항역 지하 1층 승차 · 1,230엔",pts:["ncs","mchitose","eniwa","kitahiro","shinsap","shiroishi","sapporo"],dur:4200},{ic:"🙋",t:"삿포로역 도착 · 약 37분"}]},
+ otaru:{title:"삿포로 → 오타루",legs:[{ic:"🚆",col:"--jr",t:"삿포로역 小樽행 승차 · 800엔",pts:["sapporo","kotoni","teine","hoshimi","zenibako","asari","chikko","minotaru","otaru"],dur:4200},{ic:"🚶",col:"--muted",t:"오타루역 → 운하 도보 8분",pts:["otaru","canal"],dur:1500,dash:1},{ic:"🙋",t:"오타루 운하 도착"}]},
+ nobo:{title:"노보리베츠·도야호 투어 (①)",legs:[{ic:"🚌",col:"--tour",t:"07:40 삿포로 TV타워 아래 출발",pts:["tv","minamiku","kitahiroic","tomakomai","shiraoi","nobori"],dur:4200},{ic:"🚌",col:"--tour",t:"노보리베츠 지옥계곡 · 오유누마 · 곰목장",pts:["nobori","oyunuma","showa"],dur:2600},{ic:"🚌",col:"--tour",t:"쇼와신잔 → 도야호 (점심 자유)",pts:["showa","toya","sairo"],dur:2200},{ic:"🚌",col:"--tour",t:"사이로 전망대 → 나카야마 고개 → 삿포로",pts:["sairo","nakayama","jozankei","minamiku","odori31"],dur:4200},{ic:"🙋",t:"약 18:00 오도리역 31번 출구 도착"}]}};
+const PINS=[["ncs","신치토세공항역"],["sapporo","JR 삿포로역"],["otaru","JR 오타루역"],["canal","오타루 운하"],["tv","TV타워 (투어 집합)"],["northplaza","삿포로역 북쪽광장 (②집합)"],["nobori","노보리베츠 지옥계곡"],["toya","도야호"],["showa","쇼와신잔"]];
+let curR="air";
+function setChips(){document.querySelectorAll("#chips button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r===curR))}
+function pick(r,scroll){curR=r;setChips();if(window.__play)window.__play(r);if(scroll)window.scrollTo({top:0,behavior:"smooth"})}
+document.getElementById("chips").onclick=e=>{const b=e.target.closest("button");if(b)pick(b.dataset.r)};
+document.querySelectorAll(".see").forEach(b=>b.onclick=()=>pick(b.dataset.r,1));
+setChips();
+function __gl(){const g=google.maps,dark=matchMedia("(prefers-color-scheme: dark)").matches;const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+ const map=new g.Map(document.getElementById("map"),{center:{lat:43.0,lng:141.3},zoom:8,gestureHandling:"greedy",mapTypeControl:false,streetViewControl:false,fullscreenControl:false,clickableIcons:false,
+  styles:dark?[{elementType:"geometry",stylers:[{color:"#151e28"}]},{elementType:"labels.text.fill",stylers:[{color:"#93a3b3"}]},{elementType:"labels.text.stroke",stylers:[{color:"#151e28"}]},{featureType:"road",elementType:"geometry",stylers:[{color:"#283543"}]},{featureType:"water",elementType:"geometry",stylers:[{color:"#0b1620"}]}]:null});
+ const ll=p=>({lat:p[0],lng:p[1]});
+ PINS.forEach(([k,n])=>new g.Marker({map,position:ll(P(k)),zIndex:5,title:n,icon:{path:g.SymbolPath.CIRCLE,scale:6,fillColor:css("--accent"),fillOpacity:1,strokeColor:"#fff",strokeWeight:2},label:{text:n,fontSize:"11px",fontWeight:"700",color:dark?"#e6edf3":"#14202c",className:"mklab"}}));
+ const toast=document.getElementById("toast");let tt=0;const say=t=>{toast.textContent=t;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),2600)};
+ const dist=(a,b)=>Math.hypot(a[0]-b[0],(a[1]-b[1])*.73);
+ function at(p,f){let s=[],T=0;for(let i=1;i<p.length;i++){const d=dist(p[i-1],p[i]);s.push(d);T+=d}let t=f*T;for(let i=0;i<s.length;i++){if(t<=s[i]){const k=s[i]?t/s[i]:0;return[p[i][0]+(p[i+1][0]-p[i][0])*k,p[i][1]+(p[i+1][1]-p[i][1])*k]}t-=s[i]}return p[p.length-1]}
+ const bnd=pts=>{const b=new g.LatLngBounds();pts.forEach(p=>b.extend(ll(p)));return b};
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let lines=[],mover=null,raf=0,run=0;
+ const clear=()=>{cancelAnimationFrame(raf);lines.forEach(l=>l.setMap(null));lines=[];if(mover){mover.setMap(null);mover=null}};
+ const faint=(r)=>RT[r].legs.filter(x=>x.pts).forEach(x=>lines.push(new g.Polyline({map,path:x.pts.map(k=>ll(P(k))),strokeColor:css(x.col),strokeOpacity:.3,strokeWeight:5,clickable:false})));
+ window.__play=function(r){const my=++run;clear();
+  if(r==="all"){["air","otaru","nobo"].forEach(faint);lines.forEach(l=>l.setOptions({strokeOpacity:.85}));map.fitBounds(bnd(Object.values(S)),30);say("전체 경로 · 위 버튼으로 구간별 재생");return}
+  const R=RT[r],moving=R.legs.filter(x=>x.pts),all=[].concat(...moving.map(x=>x.pts.map(P)));faint(r);map.fitBounds(bnd(all),40);
+  mover=new g.Marker({map,position:ll(all[0]),zIndex:999,icon:{path:g.SymbolPath.CIRCLE,scale:0},label:{text:moving[0].ic,fontSize:"26px"}});
+  let i=0;function leg(){if(my!==run)return;const x=moving[i],pts=x.pts.map(P),col=css(x.col);say(x.t);mover.setLabel({text:x.ic,fontSize:"26px"});
+   if(x.dash){map.fitBounds(bnd(pts),90);g.event.addListenerOnce(map,"idle",()=>{if(map.getZoom()>16)map.setZoom(16)})}
+   const tr=new g.Polyline({map,path:[],strokeColor:col,strokeOpacity:x.dash?0:1,strokeWeight:5,clickable:false,icons:x.dash?[{icon:{path:"M 0,-1 0,1",strokeOpacity:1,strokeColor:col,strokeWeight:4,scale:3},offset:"0",repeat:"12px"}]:[]});lines.push(tr);
+   const dur=reduce?1:x.dur,t1=performance.now(),done=[];
+   (function step(now){if(my!==run)return;const f=Math.min(1,(now-t1)/dur),q=at(pts,f);done.push(ll(q));tr.setPath(done);mover.setPosition(ll(q));
+    if(f<1)raf=requestAnimationFrame(step);else{i++;if(i<moving.length)setTimeout(leg,600);else{const end=R.legs[R.legs.length-1];setTimeout(()=>{if(my!==run)return;say(end.t);mover.setLabel({text:"🙋",fontSize:"26px"});setTimeout(()=>{if(my===run)map.fitBounds(bnd(all),40)},1800)},400)}}})(performance.now())}
+  setTimeout(leg,900)};
+ window.__play(curR)}
+</script>
+<script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAA9EFrNWCj6KPlz1Rna_ab950MeYht1uo&callback=__gl&loading=async&language=ko&region=JP"></script>
 </body>
 </html>
