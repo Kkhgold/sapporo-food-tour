@@ -4,218 +4,112 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>삿포로 날씨</title>
-<meta name="description" content="일본 기상청(JMA) 예보·주의보와 눈구름 레이더 지도, 시간별 기온·적설 — 삿포로·오타루·신치토세·노보리베츠 12.3–12.6">
+<meta name="description" content="일본 기상청 예보·주의보, 눈구름 레이더 지도 — 삿포로·오타루·신치토세·노보리베츠 12.3–12.6">
 <meta property="og:type" content="website">
-<meta property="og:title" content="삿포로 날씨 · 12.3–12.6 (일본 기상청)">
-<meta property="og:description" content="기상청 예보·주의보 · 눈구름 레이더 지도 · 시간별 기온·적설">
+<meta property="og:title" content="삿포로 날씨 · 일본 기상청 (12/2 17:00 발표)">
+<meta property="og:description" content="기상청 예보·주의보 · 눈구름 레이더 지도 · 12.3–12.6">
 <meta property="og:image" content="https://kkhgold.github.io/sapporo-food-tour/og.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
-:root{--bg:#eef3f7;--card:#fff;--fg:#14202c;--muted:#5a6b7b;--line:#d6e0e8;--accent:#c2410c;--ok:#15803d;--warn:#b45309;--snow:#e3edf5;--ink:#1e3a5f;--cold:#2563eb;
- --display:"Do Hyeon","Noto Sans KR",system-ui,sans-serif;--body:"Noto Sans KR",system-ui,-apple-system,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d141b;--card:#151e28;--fg:#e6edf3;--muted:#93a3b3;--line:#283543;--accent:#fb923c;--ok:#4ade80;--warn:#fbbf24;--snow:#1b2733;--ink:#bcd3ea;--cold:#7fb0ff;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0d141b;--card:#151e28;--fg:#e6edf3;--muted:#93a3b3;--line:#283543;--accent:#fb923c;--ok:#4ade80;--warn:#fbbf24;--snow:#1b2733;--ink:#bcd3ea;--cold:#7fb0ff;color-scheme:dark}
+:root{--bg:#eef3f7;--card:#fff;--fg:#14202c;--muted:#5a6b7b;--line:#d6e0e8;--accent:#c2410c;--warn:#b45309;--snow:#e3edf5;--ink:#1e3a5f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d141b;--card:#151e28;--fg:#e6edf3;--muted:#93a3b3;--line:#283543;--accent:#fb923c;--warn:#fbbf24;--snow:#1b2733;--ink:#bcd3ea;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d141b;--card:#151e28;--fg:#e6edf3;--muted:#93a3b3;--line:#283543;--accent:#fb923c;--warn:#fbbf24;--snow:#1b2733;--ink:#bcd3ea;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;word-break:keep-all;background:var(--bg);color:var(--fg);font:15px/1.6 var(--body);padding:0 max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
-.wrap{max-width:760px;margin:0 auto;display:grid;gap:18px}
-header{padding-top:26px;display:grid;gap:6px}
-.eyebrow{font:600 12px var(--mono);letter-spacing:.1em;color:var(--accent)}
-h1{font:400 clamp(30px,8vw,42px)/1.1 var(--display);margin:0;color:var(--ink)}
-h2{font:400 22px/1.2 var(--display);margin:0 0 8px;color:var(--ink)}
+body{margin:0;word-break:keep-all;background:var(--bg);color:var(--fg);font:15px/1.6 "Noto Sans KR",system-ui,-apple-system,sans-serif;padding:0 16px 48px;overflow-x:hidden}
+.wrap{max-width:760px;margin:0 auto}
+.wrap>*{margin-top:16px}
+header{padding-top:22px}
+.eb{font:600 12px ui-monospace,monospace;letter-spacing:.08em;color:var(--accent)}
+h1{font-size:32px;line-height:1.15;margin:4px 0;color:var(--ink)}
+h2{font-size:20px;margin:0 0 8px;color:var(--ink)}
 .sub{color:var(--muted);font-size:13px;margin:0}
-nav{display:flex;gap:12px;flex-wrap:wrap;font-size:13px}nav a{color:var(--accent);font-weight:700;text-decoration:none}
+nav a{color:var(--accent);font-weight:700;text-decoration:none;font-size:13px;margin-right:12px;display:inline-block}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
-.warn{display:flex;flex-wrap:wrap;gap:6px}.chip{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--snow);color:var(--ink)}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--snow);color:var(--ink);margin:0 6px 6px 0}
 .chip.y{background:#fef3c7;color:#92400e}.chip.r{background:#fee2e2;color:#b91c1c}
-.days{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
-.days button{font:inherit;border:1.5px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;padding:6px 2px;cursor:pointer;display:grid;gap:0;line-height:1.3}
-.days button b{font-size:14px}.days button span{font-size:22px}.days button small{font:600 12px var(--mono)}
-.days button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
-#map{height:52vh;min-height:300px;max-height:480px;border-radius:14px;overflow:hidden;background:var(--line)}
+.top{display:flex;gap:6px}
+.db{flex:1;min-width:0;text-align:center;text-decoration:none;color:var(--fg);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:6px 2px;line-height:1.3}
+.db b,.db span,.db small{display:block}.db b{font-size:13px}.db span{font-size:24px}.db small{font:600 12px ui-monospace,monospace}
+#map{height:55vh;min-height:300px;max-height:480px;border-radius:14px;overflow:hidden;background:var(--line);text-align:center;color:var(--muted);font-size:13px}
 .rbar{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px}
-.rbar button{font:inherit;font-weight:700;border:1.5px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:4px 10px;cursor:pointer}
-.rbar input{flex:1;min-width:0}.rbar output{font:600 12px var(--mono);min-width:92px;text-align:right}
-.legend{display:flex;gap:0;margin-top:6px;font:500 10px var(--mono);color:var(--muted)}.legend i{flex:1;height:8px}.legend span{flex:1;text-align:center}
-.big{display:flex;align-items:center;gap:14px}.big .e{font-size:52px;line-height:1}.big .t{font:600 26px var(--mono)}.big .t .lo{color:var(--cold)}.big .t .hi{color:var(--accent)}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin-top:10px}.kv dt{color:var(--muted)}.kv dd{margin:0}
-.hours{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
-.h{flex:0 0 64px;scroll-snap-align:start;text-align:center;border:1px solid var(--line);border-radius:12px;padding:6px 2px;font-size:12px;display:grid;gap:1px}
-.h .tm{font:600 12px var(--mono);color:var(--muted)}.h .em{font-size:22px}.h .tp{font:600 15px var(--mono)}.h .sn{color:var(--cold);font-weight:700}
-.bar{height:4px;border-radius:2px;background:var(--cold);margin:0 8px}
-.cities{display:grid;gap:8px}.city{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:8px;cursor:pointer}.city:first-child{border-top:0;padding-top:0}
-.city .e{font-size:30px}.city b{font-size:15px}.city p{margin:0;font-size:13px;color:var(--muted)}
-.tips{margin:0;padding-left:18px;font-size:14px}.tips li{margin:2px 0}
-details summary{cursor:pointer;font-weight:700;color:var(--accent);font-size:14px}details pre{white-space:pre-wrap;font:13px/1.7 var(--body);margin:8px 0 0;color:var(--muted)}
+.rbar button{font:inherit;font-weight:700;border:1.5px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:4px 10px}
+.rbar input{flex:1;min-width:0}#rt{font:600 12px ui-monospace,monospace;min-width:84px;text-align:right}
+.lg{display:flex;margin-top:6px}.lg i{flex:1;height:8px}.lgt{display:flex;font:500 10px ui-monospace,monospace;color:var(--muted)}.lgt span{flex:1;text-align:center}
+.row{display:flex;gap:10px;border-top:1px solid var(--line);padding:9px 0}.row:first-of-type{border-top:0}
+.row .e{font-size:32px;line-height:1.1;width:40px;text-align:center;flex:0 0 40px}.row .b{min-width:0}
+.row b{font-size:16px}.row .t{font:700 15px ui-monospace,monospace;color:var(--accent);margin-left:4px}.row small{color:var(--muted)}
+.row p{margin:1px 0 0;font-size:13px;color:var(--muted)}.row p.w{color:var(--fg);font-size:14px;font-weight:500}
+.tips{margin:0;padding-left:18px;font-size:14px}
+.ja{font-size:12px;color:var(--muted);white-space:pre-wrap;margin:8px 0 0}
+.ko{font-size:14px;white-space:pre-wrap;margin:0}
 .note{font-size:12px;color:var(--muted);margin:6px 0 0}
-.err{color:var(--accent);font-size:13px}
-@keyframes fall{from{transform:translateY(-10px);opacity:0}20%{opacity:.9}to{transform:translateY(105vh);opacity:0}}
-.flake{position:fixed;top:0;color:#fff;text-shadow:0 0 3px #7aa;pointer-events:none;animation:fall linear infinite;z-index:0}
-@media (prefers-reduced-motion:reduce){.flake{display:none}}
-.wrap>*{position:relative;z-index:1;min-width:0}
-body{overflow-x:hidden}
 </style>
 </head>
 <body>
-<div id="snow" aria-hidden="true"></div>
 <div class="wrap">
 <header>
- <div class="eyebrow">SAPPORO · 12.3 – 12.6 · 일본 기상청</div>
+ <div class="eb">SAPPORO · 12.3 – 12.6 · 일본 기상청(JMA)</div>
  <h1>❄️ 삿포로 날씨</h1>
- <p class="sub" id="upd">기상청 예보를 불러오는 중…</p>
- <nav><a href="trip.html">← 여행 준비</a><a href="index.html">동선 지도</a><a href="transport.html">교통 가이드</a><a href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=016000" target="_blank" rel="noopener">기상청 원문 →</a></nav>
+ <p class="sub">일본 기상청 삿포로 관구기상대 <b>12/2 17:00 발표</b> 예보 (일본·한국 같은 시간)</p>
+ <nav><a href="trip.html">← 여행 준비</a><a href="index.html">동선 지도</a><a href="transport.html">교통 가이드</a><a href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&amp;area_code=016000">기상청 원문 →</a></nav>
 </header>
 
-<div class="card"><h2>⚠️ 기상청 주의보·경보</h2><div class="warn" id="warn"><span class="sub">불러오는 중…</span></div><p class="note" id="warnhead"></p></div>
+<div class="card"><h2>⚠️ 기상청 주의보·경보 (지금 발표 중)</h2><span class="chip y">⚠️ 낙뢰 주의보 · 삿포로, 오타루, 신치토세 공항</span><span class="chip y">⚠️ 짙은 안개 주의보 · 삿포로, 오타루, 신치토세 공항, 노보리베츠 온천</span><p class="note">기상청 원문: 石狩、空知、後志地方では、急な強い雨や落雷、濃霧による視程障害に注意してください。</p></div>
 
-<div class="days" id="days"></div>
+<div class="top"><a class="db" href="#d03"><b>12/3 (목)</b><span>🌨</span><small>0° / 2°</small></a><a class="db" href="#d04"><b>12/4 (금)</b><span>🌨</span><small>-2° / 2°</small></a><a class="db" href="#d05"><b>12/5 (토)</b><span>🌨</span><small>-1° / 3°</small></a><a class="db" href="#d06"><b>12/6 (일)</b><span>☁️</span><small>-1° / 3°</small></a></div>
 
-<div class="card"><h2 id="dtitle">삿포로</h2>
- <div class="big"><div class="e" id="dE">❄️</div><div><div class="t" id="dT">–</div><div id="dW" style="font-size:14px"></div></div></div>
- <dl class="kv" id="dKV"></dl>
+<div class="card"><h2>🗺️ 지도 · 기상청 눈구름 레이더</h2>
+ <div id="map"><p style="padding-top:40px">지도 불러오는 중…</p></div>
+ <div class="rbar"><button id="rbtn" type="button">▶ 재생</button><input type="range" id="rr" min="0" max="0" value="0" aria-label="레이더 시각"><span id="rt">–</span></div>
+ <div class="lg"><i style="background:#f2f2ff"></i><i style="background:#a0d2ff"></i><i style="background:#218cff"></i><i style="background:#0041ff"></i><i style="background:#fff500"></i><i style="background:#ff9900"></i><i style="background:#ff2800"></i><i style="background:#b40068"></i></div>
+ <div class="lgt"><span>1</span><span>5</span><span>10</span><span>20</span><span>30</span><span>50</span><span>80</span><span>mm/h</span></div>
+ <p class="note">색깔은 기상청 레이더로 본 지난 1시간 동안의 눈·비구름이에요(물로 바꾼 양, mm/h). 지도 아이콘을 누르면 그 도시의 4일치 예보가 나와요.</p>
 </div>
 
-<div class="card"><h2>🗺️ 지도 · 눈구름 레이더 (기상청)</h2>
- <div id="map"></div>
- <div class="rbar"><button id="rbtn" aria-pressed="false">▶ 재생</button><input type="range" id="rr" min="0" max="0" value="0" aria-label="레이더 시각"><output id="rt">–</output></div>
- <div class="legend"><i style="background:#f2f2ff"></i><i style="background:#a0d2ff"></i><i style="background:#218cff"></i><i style="background:#0041ff"></i><i style="background:#fff500"></i><i style="background:#ff9900"></i><i style="background:#ff2800"></i><i style="background:#b40068"></i></div>
- <div class="legend"><span>1</span><span>5</span><span>10</span><span>20</span><span>30</span><span>50</span><span>80</span><span>mm/h</span></div>
- <p class="note">기상청 고해상도 강수 나우캐스트예요. 지난 1시간은 관측, 그 뒤 1시간은 예측이에요. 눈도 물로 바꾼 양(mm/h)으로 표시돼요. 지도를 많이 확대하면 레이더가 안 보여요(10단계까지).</p>
-</div>
+<section class="card day" id="d03"><h2>12/3 (목)</h2><div class="row"><div class="e">🌨</div><div class="b"><b>삿포로</b> <span class="t">0° / 2°</span><p class="w">눈 아침·저녁 흐림</p><p>강수확률 00시 20% · 06시 70% · 12시 80% · 18시 50%</p><p>바람 남동풍 → 북서풍 다소 강하게 (해상) → 북서풍 강하게</p></div></div><div class="row"><div class="e">🌨</div><div class="b"><b>오타루</b> <span class="t">0° / 2°</span><small> 삿포로 기온</small><p class="w">눈 또는 비 아침·저녁 흐림</p><p>강수확률 00시 30% · 06시 80% · 12시 80% · 18시 60%</p><p>바람 남동풍 → 북서풍 다소 강하게 (해상) → 북서풍 강하게</p></div></div><div class="row"><div class="e">🌨</div><div class="b"><b>신치토세 공항</b> <span class="t">0° / 2°</span><small> 삿포로 기온</small><p class="w">눈 아침·저녁 흐림</p><p>강수확률 00시 20% · 06시 70% · 12시 80% · 18시 50%</p><p>바람 남동풍 → 북서풍 다소 강하게 (해상) → 북서풍 강하게</p></div></div><div class="row"><div class="e">🌨</div><div class="b"><b>노보리베츠 온천</b> <span class="t">2° / 5°</span><small> 무로란 기온</small><p class="w">흐림 아침부터 저녁 비 또는 눈</p><p>강수확률 00시 10% · 06시 80% · 12시 80% · 18시 30%</p><p>바람 북풍 → 북서풍 다소 강하게 (해상) → 북서풍 강하게</p></div></div></section><section class="card day" id="d04"><h2>12/4 (금)</h2><div class="row"><div class="e">🌨</div><div class="b"><b>삿포로</b> <span class="t">-2° / 2°</span><p class="w">흐림 때때로 눈, 눈보라</p><p>강수확률 60%</p><p>바람 북서풍 다소 강하게</p><p>기온 범위 최저 -3~0° · 최고 0~3°</p></div></div><div class="row"><div class="e">🌨</div><div class="b"><b>오타루</b> <span class="t">-2° / 2°</span><small> 삿포로 기온</small><p class="w">흐림 때때로 눈</p><p>강수확률 60%</p><p>바람 북서풍 → 서풍</p><p>기온 범위 최저 -3~0° · 최고 0~3°</p></div></div><div class="row"><div class="e">🌨</div><div class="b"><b>신치토세 공항</b> <span class="t">-2° / 2°</span><small> 삿포로 기온</small><p class="w">흐림 때때로 눈, 눈보라</p><p>강수확률 60%</p><p>바람 북서풍 다소 강하게</p><p>기온 범위 최저 -3~0° · 최고 0~3°</p></div></div><div class="row"><div class="e">🌥</div><div class="b"><b>노보리베츠 온천</b> <span class="t">-1° / 3°</span><small> 무로란 기온</small><p class="w">흐림 때때로 맑음</p><p>강수확률 20%</p><p>바람 북풍 → 북서풍</p><p>기온 범위 최저 -2~1° · 최고 2~6°</p></div></div></section><section class="card day" id="d05"><h2>12/5 (토)</h2><div class="row"><div class="e">🌨</div><div class="b"><b>삿포로</b> <span class="t">-1° / 3°</span><p class="w">흐림 한때 눈</p><p>강수확률 60% (신뢰도 B)</p><p>기온 범위 최저 -2~0° · 최고 2~6°</p></div></div><div class="row"><div class="e">🌨</div><div class="b"><b>오타루</b> <span class="t">-1° / 3°</span><small> 삿포로 기온</small><p class="w">흐림 한때 눈</p><p>강수확률 60% (신뢰도 B)</p><p>기온 범위 최저 -2~0° · 최고 2~6°</p></div></div><div class="row"><div class="e">🌨</div><div class="b"><b>신치토세 공항</b> <span class="t">-1° / 3°</span><small> 삿포로 기온</small><p class="w">흐림 한때 눈</p><p>강수확률 60% (신뢰도 B)</p><p>기온 범위 최저 -2~0° · 최고 2~6°</p></div></div><div class="row"><div class="e">🌨</div><div class="b"><b>노보리베츠 온천</b> <span class="t">1° / 5°</span><small> 무로란 기온</small><p class="w">흐림 한때 눈</p><p>강수확률 60% (신뢰도 B)</p><p>기온 범위 최저 0~3° · 최고 3~7°</p></div></div></section><section class="card day" id="d06"><h2>12/6 (일)</h2><div class="row"><div class="e">☁️</div><div class="b"><b>삿포로</b> <span class="t">-1° / 3°</span><p class="w">흐림</p><p>강수확률 40% (신뢰도 B)</p><p>기온 범위 최저 -4~0° · 최고 1~5°</p></div></div><div class="row"><div class="e">☁️</div><div class="b"><b>오타루</b> <span class="t">-1° / 3°</span><small> 삿포로 기온</small><p class="w">흐림</p><p>강수확률 40% (신뢰도 B)</p><p>기온 범위 최저 -4~0° · 최고 1~5°</p></div></div><div class="row"><div class="e">☁️</div><div class="b"><b>신치토세 공항</b> <span class="t">-1° / 3°</span><small> 삿포로 기온</small><p class="w">흐림</p><p>강수확률 40% (신뢰도 B)</p><p>기온 범위 최저 -4~0° · 최고 1~5°</p></div></div><div class="row"><div class="e">🌥</div><div class="b"><b>노보리베츠 온천</b> <span class="t">1° / 6°</span><small> 무로란 기온</small><p class="w">흐림 때때로 맑음</p><p>강수확률 30% (신뢰도 A)</p><p>기온 범위 최저 -1~3° · 최고 4~7°</p></div></div></section>
 
-<div class="card"><h2>🏙️ 도시별</h2><div class="cities" id="cities"></div></div>
+<div class="card"><h2>📝 기상청 예보 해설</h2><p class="ko">홋카이도 부근은 2일 밤 서고동저(겨울형) 기압배치예요. 3일은 동해 쪽에서 전선을 동반한 저기압이 다가와 발달하면서 밤까지 구시로 앞바다로 빠져나갈 전망이에요. 그래서 기압 차가 커서 3일은 대기가 불안정해요(돌풍·천둥 가능).
 
-<div class="card"><h2>⏱️ 삿포로 시간별</h2><div class="hours" id="hours"></div><p class="note">시간별은 Open-Meteo(기상 모델) 기준이에요. 파란 막대가 길수록 눈이 많이 와요.</p></div>
+· 2일 밤: 맑고 때때로 흐림
+· 3일: 눈, 때때로 흐림
+· 파도: 2일 밤 2.5m로 다소 높음, 3일 2m → 2.5m</p>
+ <details><summary class="note">일본어 원문 보기</summary><p class="ja">　北海道付近は、２日夜は西高東低の気圧配置でしょう。３日は日本海から前線を伴った低気圧が近づき、発達しながら夜にかけて釧路沖へ進む見込みです。このため気圧の傾きが大きく、３日は大気の状態が不安定になるでしょう。
 
-<div class="card"><h2>🧥 오늘 챙길 것</h2><ul class="tips" id="tips"></ul></div>
+　石狩・空知・後志地方の２日１５時の天気は、曇りまたは晴れとなっています。
 
-<div class="card"><h2>📝 기상청 예보 해설 (일본어 원문)</h2>
- <details><summary>札幌管区気象台 · 石狩・空知・後志地方</summary><pre id="ov">불러오는 중…</pre></details>
- <p class="note">페이지를 열 때마다 기상청(jma.go.jp)과 Open-Meteo에서 최신 예보를 바로 가져와요. 기상청은 하루 3번(05·11·17시) 예보를 새로 내요. 날씨·바람 문구는 기상청 일본어 문장을 자동으로 바꾼 거예요.</p>
-</div>
+　２日夜は、晴れ時々曇りでしょう。
+
+　３日は、雪時々曇りの見込みです。
+
+　海の波の高さは、２日夜は、２．５メートルとやや高いでしょう。３日は、２メートルのち２．５メートルとやや高い見込みです。</p></details></div>
+
+<div class="card"><h2>🧥 챙길 것</h2><ul class="tips">
+ <li>⚡ 낙뢰 주의보: 겨울 홋카이도는 눈과 함께 천둥이 쳐요. 넓은 곳에선 건물 안으로 들어가세요.</li>
+ <li>🌫 짙은 안개 주의보: 신치토세 공항 항공편이나 JR이 늦어질 수 있어요. 출발 전에 항공사 앱과 JR 홋카이도 운행 정보를 확인하세요.</li>
+ <li>🥾 눈길: 미끄럼 방지 신발이나 신발용 아이젠을 챙기세요. 편의점·돈키호테에서 약 1,000엔이에요.</li>
+ <li>🧤 패딩·장갑·목도리·핫팩을 챙기고, 실내는 따뜻하니 겹쳐 입으세요.</li></ul></div>
+<p class="note">기온은 기상청 지점 기준이에요(오타루·신치토세는 삿포로 지점, 노보리베츠는 무로란 지점). 날씨·바람 문구는 기상청 일본어를 한국어로 바꾼 거예요.</p>
 </div>
 
 <script>
-const JMA="https://www.jma.go.jp/bosai/";
-const DAYS=["2026-12-03","2026-12-04","2026-12-05","2026-12-06"],DOW=["일","월","화","수","목","금","토"];
-const C=[ // 도시: 좌표, 기상청 예보구역(office/class10/기온지점), 주의보 코드
- {k:"spk",n:"삿포로",ll:[43.0618,141.3545],off:"016000",c10:"016010",st:"14163",w:"0110000"},
- {k:"otr",n:"오타루",ll:[43.1907,140.9947],off:"016000",c10:"016030",st:"14163",w:"0120300",stn:"(삿포로 기온)"},
- {k:"cts",n:"신치토세 공항",ll:[42.7752,141.6923],off:"016000",c10:"016010",st:"14163",w:"0122400",stn:"(삿포로 기온)"},
- {k:"nbr",n:"노보리베츠 온천",ll:[42.4960,141.1450],off:"015000",c10:"015010",st:"21323",w:"0123000",stn:"(무로란 기온)"}];
-const WARN={"02":["폭풍설 경보","r"],"03":["호우 경보","r"],"04":["홍수 경보","r"],"05":["폭풍 경보","r"],"06":["대설 경보","r"],"07":["파랑 경보","r"],"08":["해일 경보","r"],"10":["호우 주의보","y"],"12":["대설 주의보","y"],"13":["풍설 주의보","y"],"14":["낙뢰 주의보","y"],"15":["강풍 주의보","y"],"16":["파랑 주의보","y"],"17":["융설 주의보","y"],"18":["홍수 주의보","y"],"19":["해일 주의보","y"],"20":["짙은 안개 주의보","y"],"21":["건조 주의보","y"],"22":["눈사태 주의보","y"],"23":["저온 주의보","y"],"24":["서리 주의보","y"],"25":["착빙 주의보","y"],"26":["착설 주의보","y"],"32":["폭풍설 특별경보","r"],"33":["호우 특별경보","r"],"35":["폭풍 특별경보","r"],"36":["대설 특별경보","r"]};
-// 기상청 날씨코드 → [이모지, 한국어]
-const JC={100:"☀️맑음",101:"🌤맑음 때때로 흐림",102:"🌦맑음 한때 비",104:"🌨맑음 한때 눈",105:"🌨맑음 때때로 눈",110:"🌤맑음 → 때때로 흐림",111:"🌥맑음 → 흐림",114:"🌧맑음 → 비",115:"🌨맑음 → 눈",200:"☁️흐림",201:"🌥흐림 때때로 맑음",202:"🌦흐림 한때 비",203:"🌧흐림 때때로 비",204:"🌨흐림 한때 눈",205:"🌨흐림 때때로 눈",206:"🌨흐림 한때 비나 눈",207:"🌨흐림 때때로 비나 눈",210:"🌥흐림 → 때때로 맑음",211:"🌤흐림 → 맑음",212:"🌦흐림 → 한때 비",214:"🌧흐림 → 비",215:"🌨흐림 → 한때 눈",217:"🌨흐림 → 눈",260:"🌨흐림 한때 눈",270:"🌨흐림 때때로 눈",300:"🌧비",303:"🌨비 때때로 눈",313:"🌧비 → 흐림",314:"🌨비 → 눈",400:"❄️눈",401:"🌨눈 때때로 맑음",402:"🌨눈 때때로 그침",403:"🌨눈 때때로 비",405:"❄️폭설",406:"🌬눈보라",407:"🌬폭풍설",411:"🌨눈 → 맑음",413:"🌨눈 → 흐림",414:"🌨눈 → 비",450:"⛈눈·천둥"};
-const jc=c=>{c=+c;let s=JC[c];if(!s){const g=Math.floor(c/100);s=["","☀️맑음","☁️흐림","🌧비","❄️눈"][g]||"❔"}const m=s.match(/^(\p{Extended_Pictographic}️?)(.*)$/u);return m?[m[1],m[2]]:["❔",s]};
-const DIR={"北東":"북동","北西":"북서","南東":"남동","南西":"남서","北":"북","南":"남","東":"동","西":"서"};
-const TR=[["夜のはじめ頃","초저녁"],["夜遅く","밤늦게"],["明け方","새벽"],["朝晩","아침·저녁"],["朝のうち","아침"],["朝","아침"],["昼前","오전"],["昼過ぎ","오후"],["夕方","저녁"],["日中","낮"],["夜","밤"],["非常に強く","매우 강하게"],["やや強く","다소 강하게"],["強く","강하게"],["雷を伴う","천둥 동반"],["激しく","강하게"],["雪か雨","눈 또는 비"],["雨か雪","비 또는 눈"],["　で　ふぶく",", 눈보라"],["ふぶく","눈보라"],["晴れ","맑음"],["くもり","흐림"],["所により","곳에 따라"],["時々","때때로"],["一時","한때"],["から","부터"],["海上　では","(해상)"],["では",""],["はじめ","처음"],["後","→"],["雪","눈"],["雨","비"],["降る","내림"],["止む","그침"],["風","바람"]];
-const tr=s=>{if(!s)return"";s=s.replace(/(北東|北西|南東|南西|北|南|東|西)の風/g,(m,d)=>DIR[d]+"풍");for(const[a,b]of TR)s=s.split(a).join(b);return s.replace(/　/g," ").replace(/\s+/g," ").trim()};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const WMO=c=>c===0?["☀️","맑음"]:c<=2?["🌤","구름 조금"]:c===3?["☁️","흐림"]:c<=48?["🌫","안개"]:c<=57?["🌦","이슬비"]:c<=67?["🌧","비"]:c<=77?["🌨","눈"]:c<=82?["🌦","소나기"]:c<=86?["🌨","눈 소나기"]:["⛈","뇌우"];
-const jstToday=()=>new Date(Date.now()+9*36e5).toISOString().slice(0,10);
-let sel=DAYS.includes(jstToday())?jstToday():DAYS[0];
-const S={fc:{},wn:{},om:null,ov:null};
-const get=u=>fetch(u,{cache:"no-store"}).then(r=>{if(!r.ok)throw r.status;return r.json()});
-
-// 기상청 예보에서 도시·날짜별 값 꺼내기
-function jma(city,day){const f=S.fc[city.off];if(!f)return{};const o={};
- const short=f[0].timeSeries,wk=f[1]&&f[1].timeSeries;
- const a0=short[0].areas.find(a=>a.area.code===city.c10),i0=short[0].timeDefines.findIndex(t=>t.slice(0,10)===day);
- if(a0&&i0>=0){o.code=a0.weatherCodes[i0];o.text=tr(a0.weathers[i0]);o.wind=tr(a0.winds[i0]);if(a0.waves)o.wave=tr(a0.waves[i0])}
- const a1=short[1].areas.find(a=>a.area.code===city.c10);
- if(a1){const ps=short[1].timeDefines.map((t,i)=>[t,a1.pops[i]]).filter(x=>x[0].slice(0,10)===day&&x[1]!=="");if(ps.length)o.pops=ps.map(x=>[x[0].slice(11,13),x[1]])}
- const a2=short[2].areas.find(a=>a.area.code===city.st);
- if(a2){const v=short[2].timeDefines.map((t,i)=>[t,a2.temps[i]]).filter(x=>x[0].slice(0,10)===day);if(v.length>=2){o.lo=v[0][1];o.hi=v[v.length-1][1]}else if(v.length===1)o.hi=v[0][1]}
- if(wk){const w0=wk[0].areas[0],j=wk[0].timeDefines.findIndex(t=>t.slice(0,10)===day);
-  if(j>=0){if(!o.code)o.code=w0.weatherCodes[j];if(w0.pops[j]!=="")o.pop=w0.pops[j];if(w0.reliabilities&&w0.reliabilities[j])o.rel=w0.reliabilities[j]}
-  const w1=wk[1].areas.find(a=>a.area.code===city.st)||wk[1].areas[0],k=wk[1].timeDefines.findIndex(t=>t.slice(0,10)===day);
-  if(k>=0&&w1.tempsMin[k]!==""){if(o.lo==null)o.lo=w1.tempsMin[k];if(o.hi==null)o.hi=w1.tempsMax[k];o.range=`최저 ${w1.tempsMinLower[k]}~${w1.tempsMinUpper[k]} · 최고 ${w1.tempsMaxLower[k]}~${w1.tempsMaxUpper[k]}`}}
- return o}
-function om(ci,day){if(!S.om)return null;const d=S.om[ci].daily,i=d.time.indexOf(day);if(i<0)return null;return{c:d.weather_code[i],hi:d.temperature_2m_max[i],lo:d.temperature_2m_min[i],sn:d.snowfall_sum[i],pr:d.precipitation_sum[i],wd:d.wind_speed_10m_max[i],gu:d.wind_gusts_10m_max[i]}}
-function warnOf(code){const w=S.wn[code];return w?w.filter(x=>x.status!=="解除"&&x.status!=="発表警報・注意報はなし"):[]}
-
-function renderDays(){document.getElementById("days").innerHTML=DAYS.map(d=>{const j=jma(C[0],d),m=om(0,d),e=j.code?jc(j.code)[0]:m?WMO(m.c)[0]:"·";const dt=new Date(d+"T00:00:00Z");
- const hi=j.hi??(m&&Math.round(m.hi)),lo=j.lo??(m&&Math.round(m.lo));
- return`<button data-d="${d}" aria-pressed="${d===sel}"><b>${dt.getUTCMonth()+1}/${dt.getUTCDate()} ${DOW[dt.getUTCDay()]}</b><span>${e}</span><small>${lo??"–"}° / ${hi??"–"}°</small></button>`}).join("")}
-document.getElementById("days").onclick=e=>{const b=e.target.closest("button");if(b){sel=b.dataset.d;render()}};
-
-function renderDetail(){const j=jma(C[0],sel),m=om(0,sel);const[e,t]=j.code?jc(j.code):m?WMO(m.c):["❔",""];
- const dt=new Date(sel+"T00:00:00Z");document.getElementById("dtitle").textContent=`삿포로 · ${dt.getUTCMonth()+1}월 ${dt.getUTCDate()}일 (${DOW[dt.getUTCDay()]})`;
- document.getElementById("dE").textContent=e;
- const lo=j.lo??(m?Math.round(m.lo):"–"),hi=j.hi??(m?Math.round(m.hi):"–");
- document.getElementById("dT").innerHTML=`<span class="lo">${esc(lo)}°</span> / <span class="hi">${esc(hi)}°</span>`;
- document.getElementById("dW").textContent=j.text||t;
- const kv=[];if(j.pops)kv.push(["강수확률",j.pops.map(p=>`${p[0]}시 ${p[1]}%`).join(" · ")]);else if(j.pop)kv.push(["강수확률",j.pop+"%"+(j.rel?` (신뢰도 ${j.rel})`:"")]);
- if(j.wind)kv.push(["바람",j.wind]);if(j.range)kv.push(["기온 범위",j.range]);
- if(m)kv.push(["예상 적설",`${m.sn.toFixed(1)}cm · 강수 ${m.pr.toFixed(1)}mm (모델)`],["최대 풍속",`${(m.wd/3.6).toFixed(0)}m/s · 돌풍 ${(m.gu/3.6).toFixed(0)}m/s (모델)`]);
- document.getElementById("dKV").innerHTML=kv.map(x=>`<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join("")||'<dd class="err">기상청 데이터를 못 불러왔어요.</dd>'}
-
-function renderCities(){document.getElementById("cities").innerHTML=C.map((c,i)=>{const j=jma(c,sel),m=om(i,sel);const[e,t]=j.code?jc(j.code):m?WMO(m.c):["❔",""];
- const ws=warnOf(c.w).map(x=>WARN[x.code]?WARN[x.code][0]:"").filter(Boolean);
- return`<div class="city" data-i="${i}"><div class="e">${e}</div><div><b>${esc(c.n)}</b><p>${esc(j.text||t)}</p><p>기상청 ${esc(j.lo??"–")}° / ${esc(j.hi??"–")}° ${esc(c.stn||"")}${m?` · 모델 ${Math.round(m.lo)}° / ${Math.round(m.hi)}° · 눈 ${m.sn.toFixed(1)}cm`:""}</p>${ws.length?`<p style="color:var(--warn);font-weight:700">⚠️ ${esc(ws.join(" · "))}</p>`:""}</div></div>`}).join("");
- pins()}
-document.getElementById("cities").onclick=e=>{const c=e.target.closest(".city");if(c&&gm){const p=C[+c.dataset.i].ll;gm.panTo({lat:p[0],lng:p[1]});gm.setZoom(10);document.getElementById("map").scrollIntoView({behavior:"smooth",block:"center"})}};
-
-function renderHours(){const el=document.getElementById("hours");if(!S.om){el.innerHTML='<span class="err">시간별 예보를 못 불러왔어요.</span>';return}
- const h=S.om[0].hourly,out=[];h.time.forEach((t,i)=>{if(t.slice(0,10)!==sel||+t.slice(11,13)%3)return;const[e]=WMO(h.weather_code[i]);const sn=h.snowfall[i];
-  out.push(`<div class="h"><span class="tm">${t.slice(11,13)}시</span><span class="em">${e}</span><span class="tp">${Math.round(h.temperature_2m[i])}°</span><span class="sn">${sn>0?sn.toFixed(1)+"cm":"&nbsp;"}</span><div class="bar" style="width:${Math.min(48,sn*16)}px;margin:0 auto"></div><span>${h.precipitation_probability[i]}%</span><span>💨${(h.wind_speed_10m[i]/3.6).toFixed(0)}</span></div>`)});
- el.innerHTML=out.join("")||'<span class="sub">이 날은 시간별 예보가 없어요.</span>'}
-
-function renderTips(){const j=jma(C[0],sel),m=om(0,sel),t=[];const ws=warnOf(C[0].w);
- if(ws.some(x=>["14"].includes(x.code)))t.push("⚡ 낙뢰 주의보: 겨울 홋카이도는 눈과 함께 천둥이 쳐요. 넓은 곳에선 건물 안으로.");
- if(ws.some(x=>["20"].includes(x.code)))t.push("🌫 짙은 안개 주의보: 신치토세 공항 항공편·JR이 늦어질 수 있어요. 출발 전 항공사 앱 확인.");
- if(ws.some(x=>["06","12","13","02"].includes(x.code)))t.push("❄️ 눈·눈보라 경보/주의보: JR 오타루·공항선 운행 정보(JR 홋카이도)를 확인하세요.");
- if(m&&m.sn>=5)t.push(`🥾 눈 ${m.sn.toFixed(0)}cm 예상: 미끄럼 방지 신발이나 신발용 아이젠(편의점·돈키호테 약 1,000엔).`);
- else if(m&&m.sn>0)t.push("🥾 눈이 조금 와요. 인도가 얼어 있으니 보폭을 작게.");
- const lo=+(j.lo??(m&&m.lo));if(lo<=-5)t.push(`🧤 아침 ${lo}°까지: 두꺼운 패딩·장갑·귀마개, 핫팩.`);else t.push("🧥 패딩·장갑·목도리. 실내는 따뜻하니 겹쳐 입기.");
- if(m&&m.gu>=40)t.push(`💨 돌풍 ${(m.gu/3.6).toFixed(0)}m/s: 체감온도가 훨씬 낮아요. 우산보다 모자 달린 외투.`);
- document.getElementById("tips").innerHTML=t.map(x=>`<li>${esc(x)}</li>`).join("")}
-
-function renderWarn(){const el=document.getElementById("warn");const all=new Map();
- C.forEach(c=>warnOf(c.w).forEach(x=>{const w=WARN[x.code];if(w){if(!all.has(x.code))all.set(x.code,{w,cs:[]});all.get(x.code).cs.push(c.n)}}));
- el.innerHTML=all.size?[...all.values()].map(v=>`<span class="chip ${v.w[1]}">${esc(v.w[0])} · ${esc(v.cs.join("·"))}</span>`).join(""):'<span class="chip">발표된 주의보·경보 없음</span>'}
-
-function render(){renderDays();renderDetail();renderCities();renderHours();renderTips()}
-
-async function load(){
- const offs=[...new Set(C.map(c=>c.off))];
- const om_u="https://api.open-meteo.com/v1/forecast?latitude="+C.map(c=>c.ll[0]).join(",")+"&longitude="+C.map(c=>c.ll[1]).join(",")+"&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,wind_speed_10m_max,wind_gusts_10m_max&hourly=temperature_2m,weather_code,snowfall,precipitation_probability,wind_speed_10m&timezone=Asia%2FTokyo&start_date=2026-12-03&end_date=2026-12-06";
- const jobs=[...offs.map(o=>get(JMA+"forecast/data/forecast/"+o+".json").then(d=>S.fc[o]=d)),
-  ...offs.map(o=>get(JMA+"warning/data/warning/"+o+".json").then(d=>{d.areaTypes.forEach(t=>t.areas.forEach(a=>S.wn[a.code]=a.warnings));if(o==="016000")document.getElementById("warnhead").textContent=d.headlineText?"기상청: "+d.headlineText:""})),
-  get(JMA+"forecast/data/overview_forecast/016000.json").then(d=>{S.ov=d;document.getElementById("ov").textContent=d.text}),
-  get(om_u).then(d=>S.om=Array.isArray(d)?d:[d])];
- const r=await Promise.allSettled(jobs);
- const f=S.fc["016000"];const rep=f?new Date(f[0].reportDatetime):null;
- document.getElementById("upd").textContent=rep?`기상청 ${f[0].publishingOffice} ${f[0].reportDatetime.slice(5,10).replace("-","/")+" "+f[0].reportDatetime.slice(11,16)} 발표 (일본 시간)`+(r.some(x=>x.status==="rejected")?" · 일부 못 불러옴":""):"기상청 예보를 못 불러왔어요. 아래 '기상청 원문'을 눌러 확인하세요.";
- renderWarn();render()}
-
-// 눈 애니메이션
-(()=>{const s=document.getElementById("snow");for(let i=0;i<24;i++){const f=document.createElement("span");f.className="flake";f.textContent=i%3?"•":"❄";f.style.left=Math.random()*96+"vw";f.style.fontSize=(6+Math.random()*10)+"px";f.style.animationDuration=(7+Math.random()*9)+"s";f.style.animationDelay=(-Math.random()*15)+"s";s.appendChild(f)}})();
-
-// 지도 + 레이더
-let gm=null,mk=[],iw=null,RT=[],ri=0,rl=null,timer=null;
-function pins(){if(!gm)return;const g=google.maps;mk.forEach(m=>m.setMap(null));mk=[];
- C.forEach((c,i)=>{const j=jma(c,sel),m=om(i,sel);const e=j.code?jc(j.code)[0]:m?WMO(m.c)[0]:"📍";
-  const lo=j.lo??(m&&Math.round(m.lo)),hi=j.hi??(m&&Math.round(m.hi));
-  const k=new g.Marker({map:gm,position:{lat:c.ll[0],lng:c.ll[1]},icon:{path:g.SymbolPath.CIRCLE,scale:0},label:{text:e,fontSize:"26px"},title:c.n});
-  k.addListener("click",()=>{const d=document.createElement("div");d.style.cssText="color:#222;font-size:13px;max-width:210px";const b=document.createElement("b");b.textContent=c.n;
-   d.append(b,document.createElement("br"),`${j.text||(m?WMO(m.c)[1]:"")}`,document.createElement("br"),`${lo??"–"}° / ${hi??"–"}°${m?` · 눈 ${m.sn.toFixed(1)}cm`:""}`);iw.setContent(d);iw.open({map:gm,anchor:k})});mk.push(k)})}
-function radar(i){if(!gm||!RT.length)return;ri=i;const t=RT[i],g=google.maps;
- const L=new g.ImageMapType({tileSize:new g.Size(256,256),opacity:.7,maxZoom:10,minZoom:4,getTileUrl:(c,z)=>z>10||z<4?null:`${JMA}jmatile/data/nowc/${t.b}/none/${t.v}/surf/hrpns/${z}/${c.x}/${c.y}.png`});
- gm.overlayMapTypes.push(L);const old=rl;rl=L;if(old)setTimeout(()=>{const a=gm.overlayMapTypes.getArray().indexOf(old);if(a>=0)gm.overlayMapTypes.removeAt(a)},400);
- const v=t.v,lab=`${+v.slice(4,6)}/${+v.slice(6,8)} `;const jt=new Date(Date.UTC(+v.slice(0,4),+v.slice(4,6)-1,+v.slice(6,8),+v.slice(8,10),+v.slice(10,12))+9*36e5);
- document.getElementById("rt").textContent=`${jt.getUTCHours()}:${String(jt.getUTCMinutes()).padStart(2,"0")} ${t.f?"예측":"관측"}`;document.getElementById("rr").value=i}
-async function loadRadar(){try{const[n1,n2]=await Promise.all([get(JMA+"jmatile/data/nowc/targetTimes_N1.json"),get(JMA+"jmatile/data/nowc/targetTimes_N2.json")]);
- const past=n1.filter(x=>x.elements.includes("hrpns")).slice(0,13).reverse().map(x=>({b:x.basetime,v:x.validtime,f:0}));
- const fut=n2.filter(x=>x.elements.includes("hrpns")).sort((a,b)=>a.validtime.localeCompare(b.validtime)).slice(0,12).map(x=>({b:x.basetime,v:x.validtime,f:1}));
- RT=past.concat(fut);const r=document.getElementById("rr");r.max=RT.length-1;radar(past.length-1)}catch(e){document.getElementById("rt").textContent="레이더 없음"}}
-document.getElementById("rr").oninput=e=>radar(+e.target.value);
-document.getElementById("rbtn").onclick=e=>{const b=e.currentTarget;if(timer){clearInterval(timer);timer=null;b.textContent="▶ 재생";b.setAttribute("aria-pressed","false")}else{b.textContent="⏸ 정지";b.setAttribute("aria-pressed","true");timer=setInterval(()=>radar((ri+1)%RT.length),700)}};
-function __wgl(){const g=google.maps;gm=new g.Map(document.getElementById("map"),{center:{lat:42.85,lng:141.3},zoom:8,maxZoom:13,gestureHandling:"greedy",mapTypeControl:false,streetViewControl:false,fullscreenControl:false,clickableIcons:false});
- iw=new g.InfoWindow();pins();loadRadar()}
-load();
+var PINS=[{"n": "삿포로", "ll": [43.0618, 141.3545], "e": "🌨", "d": ["12/3 (목) 🌨 눈 아침·저녁 흐림 0°/2°", "12/4 (금) 🌨 흐림 때때로 눈, 눈보라 -2°/2°", "12/5 (토) 🌨 흐림 한때 눈 -1°/3°", "12/6 (일) ☁️ 흐림 -1°/3°"]}, {"n": "오타루", "ll": [43.1907, 140.9947], "e": "🌨", "d": ["12/3 (목) 🌨 눈 또는 비 아침·저녁 흐림 0°/2°", "12/4 (금) 🌨 흐림 때때로 눈 -2°/2°", "12/5 (토) 🌨 흐림 한때 눈 -1°/3°", "12/6 (일) ☁️ 흐림 -1°/3°"]}, {"n": "신치토세 공항", "ll": [42.7752, 141.6923], "e": "🌨", "d": ["12/3 (목) 🌨 눈 아침·저녁 흐림 0°/2°", "12/4 (금) 🌨 흐림 때때로 눈, 눈보라 -2°/2°", "12/5 (토) 🌨 흐림 한때 눈 -1°/3°", "12/6 (일) ☁️ 흐림 -1°/3°"]}, {"n": "노보리베츠 온천", "ll": [42.496, 141.145], "e": "🌨", "d": ["12/3 (목) 🌨 흐림 아침부터 저녁 비 또는 눈 2°/5°", "12/4 (금) 🌥 흐림 때때로 맑음 -1°/3°", "12/5 (토) 🌨 흐림 한때 눈 1°/5°", "12/6 (일) 🌥 흐림 때때로 맑음 1°/6°"]}],RT=[["20261202173500", "20261202173500"], ["20261202174000", "20261202174000"], ["20261202174500", "20261202174500"], ["20261202175000", "20261202175000"], ["20261202175500", "20261202175500"], ["20261202180000", "20261202180000"], ["20261202180500", "20261202180500"], ["20261202181000", "20261202181000"], ["20261202181500", "20261202181500"], ["20261202182000", "20261202182000"], ["20261202182500", "20261202182500"], ["20261202183000", "20261202183000"], ["20261202183500", "20261202183500"]],JMA="https://www.jma.go.jp/bosai/jmatile/data/nowc/";
+var gm=null,iw=null,layer=null,ri=0,timer=null;
+function tlabel(v){var h=(+v.slice(8,10)+9)%24,m=v.slice(10,12);return h+":"+m}
+function showRadar(i){if(!gm||!RT.length)return;ri=i;var t=RT[i],g=google.maps;
+ var L=new g.ImageMapType({tileSize:new g.Size(256,256),opacity:0.7,getTileUrl:function(c,z){if(z>10||z<4)return null;return JMA+t[0]+"/none/"+t[1]+"/surf/hrpns/"+z+"/"+c.x+"/"+c.y+".png"}});
+ gm.overlayMapTypes.push(L);var old=layer;layer=L;
+ if(old)setTimeout(function(){var a=gm.overlayMapTypes.getArray(),k;for(k=0;k<a.length;k++)if(a[k]===old){gm.overlayMapTypes.removeAt(k);break}},400);
+ document.getElementById("rt").textContent=tlabel(t[1])+" 관측";document.getElementById("rr").value=i}
+function setTimes(list){if(!list||!list.length)return;RT=list;var r=document.getElementById("rr");r.max=RT.length-1;showRadar(RT.length-1)}
+function liveTimes(){try{var x=new XMLHttpRequest();x.open("GET",JMA+"targetTimes_N1.json");x.onload=function(){try{var a=JSON.parse(x.responseText),o=[],i;for(i=0;i<a.length&&o.length<13;i++)if(a[i].elements.indexOf("hrpns")>=0)o.push([a[i].basetime,a[i].validtime]);o.reverse();if(o.length)setTimes(o)}catch(e){}};x.send()}catch(e){}}
+function __wgl(){var g=google.maps;gm=new g.Map(document.getElementById("map"),{center:{lat:42.85,lng:141.3},zoom:8,maxZoom:13,gestureHandling:"greedy",mapTypeControl:false,streetViewControl:false,fullscreenControl:false,clickableIcons:false});
+ iw=new g.InfoWindow();
+ PINS.forEach(function(p){var m=new g.Marker({map:gm,position:{lat:p.ll[0],lng:p.ll[1]},icon:{path:g.SymbolPath.CIRCLE,scale:0},label:{text:p.e,fontSize:"28px"},title:p.n});
+  m.addListener("click",function(){var d=document.createElement("div");d.style.cssText="color:#222;font-size:13px;max-width:230px;line-height:1.5";var b=document.createElement("b");b.textContent=p.n;d.appendChild(b);
+   p.d.forEach(function(s){d.appendChild(document.createElement("br"));d.appendChild(document.createTextNode(s))});iw.setContent(d);iw.open(gm,m)})});
+ setTimes(RT);liveTimes()}
+document.getElementById("rr").oninput=function(){showRadar(+this.value)};
+document.getElementById("rbtn").onclick=function(){var b=this;if(timer){clearInterval(timer);timer=null;b.textContent="▶ 재생"}else{b.textContent="⏸ 정지";timer=setInterval(function(){showRadar((ri+1)%RT.length)},700)}};
 </script>
-<script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAA9EFrNWCj6KPlz1Rna_ab950MeYht1uo&callback=__wgl&loading=async&language=ko&region=JP"></script>
+<script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAA9EFrNWCj6KPlz1Rna_ab950MeYht1uo&callback=__wgl&language=ko&region=JP"></script>
 </body>
 </html>
