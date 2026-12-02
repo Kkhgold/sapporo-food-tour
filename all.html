@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>삿포로 종합정보</title>
+<meta name="description" content="삿포로 12.3–12.6 날씨(기상청)·일정·동선 지도·맛집·교통을 한 페이지에서">
+<meta property="og:type" content="website">
+<meta property="og:title" content="삿포로 종합정보 · 12.3–12.6">
+<meta property="og:description" content="날씨(기상청) · 일정·준비 · 동선·맛집 지도 · 교통 — 한 링크로">
+<meta property="og:image" content="https://kkhgold.github.io/sapporo-food-tour/og.jpg">
+<style>
+:root{--bg:#eef3f7;--card:#fff;--fg:#14202c;--line:#d6e0e8;--accent:#c2410c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d141b;--card:#151e28;--fg:#e6edf3;--line:#283543;--accent:#fb923c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d141b;--card:#151e28;--fg:#e6edf3;--line:#283543;--accent:#fb923c;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:15px/1.4 "Noto Sans KR",system-ui,-apple-system,sans-serif;overflow:hidden}
+.bar{display:flex;gap:4px;padding:6px max(8px,env(safe-area-inset-left)) 6px;background:var(--card);border-bottom:1px solid var(--line);height:58px}
+.bar button{flex:1;min-width:0;font:inherit;font-size:13px;font-weight:700;border:0;border-radius:10px;background:transparent;color:var(--fg);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0}
+.bar button span{font-size:20px;line-height:1}
+.bar button[aria-selected="true"]{background:var(--accent);color:#fff}
+.pane{position:absolute;top:58px;left:0;right:0;bottom:0;display:none}
+.pane.on{display:block}
+.pane iframe{width:100%;height:100%;border:0;display:block;background:var(--bg)}
+</style>
+</head>
+<body>
+<div class="bar" role="tablist">
+ <button role="tab" data-t="weather" aria-selected="true"><span>❄️</span>날씨</button>
+ <button role="tab" data-t="trip" aria-selected="false"><span>🗓</span>일정·준비</button>
+ <button role="tab" data-t="index" aria-selected="false"><span>🗺</span>동선·맛집</button>
+ <button role="tab" data-t="transport" aria-selected="false"><span>🚆</span>교통</button>
+</div>
+<div class="pane on" id="p-weather"><iframe title="날씨" src="weather.html"></iframe></div>
+<div class="pane" id="p-trip"><iframe title="일정·준비" data-src="trip.html"></iframe></div>
+<div class="pane" id="p-index"><iframe title="동선·맛집" data-src="index.html"></iframe></div>
+<div class="pane" id="p-transport"><iframe title="교통" data-src="transport.html"></iframe></div>
+<script>
+var TABS=["weather","trip","index","transport"];
+function show(t){if(TABS.indexOf(t)<0)t="weather";
+ TABS.forEach(function(k){var p=document.getElementById("p-"+k),f=p.querySelector("iframe");
+  p.className=k===t?"pane on":"pane";
+  if(k===t&&!f.getAttribute("src"))f.setAttribute("src",f.getAttribute("data-src"))});
+ var b=document.querySelectorAll(".bar button");for(var i=0;i<b.length;i++)b[i].setAttribute("aria-selected",b[i].getAttribute("data-t")===t?"true":"false");
+ try{history.replaceState(null,"","#"+t)}catch(e){}}
+document.querySelector(".bar").onclick=function(e){var b=e.target.closest?e.target.closest("button"):null;if(b)show(b.getAttribute("data-t"))};
+// 페이지 안 링크(예: '교통 가이드')를 누르면 해당 탭으로 전환
+TABS.forEach(function(k){var f=document.getElementById("p-"+k).querySelector("iframe");
+ f.addEventListener("load",function(){try{var m=f.contentWindow.location.pathname.match(/([a-z]+)\.html$/);var n=m?m[1]:"";
+  if(n&&n!==k&&TABS.indexOf(n)>=0){f.contentWindow.history.back();show(n)}}catch(e){}})});
+show((location.hash||"#weather").slice(1));
+</script>
+</body>
+</html>
