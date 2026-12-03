@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>공항에서 호텔까지</title>
+<meta name="description" content="신치토세 공항 도착 → JR 표 사기 → 쾌속 에어포트 → 삿포로역 → 삿포로 그랜드 호텔, 단계별 길 안내">
+<meta property="og:type" content="website">
+<meta property="og:title" content="🧭 신치토세 → 삿포로 그랜드 호텔 길 안내">
+<meta property="og:description" content="표 사기부터 호텔 입구까지 · 지도 · 일본어 표지판 · 12/3 13:10 도착">
+<meta property="og:image" content="https://kkhgold.github.io/sapporo-food-tour/og.jpg">
+<style>
+:root{--bg:#eef3f7;--card:#fff;--fg:#14202c;--muted:#5a6b7b;--line:#d6e0e8;--accent:#c2410c;--jr:#2f8f3a;--walk:#2563eb;--ok:#15803d;--snow:#e3edf5;--ink:#1e3a5f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d141b;--card:#151e28;--fg:#e6edf3;--muted:#93a3b3;--line:#283543;--accent:#fb923c;--jr:#5cc46a;--walk:#7fb0ff;--ok:#4ade80;--snow:#1b2733;--ink:#bcd3ea;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d141b;--card:#151e28;--fg:#e6edf3;--muted:#93a3b3;--line:#283543;--accent:#fb923c;--jr:#5cc46a;--walk:#7fb0ff;--ok:#4ade80;--snow:#1b2733;--ink:#bcd3ea;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;word-break:keep-all;background:var(--bg);color:var(--fg);font:15px/1.6 "Noto Sans KR",system-ui,-apple-system,sans-serif;padding:0 16px 60px;overflow-x:hidden}
+.wrap{max-width:760px;margin:0 auto}
+header{padding-top:20px}
+.eb{font:600 12px ui-monospace,monospace;letter-spacing:.08em;color:var(--accent)}
+h1{font-size:28px;line-height:1.2;margin:4px 0 6px;color:var(--ink)}
+.sum{display:flex;gap:6px;margin:10px 0}
+.sum div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 4px;text-align:center;font-size:12px;color:var(--muted)}
+.sum b{display:block;font:700 17px ui-monospace,monospace;color:var(--fg)}
+#map{height:42vh;min-height:250px;max-height:400px;border-radius:14px;overflow:hidden;background:var(--line);position:sticky;top:0;z-index:5;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.ctl{display:flex;gap:8px;align-items:center;margin:8px 0 4px;font-size:13px;color:var(--muted)}
+.ctl button{font:inherit;font-weight:700;border:1.5px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:5px 12px}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0 2px}.prog i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.step{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px}
+.step.cur{border-left-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.step.done{opacity:.6;border-left-color:var(--ok)}
+.sh{display:flex;align-items:center;gap:10px}
+.n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 14px ui-monospace,monospace;display:flex;align-items:center;justify-content:center}
+.step.done .n{background:var(--ok)}
+.sh h2{font-size:17px;margin:0;flex:1;line-height:1.3}.sh small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.step ol,.step ul{margin:8px 0 0;padding-left:20px}.step li{margin:3px 0}
+.sign{display:inline-block;background:#1f2937;color:#fde047;font:700 16px/1.3 "Hiragino Sans","Noto Sans JP",sans-serif;padding:4px 10px;border-radius:6px;margin:2px 2px 2px 0}
+.sign.g{background:#15803d;color:#fff}.sign.b{background:#1d4ed8;color:#fff}
+.tip{background:var(--snow);border-radius:10px;padding:8px 10px;font-size:13px;margin-top:8px}
+.warn{background:#fef3c7;color:#92400e;border-radius:10px;padding:8px 10px;font-size:13px;margin-top:8px}
+.chk{margin-top:10px;font:inherit;font-weight:700;width:100%;padding:9px;border-radius:10px;border:1.5px solid var(--ok);background:transparent;color:var(--ok)}
+.step.done .chk{background:var(--ok);color:#fff}
+.fl{width:100%;height:auto;display:block;margin-top:8px}
+.fl text{font:600 11px "Noto Sans KR",sans-serif;fill:var(--fg)}.fl .m{fill:var(--muted);font-size:10px}
+.fl rect{fill:var(--snow);stroke:var(--line)}.fl .p{fill:none;stroke:var(--accent);stroke-width:3;stroke-dasharray:6 5;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-22}}
+@media (prefers-reduced-motion:reduce){.fl .p{animation:none}}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}.tbl td{border-top:1px solid var(--line);padding:5px 4px;vertical-align:top}.tbl td:first-child{color:var(--muted);white-space:nowrap}
+.note{font-size:12px;color:var(--muted);margin-top:14px}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="eb">12/3 (목) · 신치토세 13:10 도착 · 2명</div>
+ <h1>🧭 신치토세 공항 → 삿포로 그랜드 호텔</h1>
+ <div class="sum"><div><b>1,230엔</b>1명 JR</div><div><b>37분</b>쾌속 에어포트</div><div><b>10분</b>역→호텔 지하</div></div>
+</header>
+
+<div id="map"></div>
+<div class="ctl"><button id="play" type="button">▶ 경로 보기</button><span id="where">단계를 누르면 지도에서 보여 줘요</span></div>
+<div class="prog"><i id="pg"></i></div><div class="note" style="margin:0" id="pgt">0 / 7 완료</div>
+
+<div class="step" data-s="0" data-ll="42.7862,141.6763" data-z="16">
+ <div class="sh"><div class="n">1</div><h2>입국 · 짐 찾기 · 현금 뽑기<small>국제선 터미널 2층 도착 로비</small></h2></div>
+ <ol><li>입국 심사 → 짐 찾기 → 세관을 지나 <b>도착 로비</b>로 나와요.</li>
+ <li><b>이온뱅크 ATM</b>에서 트래블월렛으로 엔화를 뽑아요. JR 자동발매기는 <b>현금만</b> 돼요.</li>
+ <li>2명이면 JR 요금 <b>2,460엔</b> + 점심값을 넉넉히 뽑아요.</li></ol>
+ <div class="tip">찾을 표지판 <span class="sign">ATM</span> <span class="sign">両替 Currency Exchange</span></div>
+ <button class="chk" type="button">완료 ✓</button>
+</div>
+
+<div class="step" data-s="1" data-ll="42.7880,141.6790" data-z="16">
+ <div class="sh"><div class="n">2</div><h2>국내선 터미널로 걸어가기<small>연결 통로 · 약 10분</small></h2></div>
+ <ol><li>도착 로비에서 <b>국내선</b> 표지를 따라가요. 2층(또는 3층) <b>연결 통로</b>로 이어져요.</li>
+ <li>통로를 지나면 국내선 2층 <b>센터플라자</b>예요. 점심(3층 라멘도장)과 기념품(2층)은 여기서.</li></ol>
+ <div class="tip">찾을 표지판 <span class="sign">国内線 Domestic</span> <span class="sign">連絡施設</span></div>
+ <svg class="fl" viewBox="0 0 340 150" role="img" aria-label="공항 이동 개념도: 국제선 2층에서 연결 통로로 국내선 2층 센터플라자, 에스컬레이터로 지하 1층 JR역">
+  <rect x="6" y="20" width="96" height="60" rx="8"/><text x="54" y="45" text-anchor="middle">국제선</text><text x="54" y="62" text-anchor="middle" class="m">2F 도착 로비</text>
+  <rect x="122" y="36" width="96" height="28" rx="6"/><text x="170" y="54" text-anchor="middle" class="m">연결 통로 ~10분</text>
+  <rect x="238" y="20" width="96" height="60" rx="8"/><text x="286" y="45" text-anchor="middle">국내선</text><text x="286" y="62" text-anchor="middle" class="m">2F 센터플라자</text>
+  <rect x="238" y="104" width="96" height="40" rx="8" style="fill:#2f8f3a;stroke:#2f8f3a"/><text x="286" y="128" text-anchor="middle" style="fill:#fff">B1 JR역</text>
+  <path class="p" d="M80 50 H140 M200 50 H260 M286 82 V102"/>
+  <text x="300" y="96" class="m">에스컬레이터</text>
+ </svg>
+ <button class="chk" type="button">완료 ✓</button>
+</div>
+
+<div class="step" data-s="2" data-ll="42.7876,141.6810" data-z="17">
+ <div class="sh"><div class="n">3</div><h2>지하 1층 JR 신치토세공항역으로<small>국내선 센터플라자 → 에스컬레이터</small></h2></div>
+ <ol><li>센터플라자 가운데에서 <b>JR 마크(초록)</b> 표지를 따라 에스컬레이터로 <b>B1</b>까지 내려가요.</li>
+ <li>개찰구와 발매기가 보이면 도착이에요. 일정표대로면 <b>15:00쯤</b>.</li></ol>
+ <div class="tip">찾을 표지판 <span class="sign g">JR線 Train</span> <span class="sign">新千歳空港駅</span></div>
+ <button class="chk" type="button">완료 ✓</button>
+</div>
+
+<div class="step" data-s="3" data-ll="42.7876,141.6810" data-z="17">
+ <div class="sh"><div class="n">4</div><h2>표 사기 (자동발매기 · 2장)<small>개찰구 앞 きっぷうりば</small></h2></div>
+ <ol><li>화면 오른쪽 위 <b>English</b>를 눌러요.</li>
+ <li>인원 버튼에서 <b>어른 2명</b>을 골라요.</li>
+ <li>요금 버튼 <span class="sign">札幌 1,230</span> 을 누르고 <b>2,460엔</b>을 넣어요.</li>
+ <li>표 2장과 거스름돈을 챙겨요.</li></ol>
+ <table class="tbl">
+  <tr><td>교통카드 있으면</td><td>표 안 사도 돼요. 잔액 1,230엔 이상이면 개찰구에 바로 찍어요.</td></tr>
+  <tr><td>카드로 사려면</td><td>옆 <b>지정석 발매기</b>나 초록색 <b>미도리노마도구치</b>(JR 창구).</td></tr>
+  <tr><td>앉아 가려면</td><td><b>u시트(4호차 지정석)</b> +1,000엔 · 지정석 발매기에서 카드 결제. 표가 2장씩(승차권+지정석권) 나와요.</td></tr>
+ </table>
+ <div class="tip">찾을 표지판 <span class="sign">きっぷうりば</span> <span class="sign g">みどりの窓口</span></div>
+ <button class="chk" type="button">완료 ✓</button>
+</div>
+
+<div class="step" data-s="4" data-ll="42.7876,141.6810" data-z="16">
+ <div class="sh"><div class="n">5</div><h2>개찰구 → 쾌속 에어포트 타기<small>약 10분마다 출발 · 이 역이 출발역</small></h2></div>
+ <ol><li>개찰구 위 전광판에서 <span class="sign">快速エアポート 札幌</span> 와 출발 시각·승강장을 봐요.</li>
+ <li>표를 개찰구에 넣고, 나오는 표를 <b>꼭 다시 챙겨요</b>(내릴 때 필요).</li>
+ <li>자유석은 <b>1~3·5~6호차</b>, u시트는 <b>4호차</b>. 줄 앞쪽에 서면 앉을 수 있어요.</li></ol>
+ <div class="warn">⚠️ 오늘은 눈과 낙뢰·짙은 안개 주의보가 나와 있어요. 전광판에 <b>遅れ(지연)</b> · <b>運休(운휴)</b> 가 보이면 역무원에게 "삿포로?" 하고 물어보세요.</div>
+ <button class="chk" type="button">완료 ✓</button>
+</div>
+
+<div class="step" data-s="5" data-ll="42.93,141.55" data-z="10">
+ <div class="sh"><div class="n">6</div><h2>열차 안 37분 · 삿포로역에서 내리기<small>미나미치토세 → 에니와 → 기타히로시마 → 신삿포로 → 삿포로</small></h2></div>
+ <ol><li>중간역(신삿포로 등)에선 내리지 않아요.</li>
+ <li>「次は 札幌(つぎは さっぽろ)」 방송이 나오면 내릴 준비.</li>
+ <li>내리면 <b>南口(남쪽 출구)</b> 표지를 따라 개찰구로. 종이표는 넣으면 회수돼요.</li></ol>
+ <div class="tip">찾을 표지판 <span class="sign">南口 South Exit</span> <span class="sign">札幌 Sapporo</span></div>
+ <button class="chk" type="button">완료 ✓</button>
+</div>
+
+<div class="step" data-s="6" data-ll="43.0655,141.3510" data-z="16">
+ <div class="sh"><div class="n">7</div><h2>삿포로역 → 삿포로 그랜드 호텔 (지하로 10분)<small>北1条西4丁目 · 체크인 15:00</small></h2></div>
+ <ol><li>남쪽 개찰구를 나와 <span class="sign b">地下鉄 / 大通</span> 표지를 따라 지하로 내려가요.</li>
+ <li>지하보행공간 <span class="sign">チ・カ・ホ</span> (삿포로역 앞 지하 보도)로 <b>남쪽(오도리 방향)</b>으로 쭉 걸어요. 눈 안 맞아요.</li>
+ <li>기타1조(北1条) 부근 <b>8번 출구</b> 쪽에서 <b>삿포로 그랜드 호텔 동관 B1</b> 연결 입구로 들어가요.</li>
+ <li>프런트에서 아고다 예약자 이름으로 체크인 (트윈룸 · 3박).</li></ol>
+ <div class="tip">찾을 표지판 <span class="sign">札幌グランドホテル</span> <span class="sign">8番出口</span></div>
+ <button class="chk" type="button">도착! ✓</button>
+</div>
+
+<p class="note">요금·노선은 2026-11-30 JR 홋카이도 안내 기준, 지도 위 철도선은 역을 이은 대략의 선이에요. 공항 안 층·통로 위치는 현장 표지판을 우선하세요. 체크 표시는 이 폰에만 저장돼요. <a href="all.html" target="_top">← 삿포로 종합정보</a> · <a href="transport.html">교통 가이드</a></p>
+</div>
+
+<script>
+var RAIL=[[42.7875,141.6810],[42.8237,141.6528],[42.8828,141.5786],[42.9846,141.5634],[43.0381,141.4729],[43.0482,141.4057],[43.0687,141.3508]];
+var WALK=[[43.0680,141.3512],[43.0668,141.3512],[43.0650,141.3510],[43.0635,141.3510],[43.0629,141.3507]];
+var AIR=[[42.7862,141.6763],[42.7871,141.6785],[42.7878,141.6800],[42.7875,141.6810]];
+var ST=[["신치토세공항역",RAIL[0]],["미나미치토세",RAIL[1]],["에니와",RAIL[2]],["기타히로시마",RAIL[3]],["신삿포로",RAIL[4]],["삿포로역",RAIL[6]]];
+var KEY="sp_route_v1",done=[];
+try{done=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){}
+var steps=document.querySelectorAll(".step");
+function paint(){var n=0,cur=-1,i;for(i=0;i<steps.length;i++){var d=done.indexOf(i)>=0;if(d)n++;else if(cur<0)cur=i;steps[i].className="step"+(d?" done":"")+(i===cur?" cur":"")}
+ document.getElementById("pg").style.width=(n/steps.length*100)+"%";document.getElementById("pgt").textContent=n+" / "+steps.length+" 완료"+(n===steps.length?" · 🎉 호텔 도착!":"")}
+paint();
+var gm=null,me=null,anim=null;
+function go(i){var s=steps[i];var p=s.getAttribute("data-ll").split(",");if(gm){gm.panTo({lat:+p[0],lng:+p[1]});gm.setZoom(+s.getAttribute("data-z"))}
+ document.getElementById("where").textContent=s.querySelector("h2").firstChild.textContent;
+ if(gm&&me)me.setPosition({lat:+p[0],lng:+p[1]})}
+for(var i=0;i<steps.length;i++)(function(i){var s=steps[i];
+ s.onclick=function(e){if(e.target.className==="chk"){var k=done.indexOf(i);if(k>=0)done.splice(k,1);else done.push(i);try{localStorage.setItem(KEY,JSON.stringify(done))}catch(x){}paint();
+   if(k<0&&i+1<steps.length){go(i+1);steps[i+1].scrollIntoView({behavior:"smooth",block:"center"})}return}
+  go(i)}})(i);
+function lerpPath(pts,n){var out=[],i,j;for(i=0;i<pts.length-1;i++)for(j=0;j<n;j++){var t=j/n;out.push({lat:pts[i][0]+(pts[i+1][0]-pts[i][0])*t,lng:pts[i][1]+(pts[i+1][1]-pts[i][1])*t})}out.push({lat:pts[pts.length-1][0],lng:pts[pts.length-1][1]});return out}
+document.getElementById("play").onclick=function(){if(!gm)return;if(anim){clearInterval(anim);anim=null}
+ var path=lerpPath(AIR,8).concat(lerpPath(RAIL,14)).concat(lerpPath(WALK,8)),k=0,b=new google.maps.LatLngBounds();path.forEach(function(p){b.extend(p)});gm.fitBounds(b,20);
+ var lab=document.getElementById("where");
+ anim=setInterval(function(){if(k>=path.length){clearInterval(anim);anim=null;lab.textContent="🏨 호텔 도착!";gm.panTo(path[path.length-1]);gm.setZoom(15);return}
+  me.setPosition(path[k]);lab.textContent=k<25?"🚶 공항 안 이동":k<110?"🚆 쾌속 에어포트 (37분)":"🚶 지하보도 치카호";k++},90)};
+function __rgl(){var g=google.maps;gm=new g.Map(document.getElementById("map"),{center:{lat:42.93,lng:141.5},zoom:9,gestureHandling:"greedy",mapTypeControl:false,streetViewControl:false,fullscreenControl:false,clickableIcons:false});
+ new g.Polyline({map:gm,path:lerpPath(RAIL,1),strokeColor:"#2f8f3a",strokeWeight:6,strokeOpacity:.9});
+ var dot={path:"M 0,-1 0,1",strokeOpacity:1,scale:3,strokeColor:"#2563eb"};
+ new g.Polyline({map:gm,path:lerpPath(AIR,1),strokeOpacity:0,icons:[{icon:dot,offset:"0",repeat:"10px"}]});
+ new g.Polyline({map:gm,path:lerpPath(WALK,1),strokeOpacity:0,icons:[{icon:dot,offset:"0",repeat:"10px"}]});
+ var iw=new g.InfoWindow();
+ ST.forEach(function(s,i){var m=new g.Marker({map:gm,position:{lat:s[1][0],lng:s[1][1]},icon:{path:g.SymbolPath.CIRCLE,scale:i===0||i===5?7:4,fillColor:"#fff",fillOpacity:1,strokeColor:"#2f8f3a",strokeWeight:3},title:s[0]});
+  m.addListener("click",function(){iw.setContent(s[0]);iw.open(gm,m)})});
+ [["✈️","신치토세 공항 국제선",AIR[0]],["🏨","삿포로 그랜드 호텔",WALK[WALK.length-1]]].forEach(function(x){var m=new g.Marker({map:gm,position:{lat:x[2][0],lng:x[2][1]},icon:{path:g.SymbolPath.CIRCLE,scale:0},label:{text:x[0],fontSize:"26px"},title:x[1]});m.addListener("click",function(){iw.setContent(x[1]);iw.open(gm,m)})});
+ me=new g.Marker({map:gm,position:{lat:AIR[0][0],lng:AIR[0][1]},icon:{path:g.SymbolPath.CIRCLE,scale:0},label:{text:"🧳",fontSize:"24px"},zIndex:99});
+ var b=new g.LatLngBounds();RAIL.concat(AIR).forEach(function(p){b.extend({lat:p[0],lng:p[1]})});gm.fitBounds(b,20)}
+</script>
+<script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAA9EFrNWCj6KPlz1Rna_ab950MeYht1uo&callback=__rgl&language=ko&region=JP"></script>
+</body>
+</html>
