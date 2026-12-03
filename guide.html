@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>삿포로 완벽 가이드</title>
+<meta name="description" content="삿포로 12/3~12/6 2인 — 시간대별 일정, 기상청 날씨, 이동법, 끼니별 추천과 일본어 주문, 준비물, 비상연락처">
+<meta property="og:type" content="website">
+<meta property="og:title" content="📖 삿포로 완벽 가이드 · 12/3–12/6 (2인)">
+<meta property="og:description" content="시간대별 일정 · 기상청 날씨 · 이동 · 끼니별 추천 + 일본어 주문 · 비상연락처">
+<meta property="og:image" content="https://kkhgold.github.io/sapporo-food-tour/og.jpg">
+<style>
+:root{--bg:#eef3f7;--card:#fff;--fg:#14202c;--muted:#5a6b7b;--line:#d6e0e8;--accent:#c2410c;--ok:#15803d;--snow:#e3edf5;--ink:#1e3a5f;--move:#2f8f3a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d141b;--card:#151e28;--fg:#e6edf3;--muted:#93a3b3;--line:#283543;--accent:#fb923c;--ok:#4ade80;--snow:#1b2733;--ink:#bcd3ea;--move:#5cc46a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d141b;--card:#151e28;--fg:#e6edf3;--muted:#93a3b3;--line:#283543;--accent:#fb923c;--ok:#4ade80;--snow:#1b2733;--ink:#bcd3ea;--move:#5cc46a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;word-break:keep-all;background:var(--bg);color:var(--fg);font:15px/1.6 "Noto Sans KR",system-ui,-apple-system,sans-serif;padding:0 16px 60px;overflow-x:hidden}
+.wrap{max-width:780px;margin:0 auto}
+header{padding-top:20px}
+.eb{font:600 12px ui-monospace,monospace;letter-spacing:.08em;color:var(--accent)}
+h1{font-size:28px;line-height:1.2;margin:4px 0;color:var(--ink)}
+.sub{color:var(--muted);font-size:13px;margin:0}
+.dnav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;padding:8px 0}
+.dnav a{flex:1;text-align:center;text-decoration:none;color:var(--fg);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:5px 0;font-weight:700;line-height:1.2}
+.dnav a small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.dnav a.today{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.quick a{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;text-decoration:none;color:var(--fg);font-size:12px;font-weight:700}
+.quick a span{display:block;font-size:22px}
+.now{margin-top:12px;background:var(--accent);color:#fff;border-radius:14px;padding:10px 14px;display:none}
+.now b{font-size:16px}.now p{margin:2px 0 0;font-size:13px}
+.day{margin-top:18px;scroll-margin-top:60px}
+.dh{background:var(--ink);color:var(--bg);border-radius:14px 14px 0 0;padding:10px 14px}
+.dh h2{margin:0;font-size:20px}.dh h2 small{font-size:13px;font-weight:400;opacity:.85;margin-left:4px}
+.wx{font-size:13px;opacity:.9}
+.tl{list-style:none;margin:0;padding:6px 0;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px}
+.sl{display:flex;gap:10px;padding:9px 14px;border-top:1px solid var(--line);position:relative}.sl:first-child{border-top:0}
+.sl.move{background:linear-gradient(90deg,rgba(47,143,58,.08),transparent)}
+.sl.cur{background:rgba(194,65,12,.1);box-shadow:inset 4px 0 0 var(--accent)}
+.sl.past{opacity:.55}
+.tm{flex:0 0 46px;font:700 14px ui-monospace,monospace;color:var(--accent);padding-top:1px}
+.sb{min-width:0;flex:1}.sb b{font-size:15px}.sb p{margin:3px 0 0;font-size:13.5px}
+.sb a{color:var(--accent);font-weight:700}
+.tip{color:var(--muted)}.warn{color:#b45309}.bring{color:var(--ink)}
+.pks{display:grid;gap:6px;margin-top:6px}
+.pk{display:flex;gap:8px;align-items:center;background:var(--snow);border-radius:10px;padding:7px 9px}
+.pk>div{flex:1;min-width:0}.pk b{font-size:14px}.pk .r{color:var(--accent);font-weight:700;font-size:13px}.pk small{display:block;font-size:11.5px;color:var(--muted)}
+.pk p{margin:1px 0 0;font-size:12.5px}
+.ord{flex:0 0 auto;font:inherit;font-size:13px;font-weight:700;border:0;border-radius:10px;background:var(--accent);color:#fff;padding:8px 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:18px}
+.card h2{margin:0 0 6px;font-size:18px;color:var(--ink)}
+.card ul{margin:0;padding-left:18px;font-size:14px}.card li{margin:3px 0}
+.card table{width:100%;border-collapse:collapse;font-size:13.5px}.card td{border-top:1px solid var(--line);padding:6px 4px;vertical-align:top}.card td:first-child{color:var(--muted);white-space:nowrap}
+.card a{color:var(--accent);font-weight:700}
+#ov{position:fixed;inset:0;z-index:50;background:#fff;color:#111;display:none;flex-direction:column;padding:24px 20px;overflow:auto;word-break:normal;overflow-wrap:anywhere;line-break:strict}
+#ov.on{display:flex}
+#ov .x{align-self:flex-end;font:inherit;font-size:16px;font-weight:700;border:0;background:#eee;border-radius:10px;padding:8px 14px}
+#ov .shop{font-size:15px;color:#666;margin-top:10px}
+#ov .ppl{font:700 24px "Hiragino Sans","Noto Sans JP",sans-serif;background:#fde68a;border-radius:12px;padding:10px 14px;align-self:flex-start;margin-top:8px}
+#ov .say{font:700 30px/1.5 "Hiragino Sans","Noto Sans JP",sans-serif;margin:16px 0}
+#ov .ph2{font:600 18px/1.9 "Hiragino Sans","Noto Sans JP",sans-serif}
+#ov .ko{font-size:14px;color:#555;margin-top:16px;border-top:1px solid #ddd;padding-top:12px}
+.note{font-size:12px;color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="eb">SAPPORO · 12/3 (목) – 12/6 (일) · 2인 · 삿포로 그랜드 호텔</div>
+ <h1>📖 삿포로 완벽 가이드</h1>
+ <p class="sub">시간대별로 할 일 · 이동 방법 · 그 시간에 먹을 곳(🗣 누르면 일본어 주문 화면) · 챙길 것. 날씨는 일본 기상청 12/3 11:00 발표.</p>
+ <div class="quick">
+  <a href="route.html"><span>🧭</span>공항→호텔</a><a href="eat.html"><span>🍣</span>먹거리 63곳</a><a href="weather.html"><span>❄️</span>날씨·레이더</a>
+  <a href="transport.html"><span>🚆</span>교통·투어</a><a href="trip.html"><span>✅</span>준비 체크</a><a href="#sos"><span>🆘</span>비상연락</a>
+ </div>
+ <div class="now" id="now"></div>
+</header>
+<nav class="dnav"><a href="#d03" data-d="2026-12-03">12/3<small>목</small></a><a href="#d04" data-d="2026-12-04">12/4<small>금</small></a><a href="#d05" data-d="2026-12-05">12/5<small>토</small></a><a href="#d06" data-d="2026-12-06">12/6<small>일</small></a></nav>
+<section class="day" id="d03" data-d="2026-12-03"><div class="dh"><h2>12/3 (목) <small>출발 · 도착 · 스스키노 첫날밤</small></h2><span class="wx">❄️ 눈 · -1° / 2° <small>(기온 일부 모델값)</small></span></div><ol class="tl"><li class="sl " data-t="06:00"><span class="tm">06:00</span><div class="sb"><b>🚗 동탄 출발</b></div></li><li class="sl " data-t="07:00"><span class="tm">07:00</span><div class="sb"><b>🅿️ 인천공항 T1 주차대행</b><p>맥서브 엠파킹 단기주차 B1층 A구역 15 (예약 완료)</p></div></li><li class="sl " data-t="07:20"><span class="tm">07:20</span><div class="sb"><b>🧳 트리니티 항공 체크인</b><p>T1 · 수하물 맡기고 → 보안검색 → 면세(신세계 장바구니 수령)</p><p class="bring">🎒 여권 · 국제운전면허증 · 보조배터리는 기내로 · 비짓재팬 QR 캡처</p></div></li><li class="sl " data-t="10:20"><span class="tm">10:20</span><div class="sb"><b>✈️ 인천 → 신치토세 (13:10 도착)</b></div></li><li class="sl " data-t="13:10"><span class="tm">13:10</span><div class="sb"><b>🛬 입국 · ATM · 공항 점심</b><p>국제선 도착로비 <b>이온뱅크 ATM</b>에서 트래블월렛 엔화 인출 → 연결통로로 국내선</p><p>점심: 국내선 3층 <b>홋카이도 라멘도장</b>(라멘 10곳 모임) · 2층 칼비 포테리코 · 키노토야 소프트(줄 길면 시내에서)</p><p class="tip">💡 길 안내는 <a href="route.html">🧭 공항→호텔 7단계</a>를 그대로 따라가세요.</p></div></li><li class="sl move" data-t="15:00"><span class="tm">15:00</span><div class="sb"><b>🚆 JR 쾌속 에어포트 → 삿포로역</b><p>B1 JR역 · 자동발매기 <b>札幌 1,230엔 × 2</b>(현금) · 37분</p><p class="warn">⚠️ 오늘 낙뢰·짙은 안개 주의보 · 눈 → 전광판 <b>遅れ(지연)</b> 확인</p></div></li><li class="sl " data-t="16:00"><span class="tm">16:00</span><div class="sb"><b>🏨 삿포로 그랜드 호텔 체크인</b><p>삿포로역 南口 → 지하보도 <b>치카호</b>로 남쪽 10분 → 동관 B1 연결 입구 · 트윈 3박 · 조식 불포함</p></div></li><li class="sl move" data-t="17:00"><span class="tm">17:00</span><div class="sb"><b>🚶 스스키노로 이동</b><p>호텔 → 지하로 오도리역 → 스스키노역까지 지하상가 <b>폴타운</b>으로 눈 안 맞고 15분</p></div></li><li class="sl " data-t="18:00"><span class="tm">18:00</span><div class="sb"><b>🍽 첫 저녁 (셋 중 하나)</b><p><b>추천 1순위: 징기스칸</b> — 마사진은 17시 오픈 전 줄 서기, 다루마는 회전 빠름. 색다른 걸 원하면 몬자야키(쿠우야 ★4.9), 국물이 당기면 스미레·수프카레.</p><div class="pks"><div class="pk"><div><b>마사진 스스키노 본점</b> <span class="r">★4.8</span><small>스스키노 · 17:00~23:00</small><p>👫 계단모리 1 + 밥 중 2 + 생맥주 2 · <b>약 6,600엔</b></p></div><button type="button" class="ord" data-i="0">🗣 주문</button></div><div class="pk"><div><b>징기스칸 다루마 본점</b> <span class="r">★4</span><small>스스키노 · 17:00~05:00</small><p>👫 징기스칸 2 + 상 램 1 + 밥 2 + 생맥주 2 · <b>약 5,500엔</b></p></div><button type="button" class="ord" data-i="1">🗣 주문</button></div><div class="pk"><div><b>츠키시마 몬자 쿠우야 스스키노</b> <span class="r">★4.9</span><small>스스키노 · 11:00~24:00</small><p>👫 명란·떡·치즈 몬자 1 + 돼지김치 몬자 1 + 생맥주 2 · <b>약 5,000엔</b></p></div><button type="button" class="ord" data-i="2">🗣 주문</button></div><div class="pk"><div><b>스미레 스스키노점</b> <span class="r">★3.9</span><small>스스키노 · 11:00~24:00</small><p>👫 미소라멘 1 + 차슈 미소 1 · <b>약 2,500엔</b></p></div><button type="button" class="ord" data-i="3">🗣 주문</button></div><div class="pk"><div><b>오다시 식당 타누키코지 본점</b> <span class="r">★4.5</span><small>타누키코지 · 11:00~15:00, 17:30~21:00</small><p>👫 아부리 치킨 고젠 2 · <b>4,380엔</b></p></div><button type="button" class="ord" data-i="4">🗣 주문</button></div></div></div></li><li class="sl " data-t="20:00"><span class="tm">20:00</span><div class="sb"><b>🛍 쇼핑</b><p><b>돈키호테 타누키코지</b>(24시간, 여권 지참 시 5,000엔 이상 면세) · 스탠다드 프로덕트 · 세이코마트(홋카이도 편의점, 핫셰프 도시락) · 내일 아침 빵: <b>돈구리</b>(21시 마감)</p><p class="bring">🎒 여권 (면세)</p></div></li><li class="sl " data-t="21:30"><span class="tm">21:30</span><div class="sb"><b>🍨 시메파르페 (선택)</b><p>삿포로식 '마무리 파르페' — 술·저녁 뒤에 먹는 문화</p><div class="pks"><div class="pk"><div><b>파르페테리아 팔 (시메파르페)</b> <span class="r">★4.5</span><small>스스키노 · 18:00~24:00</small><p>👫 서로 다른 시즌 파르페 2 · <b>약 4,000~6,000엔</b></p></div><button type="button" class="ord" data-i="5">🗣 주문</button></div></div></div></li></ol></section><section class="day" id="d04" data-d="2026-12-04"><div class="dh"><h2>12/4 (금) <small>일일투어 · 노보리베츠 · 도야호 · 사이로 전망대</small></h2><span class="wx">☁️ 흐림 때때로 눈 · -3° / 1°</span></div><ol class="tl"><li class="sl " data-t="06:00"><span class="tm">06:00</span><div class="sb"><b>⏰ 기상</b><p class="warn">⚠️ 오늘 눈·눈보라 예보 · 투어 버스 지연 가능 → 투어사 카톡/메일 공지 확인</p></div></li><li class="sl " data-t="07:00"><span class="tm">07:00</span><div class="sb"><b>🥐 아침</b><p>호텔 근처 <b>블랑제</b>(08:00 오픈)는 늦을 수 있으니 어제 산 빵이나 세이코마트·로손 · 삿포로역 지하 <b>아피아</b> 카페</p><div class="pks"><div class="pk"><div><b>블랑제 다이도생명빌딩점</b> <span class="r">★4.2</span><small>삿포로역~오도리 · 08:00~21:00</small><p>👫 빵 3개 + 커피 2 · <b>약 1,200엔</b></p></div><button type="button" class="ord" data-i="6">🗣 주문</button></div></div></div></li><li class="sl move" data-t="08:20"><span class="tm">08:20</span><div class="sb"><b>🚌 삿포로역 집합 (08:30 출발)</b><p>호텔 → 치카호로 삿포로역 10분 · 집합 장소는 투어 바우처 확인</p><p class="bring">🎒 바우처 · 엔화 현금(입장료·온천·점심) · 핫팩 · 장갑 · 미끄럼 방지 신발 · 수건(온천)</p></div></li><li class="sl " data-t="09:40"><span class="tm">09:40</span><div class="sb"><b>🗿 마코마나이 타키노 영원</b><p>두대불전(라벤더 언덕 속 대불) · 모아이상 · 스톤헨지 · 겨울엔 눈 속 대불 머리만 보여요</p></div></li><li class="sl " data-t="11:40"><span class="tm">11:40</span><div class="sb"><b>♨️ 노보리베츠</b><p><b>지옥계곡</b> 산책로(눈길 미끄럼 주의) · 당일온천(1인 약 1,000~2,000엔, 수건 대여 별도) · 점심은 온천가에서 간단히</p></div></li><li class="sl " data-t="15:30"><span class="tm">15:30</span><div class="sb"><b>🏔 사이로 전망대 · 도야호</b><p>도야호 전경 · 간식 매점</p></div></li><li class="sl " data-t="16:40"><span class="tm">16:40</span><div class="sb"><b>🗻 요테이산 · 아게이모</b><p>홋카이도식 감자튀김 꼬치 <b>아게이모</b>(약 300엔)</p></div></li><li class="sl " data-t="18:30"><span class="tm">18:30</span><div class="sb"><b>🏙 삿포로역 도착</b></div></li><li class="sl " data-t="19:00"><span class="tm">19:00</span><div class="sb"><b>🍣 저녁 — 역에서 바로</b><p>투어 끝나고 피곤하니 <b>역 건물 안</b>에서 해결: 스텔라플레이스 6층 회전초밥(대기 길면 번호표 먼저) 또는 역 근처 수프카레</p><div class="pks"><div class="pk"><div><b>네무로 하나마루 스텔라플레이스점</b> <span class="r">★4.2</span><small>삿포로역 · 11:00~22:00</small><p>👫 1인 8~10접시 + 꽃게 된장국 1 · <b>약 6,000~7,000엔</b></p></div><button type="button" class="ord" data-i="7">🗣 주문</button></div><div class="pk"><div><b>오쿠시바쇼텐 에키마에 소세이지</b> <span class="r">★4.6</span><small>삿포로역 · 11:00~15:00, 17:00~21:00</small><p>👫 치킨 1 + 야채 1, 둘 다 새우 육수 · 맵기 3 · <b>약 4,500엔</b></p></div><button type="button" class="ord" data-i="8">🗣 주문</button></div><div class="pk"><div><b>에비소바 이치겐 총본점</b> <span class="r">★4.3</span><small>스스키노 서쪽 · 11:00~03:00</small><p>👫 새우 미소(굵은면) 1 + 새우 소금(가는면) 1, 국물 そのまま · <b>약 2,200엔</b></p></div><button type="button" class="ord" data-i="9">🗣 주문</button></div></div></div></li><li class="sl " data-t="20:00"><span class="tm">20:00</span><div class="sb"><b>🛒 칼디 털기</b><p>칼디 커피팜(삿포로역 에스타·아피아 쪽) · 요츠바 화이트코지 소프트</p></div></li><li class="sl " data-t="21:00"><span class="tm">21:00</span><div class="sb"><b>🏨 숙소 복귀</b></div></li></ol></section><section class="day" id="d05" data-d="2026-12-05"><div class="dh"><h2>12/5 (토) <small>오타루 · 크리스마스 마켓 · T38 야경</small></h2><span class="wx">❄️ 눈 · -2° / 2° · 강수 60%</span></div><ol class="tl"><li class="sl " data-t="07:00"><span class="tm">07:00</span><div class="sb"><b>☕ 아침</b><p>호텔 근처 빵집이나 편의점</p></div></li><li class="sl move" data-t="08:30"><span class="tm">08:30</span><div class="sb"><b>🚆 JR 오타루행 (09:10 차)</b><p>삿포로역 → <b>미나미오타루역(南小樽)</b> 하차 · 약 800엔 × 2 · 약 35~45분 · 왼쪽 창가 자리면 바다 보여요</p><p class="tip">💡 교통카드 있으면 그냥 찍고 타요. 오타루행(小樽)이 아닌 데이네·호시미행은 안 가요.</p></div></li><li class="sl " data-t="09:40"><span class="tm">09:40</span><div class="sb"><b>🍰 르타오 본점 · 메르헨 교차로</b><p>미나미오타루역에서 걸어서 7분 · 르타오 2층 카페 더블 프로마주 · 맞은편 기타카로 슈크림 · 롯카테이 버터샌드 · <b>오르골당</b>(오르골 쇼핑) · <b>이카타로혼포</b> 구운 오징어</p><div class="pks"><div class="pk"><div><b>르타오 본점</b> <span class="r">★4.3</span><small>오타루 · 09:00~18:00</small><p>👫 더블 프로마주 세트 2 · <b>약 2,500엔</b></p></div><button type="button" class="ord" data-i="10">🗣 주문</button></div><div class="pk"><div><b>기타카로 오타루본관</b> <span class="r">★4.3</span><small>오타루 · 10:00~18:00</small><p>👫 슈크림 2 + 바움쿠헨 1 · <b>약 1,000~2,000엔</b></p></div><button type="button" class="ord" data-i="11">🗣 주문</button></div><div class="pk"><div><b>롯카테이 오타루운하점</b> <span class="r">★4.3</span><small>오타루 · 10:00~18:00</small><p>👫 버터샌드 5개입 2박스 (기념품) · <b>약 1,500엔~</b></p></div><button type="button" class="ord" data-i="12">🗣 주문</button></div></div></div></li><li class="sl move" data-t="11:00"><span class="tm">11:00</span><div class="sb"><b>🚶 사카이마치 거리 → 오타루 운하</b><p>메르헨 교차로에서 사카이마치 거리 따라 운하까지 15분 · 운하 다리 위가 사진 명소</p></div></li><li class="sl " data-t="11:30"><span class="tm">11:30</span><div class="sb"><b>🍱 오타루 점심 (해산물)</b><p>텐동(텐우니) 예약했다면 그쪽으로. 아니면 초밥거리 또는 운하 근처 우니동.</p><div class="pks"><div class="pk"><div><b>하타스시</b> <span class="r">★4.6</span><small>오타루 · 11:00~14:00, 16:30~19:00</small><p>👫 오마카세 11관 2 · <b>13,200엔</b></p></div><button type="button" class="ord" data-i="13">🗣 주문</button></div><div class="pk"><div><b>오타루 마사스시 본점</b> <span class="r">★4.2</span><small>오타루 · 11:00~15:00, 17:00~21:00</small><p>👫 상급 니기리 2 · <b>약 8,000~12,000엔</b></p></div><button type="button" class="ord" data-i="14">🗣 주문</button></div><div class="pk"><div><b>성게 전문점 요이치야</b> <span class="r">★4.8</span><small>오타루 · 10:00~17:00</small><p>👫 생우니동 1 + 우니 반반동 1 · <b>약 12,000~16,000엔</b></p></div><button type="button" class="ord" data-i="15">🗣 주문</button></div><div class="pk"><div><b>키타노 돈부리야 타키나미 (산카쿠시장)</b> <span class="r">★4.2</span><small>오타루 · 07:00~17:30</small><p>👫 골라 담기 덮밥 2 (우니·이쿠라·게·새우) · <b>약 7,000엔</b></p></div><button type="button" class="ord" data-i="16">🗣 주문</button></div></div></div></li><li class="sl move" data-t="13:17"><span class="tm">13:17</span><div class="sb"><b>🚆 오타루역 → 삿포로 (12:53 · 13:17 · 13:53 차)</b><p>오타루역에서 탐 · 800엔 × 2 · 산카쿠시장이 역 바로 옆이라 시간 남으면 구경</p></div></li><li class="sl " data-t="15:00"><span class="tm">15:00</span><div class="sb"><b>✨ 빈 시간 추천 (택1)</b><p>① <b>니조시장 + 타누키코지</b> 산책(시장은 오후 일찍 닫는 집 많음) ② <b>삿포로 맥주 박물관</b>(무료 · 유료 시음) → 그대로 맥주원 저녁 ③ <b>시계탑·구 도청</b> 사진 → 오도리 <b>키노토야</b> 카페 ④ 호텔에서 1시간 쉬기 (오늘 밤 일정 길어요)</p></div></li><li class="sl " data-t="18:00"><span class="tm">18:00</span><div class="sb"><b>🍻 저녁</b><p>크리스마스 마켓(오도리) 가기 좋은 스스키노·오도리 쪽으로. 맥주 박물관에 갔다면 맥주원 징기스칸 무제한.</p><div class="pks"><div class="pk"><div><b>우미에 미나미4조점</b> <span class="r">★4.7</span><small>스스키노 · 16:00~24:00</small><p>👫 3,500엔 세트 2 + 음료 무제한 2 · <b>약 10,000엔</b></p></div><button type="button" class="ord" data-i="17">🗣 주문</button></div><div class="pk"><div><b>로바다야키 우타리</b> <span class="r">★4.8</span><small>스스키노 · 17:00~23:00</small><p>👫 홋케 1 + 가리비 1 + 꼬치 모둠 1 + 생맥주 4 · <b>약 10,000~12,000엔</b></p></div><button type="button" class="ord" data-i="18">🗣 주문</button></div><div class="pk"><div><b>삿포로 맥주원</b> <span class="r">★4.2</span><small>삿포로역 동쪽 · 11:30~21:00</small><p>👫 1명 맥주 무제한 + 1명 음료 무제한 · <b>약 10,500엔 (리뷰)</b></p></div><button type="button" class="ord" data-i="19">🗣 주문</button></div><div class="pk"><div><b>라멘 하루카</b> <span class="r">★4.8</span><small>스스키노 · 11:00~15:00, 17:00~23:00</small><p>👫 라멘 2 + 교자 1 · <b>약 3,000엔</b></p></div><button type="button" class="ord" data-i="20">🗣 주문</button></div></div></div></li><li class="sl " data-t="19:00"><span class="tm">19:00</span><div class="sb"><b>🎄 삿포로 크리스마스 마켓 · 화이트 일루미네이션</b><p>오도리 공원 2초메 · 뱅쇼(따뜻한 와인)·소시지 · 일루미네이션은 오도리~에키마에도리</p><p class="bring">🎒 핫팩 · 장갑 — 밤 영하</p></div></li><li class="sl move" data-t="20:00"><span class="tm">20:00</span><div class="sb"><b>🌃 JR타워 T38 전망대</b><p>삿포로역 JR타워 38층 · 약 22시까지 · 성인 약 1,000엔대 · 미리 표 사면 편해요</p><p class="tip">💡 오도리 → 삿포로역까지 치카호로 10분 · 끝나면 호텔까지 다시 10분</p></div></li></ol></section><section class="day" id="d06" data-d="2026-12-06"><div class="dh"><h2>12/6 (일) <small>체크아웃 · 귀국</small></h2><span class="wx">☁️ 흐림 · -3° / 2° · 강수 30%</span></div><ol class="tl"><li class="sl " data-t="08:00"><span class="tm">08:00</span><div class="sb"><b>☕ 아침</b><p>호텔 근처 · 남은 엔화 쓰기</p></div></li><li class="sl " data-t="09:30"><span class="tm">09:30</span><div class="sb"><b>🧳 짐 정리 · 체크아웃 (11:00까지)</b><p class="bring">🎒 여권 · 면세품 봉투 미개봉 · 보조배터리 기내 · 액체는 위탁</p></div></li><li class="sl move" data-t="10:00"><span class="tm">10:00</span><div class="sb"><b>🚆 삿포로역 → 신치토세 (쾌속 에어포트)</b><p>1,230엔 × 2 · 37분 · 일요일 오전 공항행 붐빔 → 줄 앞쪽 또는 u시트(+1,000엔)</p><p class="warn">⚠️ 눈 오면 지연 → 한 대 일찍 타기</p></div></li><li class="sl " data-t="11:00"><span class="tm">11:00</span><div class="sb"><b>🍜 공항 점심 · 쇼핑</b><p>국내선 3층 라멘도장·회전초밥 · 2층 기념품: 로이스 초콜릿, 시로이코이비토, 롯카테이, 르타오 · 마지막 키노토야 소프트</p></div></li><li class="sl " data-t="12:30"><span class="tm">12:30</span><div class="sb"><b>🛂 국제선 수속 · 면세점</b><p>국내선 → 국제선 연결통로 10분 · 출국심사 후 면세</p></div></li><li class="sl " data-t="14:40"><span class="tm">14:40</span><div class="sb"><b>✈️ 신치토세 → 인천 (18:10 도착)</b></div></li><li class="sl " data-t="18:10"><span class="tm">18:10</span><div class="sb"><b>🅿️ 인천 T1 · 주차대행 차량 인수</b></div></li><li class="sl " data-t="19:40"><span class="tm">19:40</span><div class="sb"><b>🏠 동탄 도착</b></div></li></ol></section>
+
+<div class="card"><h2>💴 돈 · 결제</h2><ul>
+ <li><b>현금 필수:</b> JR 자동발매기, 시장·작은 식당, 온천, 투어 입장료. 1인 2~3만 엔 정도 뽑아 두면 편해요.</li>
+ <li><b>카드:</b> 백화점·돈키호테·체인 식당·편의점 OK. 이자카야·라멘 식권기는 현금만인 곳 많아요.</li>
+ <li><b>면세:</b> 같은 날 같은 가게 5,000엔(세전) 이상 + 여권. 소모품은 봉투 뜯지 말고 출국 때까지.</li>
+ <li><b>현지 교통비(2인):</b> 공항↔삿포로 1,230×2×2 = 4,920엔 · 오타루 왕복 약 800×2×2 = 3,200엔 · T38 약 1,000엔대×2.</li>
+</ul></div>
+
+<div class="card"><h2>🧥 겨울 삿포로 생존법</h2><ul>
+ <li><b>미끄럼:</b> 횡단보도 흰 선과 지하철 입구가 제일 미끄러워요. 펭귄처럼 보폭 작게. 신발용 아이젠은 돈키호테·편의점에서 약 1,000엔.</li>
+ <li><b>지하로 다니기:</b> 삿포로역 ↔ 오도리 ↔ 스스키노는 지하보도(치카호·폴타운)로 이어져서 눈 안 맞아요.</li>
+ <li><b>옷:</b> 실내는 덥고 밖은 영하 → 얇게 여러 겹 + 패딩. 핫팩은 편의점에서.</li>
+ <li><b>JR 지연:</b> 눈 오면 늦어요. JR 홋카이도 운행정보(jrhokkaido.co.jp) · 공항 갈 땐 한 대 일찍.</li>
+</ul></div>
+
+<div class="card" id="sos"><h2>🆘 비상 연락처</h2><table>
+ <tr><td>경찰</td><td><b>110</b></td></tr>
+ <tr><td>구급·화재</td><td><b>119</b> (구급차 무료)</td></tr>
+ <tr><td>외국인 관광객 핫라인</td><td>050-3816-2787 (24시간, 영어 등)</td></tr>
+ <tr><td>주삿포로 대한민국 총영사관</td><td>011-218-0288 · 기타3조 니시21초메 (근무시간 외 긴급은 외교부 영사콜센터 +82-2-3210-0404)</td></tr>
+ <tr><td>호텔</td><td>삿포로 그랜드 호텔 · 北1条西4丁目 · 체크아웃 11:00</td></tr>
+ <tr><td>항공</td><td>트리니티 항공 · 귀국 12/6 14:40 신치토세 → 18:10 인천</td></tr>
+</table></div>
+
+<p class="note">일정은 여행 준비 페이지(trip.html)를 바탕으로 했고, 식당 별점은 구글 지도, 가격은 리뷰·메뉴 기준 어림값이에요. 투어 집합 장소·시간은 바우처가 우선이에요. 시간대 강조(지금 할 일)는 이 폰의 일본 시간 기준이에요. <a href="all.html" target="_top">← 삿포로 종합정보</a></p>
+</div>
+
+<div id="ov" role="dialog" aria-modal="true" aria-label="일본어 주문 화면">
+ <button class="x" type="button" id="ovx">✕ 닫기</button>
+ <div class="shop" id="ovs"></div><div class="ppl">2名です</div><div class="say" id="ovo"></div>
+ <div class="ph2">すみません、注文お願いします。<br>お会計お願いします。</div><div class="ko" id="ovk"></div>
+</div>
+<script>
+var PK=[{"n": "마사진 스스키노 본점", "j": "成吉思汗 まさじん 本店", "o": "厳選階段盛りを1つ、ライス中を2つ、生ビールを2つお願いします。", "combo": "계단모리 1 + 밥 중 2 + 생맥주 2", "total": "약 6,600엔"}, {"n": "징기스칸 다루마 본점", "j": "成吉思汗 だるま 本店", "o": "ジンギスカンを2人前、上肉を1人前、ライスを2つ、生ビールを2つお願いします。", "combo": "징기스칸 2 + 상 램 1 + 밥 2 + 생맥주 2", "total": "약 5,500엔"}, {"n": "츠키시마 몬자 쿠우야 스스키노", "j": "月島もんじゃ 空也 すすきの", "o": "明太もちチーズもんじゃを1つと、豚キムチもんじゃを1つ、生ビールを2つお願いします。焼いていただけますか？", "combo": "명란·떡·치즈 몬자 1 + 돼지김치 몬자 1 + 생맥주 2", "total": "약 5,000엔"}, {"n": "스미레 스스키노점", "j": "すみれ すすきの店", "o": "味噌ラーメンを1つと、チャーシュー味噌を1つお願いします。", "combo": "미소라멘 1 + 차슈 미소 1", "total": "약 2,500엔"}, {"n": "오다시 식당 타누키코지 본점", "j": "おだし食堂 狸小路本店", "o": "炙りチキンとブロッコリー御膳を2つお願いします。", "combo": "아부리 치킨 고젠 2", "total": "4,380엔"}, {"n": "파르페테리아 팔 (시메파르페)", "j": "パフェテリア パル", "o": "季節のパフェを2つ、違う種類でお願いします。", "combo": "서로 다른 시즌 파르페 2", "total": "약 4,000~6,000엔"}, {"n": "블랑제 다이도생명빌딩점", "j": "BOUL'ANGE 大同生命ビル店", "o": "パンと、コーヒーのSを2つください。", "combo": "빵 3개 + 커피 2", "total": "약 1,200엔"}, {"n": "네무로 하나마루 스텔라플레이스점", "j": "回転寿司 根室花まる JRタワーステラプレイス店", "o": "サーモン、ほたて、ぶり、いくらを2皿ずつと、花咲がにの鉄砲汁を1つお願いします。", "combo": "1인 8~10접시 + 꽃게 된장국 1", "total": "약 6,000~7,000엔"}, {"n": "오쿠시바쇼텐 에키마에 소세이지", "j": "奥芝商店 駅前創成寺", "o": "海老スープのチキンを1つ、野菜を1つ、辛さは両方3番でお願いします。", "combo": "치킨 1 + 야채 1, 둘 다 새우 육수 · 맵기 3", "total": "약 4,500엔"}, {"n": "에비소바 이치겐 총본점", "j": "えびそば 一幻 総本店", "o": "えびみそ太麺を1つ、えびしお細麺を1つ、スープはそのままでお願いします。", "combo": "새우 미소(굵은면) 1 + 새우 소금(가는면) 1, 국물 そのまま", "total": "약 2,200엔"}, {"n": "르타오 본점", "j": "ルタオ 本店", "o": "ドゥーブルフロマージュのドリンクセットを2つお願いします。", "combo": "더블 프로마주 세트 2", "total": "약 2,500엔"}, {"n": "기타카로 오타루본관", "j": "北菓楼 小樽本館", "o": "夢不思議を2つと、妖精の森を1つください。", "combo": "슈크림 2 + 바움쿠헨 1", "total": "약 1,000~2,000엔"}, {"n": "롯카테이 오타루운하점", "j": "六花亭 小樽運河店", "o": "マルセイバターサンドの5個入りを2つください。", "combo": "버터샌드 5개입 2박스 (기념품)", "total": "약 1,500엔~"}, {"n": "하타스시", "j": "はた寿司", "o": "おまかせ11貫を2人前お願いします。", "combo": "오마카세 11관 2", "total": "13,200엔"}, {"n": "오타루 마사스시 본점", "j": "小樽 政寿司 本店", "o": "おすすめのにぎりを2人前お願いします。", "combo": "상급 니기리 2", "total": "약 8,000~12,000엔"}, {"n": "성게 전문점 요이치야", "j": "うに専門店 余市屋", "o": "生うに丼を1つと、うに2色丼を1つお願いします。", "combo": "생우니동 1 + 우니 반반동 1", "total": "약 12,000~16,000엔"}, {"n": "키타노 돈부리야 타키나미 (산카쿠시장)", "j": "北のどんぶり屋 滝波食堂", "o": "お好み丼を2つ、うに・いくら・かに・えびでお願いします。", "combo": "골라 담기 덮밥 2 (우니·이쿠라·게·새우)", "total": "약 7,000엔"}, {"n": "우미에 미나미4조점", "j": "海へ 南4条店", "o": "3,500円のセットを2名、飲み放題も2名お願いします。", "combo": "3,500엔 세트 2 + 음료 무제한 2", "total": "약 10,000엔"}, {"n": "로바다야키 우타리", "j": "炉ばた焼 ウタリ", "o": "ほっけ焼き、ほたてバター焼き、串の盛り合わせを1つずつ、生ビールを2つお願いします。", "combo": "홋케 1 + 가리비 1 + 꼬치 모둠 1 + 생맥주 4", "total": "약 10,000~12,000엔"}, {"n": "삿포로 맥주원", "j": "サッポロビール園", "o": "ジンギスカン食べ放題を2名、1名は飲み放題、1名はソフトドリンク飲み放題でお願いします。", "combo": "1명 맥주 무제한 + 1명 음료 무제한", "total": "약 10,500엔 (리뷰)"}, {"n": "라멘 하루카", "j": "らーめん 遥", "o": "ラーメンを2つと、餃子を1つお願いします。", "combo": "라멘 2 + 교자 1", "total": "약 3,000엔"}];
+function openOrder(i){var d=PK[i];document.getElementById("ovs").textContent=d.j+"  ("+d.n+")";document.getElementById("ovo").textContent=d.o;document.getElementById("ovk").textContent="한국어: "+d.combo+" · 예상 "+d.total;document.getElementById("ov").className="on";try{history.pushState({ov:1},"")}catch(e){}}
+function closeOrder(){document.getElementById("ov").className=""}
+document.getElementById("ovx").onclick=function(){closeOrder();try{history.back()}catch(e){}};window.onpopstate=closeOrder;
+document.body.addEventListener("click",function(e){var t=e.target;if(t.className==="ord")openOrder(+t.getAttribute("data-i"))});
+// 지금(일본 시간) 강조
+(function(){var j=new Date(Date.now()+9*36e5),day=j.toISOString().slice(0,10),hm=j.toISOString().slice(11,16);
+ var navs=document.querySelectorAll(".dnav a");for(var i=0;i<navs.length;i++)if(navs[i].getAttribute("data-d")===day)navs[i].className="today";
+ var sec=null,ds=document.querySelectorAll(".day");for(i=0;i<ds.length;i++)if(ds[i].getAttribute("data-d")===day)sec=ds[i];
+ if(!sec)return;var sl=sec.querySelectorAll(".sl"),cur=null;
+ for(i=0;i<sl.length;i++){if(sl[i].getAttribute("data-t")<=hm)cur=i}
+ for(i=0;i<sl.length;i++){if(cur!==null&&i<cur)sl[i].className+=" past";if(i===cur)sl[i].className+=" cur"}
+ var n=document.getElementById("now");var tgt=cur===null?sl[0]:sl[cur];var nx=cur===null?sl[0]:sl[cur+1];
+ n.innerHTML="";var b=document.createElement("b");b.textContent="⏱ 지금 ("+hm+") · "+tgt.querySelector("b").textContent;n.appendChild(b);
+ if(nx&&nx!==tgt){var p=document.createElement("p");p.textContent="다음 "+nx.getAttribute("data-t")+" · "+nx.querySelector("b").textContent;n.appendChild(p)}
+ n.style.display="block";n.onclick=function(){tgt.scrollIntoView({behavior:"smooth",block:"center"})}})();
+</script>
+</body>
+</html>

@@ -26,22 +26,22 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:15px/1.
 </head>
 <body>
 <div class="bar" role="tablist">
- <button role="tab" data-t="route" aria-selected="true"><span>🧭</span>공항→호텔</button>
+ <button role="tab" data-t="guide" aria-selected="true"><span>📖</span>가이드</button>
+ <button role="tab" data-t="route" aria-selected="false"><span>🧭</span>공항→호텔</button>
  <button role="tab" data-t="eat" aria-selected="false"><span>🍣</span>먹거리</button>
  <button role="tab" data-t="weather" aria-selected="false"><span>❄️</span>날씨</button>
- <button role="tab" data-t="trip" aria-selected="false"><span>🗓</span>일정·준비</button>
  <button role="tab" data-t="index" aria-selected="false"><span>🗺</span>동선</button>
  <button role="tab" data-t="transport" aria-selected="false"><span>🚆</span>교통</button>
 </div>
-<div class="pane on" id="p-route"><iframe title="공항→호텔" src="route.html"></iframe></div>
+<div class="pane on" id="p-guide"><iframe title="가이드" src="guide.html"></iframe></div>
+<div class="pane" id="p-route"><iframe title="공항→호텔" data-src="route.html"></iframe></div>
 <div class="pane" id="p-eat"><iframe title="먹거리" data-src="eat.html"></iframe></div>
 <div class="pane" id="p-weather"><iframe title="날씨" data-src="weather.html"></iframe></div>
-<div class="pane" id="p-trip"><iframe title="일정·준비" data-src="trip.html"></iframe></div>
 <div class="pane" id="p-index"><iframe title="동선·맛집" data-src="index.html"></iframe></div>
 <div class="pane" id="p-transport"><iframe title="교통" data-src="transport.html"></iframe></div>
 <script>
-var TABS=["route","eat","weather","trip","index","transport"];
-function show(t){if(TABS.indexOf(t)<0)t="route";
+var TABS=["guide","route","eat","weather","index","transport"];
+function show(t){if(TABS.indexOf(t)<0)t="guide";
  TABS.forEach(function(k){var p=document.getElementById("p-"+k),f=p.querySelector("iframe");
   p.className=k===t?"pane on":"pane";
   if(k===t&&!f.getAttribute("src"))f.setAttribute("src",f.getAttribute("data-src"))});
@@ -52,7 +52,7 @@ document.querySelector(".bar").onclick=function(e){var b=e.target.closest?e.targ
 TABS.forEach(function(k){var f=document.getElementById("p-"+k).querySelector("iframe");
  f.addEventListener("load",function(){try{var m=f.contentWindow.location.pathname.match(/([a-z]+)\.html$/);var n=m?m[1]:"";
   if(n&&n!==k&&TABS.indexOf(n)>=0){f.contentWindow.history.back();show(n)}}catch(e){}})});
-show((location.hash||"#route").slice(1));
+show((location.hash||"#guide").slice(1));
 </script>
 </body>
 </html>
