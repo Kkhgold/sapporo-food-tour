@@ -27,18 +27,20 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:15px/1.
 <body>
 <div class="bar" role="tablist">
  <button role="tab" data-t="route" aria-selected="true"><span>🧭</span>공항→호텔</button>
+ <button role="tab" data-t="eat" aria-selected="false"><span>🍣</span>먹거리</button>
  <button role="tab" data-t="weather" aria-selected="false"><span>❄️</span>날씨</button>
  <button role="tab" data-t="trip" aria-selected="false"><span>🗓</span>일정·준비</button>
- <button role="tab" data-t="index" aria-selected="false"><span>🗺</span>동선·맛집</button>
+ <button role="tab" data-t="index" aria-selected="false"><span>🗺</span>동선</button>
  <button role="tab" data-t="transport" aria-selected="false"><span>🚆</span>교통</button>
 </div>
 <div class="pane on" id="p-route"><iframe title="공항→호텔" src="route.html"></iframe></div>
+<div class="pane" id="p-eat"><iframe title="먹거리" data-src="eat.html"></iframe></div>
 <div class="pane" id="p-weather"><iframe title="날씨" data-src="weather.html"></iframe></div>
 <div class="pane" id="p-trip"><iframe title="일정·준비" data-src="trip.html"></iframe></div>
 <div class="pane" id="p-index"><iframe title="동선·맛집" data-src="index.html"></iframe></div>
 <div class="pane" id="p-transport"><iframe title="교통" data-src="transport.html"></iframe></div>
 <script>
-var TABS=["route","weather","trip","index","transport"];
+var TABS=["route","eat","weather","trip","index","transport"];
 function show(t){if(TABS.indexOf(t)<0)t="route";
  TABS.forEach(function(k){var p=document.getElementById("p-"+k),f=p.querySelector("iframe");
   p.className=k===t?"pane on":"pane";

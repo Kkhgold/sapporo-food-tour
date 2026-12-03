@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>삿포로 먹거리 총정리</title>
+<meta name="description" content="삿포로·오타루 카이센동·초밥·징기스칸·야키니쿠·수프카레·라멘·술집·디저트 59곳 — 2인 추천 조합, 메뉴·가격, 별점, 사진, 일본어 주문 화면">
+<meta property="og:type" content="website">
+<meta property="og:title" content="🍣 삿포로·오타루 먹거리 총정리 (2인)">
+<meta property="og:description" content="59곳 · 2인 추천 조합 · 메뉴·가격 · 별점 · 일본어 주문 화면">
+<meta property="og:image" content="https://kkhgold.github.io/sapporo-food-tour/og.jpg">
+<style>
+:root{--bg:#f6f1ea;--card:#fff;--fg:#1d1a16;--muted:#6b6258;--line:#e6ddd1;--accent:#c2410c;--ok:#15803d;--soft:#fff4e8;--ink:#3b2a1a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14110e;--card:#1e1a16;--fg:#efe8df;--muted:#a89e92;--line:#342d26;--accent:#fb923c;--ok:#4ade80;--soft:#2a2119;--ink:#f3dcc4;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14110e;--card:#1e1a16;--fg:#efe8df;--muted:#a89e92;--line:#342d26;--accent:#fb923c;--ok:#4ade80;--soft:#2a2119;--ink:#f3dcc4;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;word-break:keep-all;background:var(--bg);color:var(--fg);font:15px/1.55 "Noto Sans KR",system-ui,-apple-system,sans-serif;padding:0 16px 60px;overflow-x:hidden}
+.wrap{max-width:820px;margin:0 auto}
+header{padding-top:20px}
+.eb{font:600 12px ui-monospace,monospace;letter-spacing:.08em;color:var(--accent)}
+h1{font-size:28px;line-height:1.2;margin:4px 0;color:var(--ink)}
+.sub{color:var(--muted);font-size:13px;margin:0}
+.bar{position:sticky;top:0;z-index:6;background:var(--bg);padding:8px 0 6px}
+.area{display:flex;gap:6px;margin-bottom:6px}
+.area button{flex:1;font:inherit;font-weight:700;padding:7px 0;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--fg)}
+.area button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips button{flex:0 0 auto;font:inherit;font-size:14px;font-weight:700;padding:5px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--fg)}
+.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+#map{height:34vh;min-height:220px;max-height:340px;border-radius:14px;overflow:hidden;background:var(--line);margin-top:4px}
+.cnt{font-size:13px;color:var(--muted);margin:8px 0 0}
+.grid{display:grid;gap:12px;margin-top:8px}
+@media (min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+.cd{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.cd.hide{display:none}
+.ph{height:150px;background:var(--soft);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.ph span{font-size:44px;opacity:.5}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph small{position:absolute;right:6px;bottom:4px;font-size:9px;color:#fff;text-shadow:0 0 3px #000}
+.hd{padding:10px 14px 0}
+.hd h3{margin:0;font-size:17px;line-height:1.3}
+.jn{margin:0;font-size:12px;color:var(--muted)}
+.mt{margin:4px 0 0;font-size:13px;color:var(--muted)}.mt b{color:var(--accent);font-size:15px}
+.tl{margin:2px 0 0;font-size:13px}
+.cb{margin:10px 14px 0;background:var(--soft);border-radius:12px;padding:8px 10px}
+.cbh{font-size:12px;font-weight:700;color:var(--accent)}.cbm{font-size:14px;font-weight:600}.cbt{font:700 16px ui-monospace,monospace;color:var(--ink)}
+.ord{margin:8px 14px 0;font:inherit;font-weight:700;padding:10px;border-radius:12px;border:0;background:var(--accent);color:#fff}
+details{margin:8px 14px 0}summary{font-size:13px;font-weight:700;color:var(--muted);cursor:pointer}
+.mn{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}.mn td{border-top:1px solid var(--line);padding:5px 2px;vertical-align:top}
+.mn td small{display:block;color:var(--muted);font-size:11px}.mn td:last-child{text-align:right;white-space:nowrap;font-weight:700;padding-left:8px}
+.tp{font-size:12px;color:var(--muted);margin:6px 0 0}
+.lk{margin:8px 14px 12px;font-size:13px;display:flex;justify-content:space-between}.lk a{color:var(--accent);font-weight:700;text-decoration:none}
+#ov{position:fixed;inset:0;z-index:50;background:#fff;color:#111;display:none;flex-direction:column;padding:24px 20px;overflow:auto}
+#ov.on{display:flex}
+#ov .x{align-self:flex-end;font:inherit;font-size:16px;font-weight:700;border:0;background:#eee;border-radius:10px;padding:8px 14px}
+#ov .shop{font-size:15px;color:#666;margin-top:10px}
+#ov{word-break:normal;overflow-wrap:anywhere;line-break:strict}
+#ov .say{font:700 30px/1.5 "Hiragino Sans","Noto Sans JP",sans-serif;margin:16px 0}
+#ov .ppl{font:700 24px "Hiragino Sans","Noto Sans JP",sans-serif;background:#fde68a;border-radius:12px;padding:10px 14px;align-self:flex-start;margin-top:8px}
+#ov .ko{font-size:14px;color:#555;margin-top:16px;border-top:1px solid #ddd;padding-top:12px}
+#ov .ph2{font:600 18px "Hiragino Sans","Noto Sans JP",sans-serif;margin-top:14px;line-height:1.9}
+.note{font-size:12px;color:var(--muted);margin-top:16px}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="eb">SAPPORO · OTARU · 2인 기준 · 59곳</div>
+ <h1>🍣 삿포로·오타루 먹거리 총정리</h1>
+ <p class="sub">카드마다 <b>2인 추천 조합과 예상 금액</b>이 있어요. <b>🗣 버튼</b>을 누르면 직원에게 그대로 보여줄 일본어 주문 화면이 떠요.</p>
+</header>
+<div class="bar">
+ <div class="area"><button type="button" data-a="sapporo" aria-pressed="true">🏙 삿포로</button><button type="button" data-a="otaru" aria-pressed="false">⛵ 오타루</button><button type="button" data-a="all" aria-pressed="false">전체</button></div>
+ <div class="chips"><button type="button" data-c="all" aria-pressed="true">전체</button><button type="button" data-c="kaisen" aria-pressed="false">🍣 카이센동</button><button type="button" data-c="sushi" aria-pressed="false">🍱 초밥</button><button type="button" data-c="lamb" aria-pressed="false">🐑 징기스칸</button><button type="button" data-c="yakiniku" aria-pressed="false">🥩 야키니쿠</button><button type="button" data-c="curry" aria-pressed="false">🍛 수프카레</button><button type="button" data-c="ramen" aria-pressed="false">🍜 라멘</button><button type="button" data-c="bar" aria-pressed="false">🍺 술집</button><button type="button" data-c="dessert" aria-pressed="false">🍨 디저트</button><button type="button" data-c="bakery" aria-pressed="false">🥐 빵</button></div>
+</div>
+<div id="map"></div>
+<p class="cnt" id="cnt"></p>
+<div class="grid" id="grid">
+<article class="cd" data-i="0" data-c="kaisen" data-a="sapporo">
+<div class="ph" data-id="ChIJyWjMRAApC18RDRObp-CtlN8"><span>🍣</span></div>
+<div class="hd"><h3>🍣 世壱屋 (우니 전문) 미나미2조점</h3><p class="jn">世壱屋 南2条店</p>
+<p class="mt"><b>★4.8</b> (2,183) · 📍니조시장 · 🕐09:00~16:00</p><p class="tl">우니동 · 니조시장 근처</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">우니동 1 + 우니·이쿠라동 1</div><div class="cbt">약 9,000~12,000엔</div></div>
+<button class="ord" type="button" data-i="0">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>우니동 (홋카이도산 선택 +3,000엔)<small>うに丼 (北海道産)</small></td><td>+3,000엔</td></tr><tr><td>이쿠라 추가<small>いくら追加</small></td><td>1,000엔</td></tr><tr><td>글라스 와인<small>グラスワイン</small></td><td>800엔</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJyWjMRAApC18RDRObp-CtlN8" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="0">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="1" data-c="kaisen" data-a="sapporo">
+<div class="ph" data-id="ChIJgSZpeuspC18Re2lp_yEivrs"><span>🍣</span></div>
+<div class="hd"><h3>🍣 스시돈부리 (카이센동 전문)</h3><p class="jn">すしどんぶり</p>
+<p class="mt"><b>★4.7</b> (3,087) · 📍타누키코지 · 🕐11:30~22:00</p><p class="tl">선착순 가성비 메뉴 · 타누키코지</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">한정 카이센동 2 (매진이면 일반 카이센동 2)</div><div class="cbt">2,000~6,000엔</div></div>
+<button class="ord" type="button" data-i="1">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>선착순 가성비 카이센동<small>限定 海鮮丼</small></td><td>1,000엔</td></tr><tr><td>일반 카이센동<small>海鮮丼</small></td><td>메뉴판 확인</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJgSZpeuspC18Re2lp_yEivrs" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="1">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="2" data-c="kaisen" data-a="sapporo">
+<div class="ph" data-id="ChIJU2yzyCMpC18RLlGysslmtBA"><span>🍣</span></div>
+<div class="hd"><h3>🍣 데메킨 (니조시장)</h3><p class="jn">海鮮食堂 出目金</p>
+<p class="mt"><b>★4.6</b> (1,756) · 📍니조시장 · 🕐07:00~22:00</p><p class="tl">니조시장 · 토핑 추가 가능</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">3색동 2 (1개에 보탄에비 추가)</div><div class="cbt">약 11,300엔</div></div>
+<button class="ord" type="button" data-i="2">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>3색동<small>三色丼</small></td><td>5,000엔</td></tr><tr><td>보탄에비 토핑<small>ぼたんえび トッピング</small></td><td>1,280엔</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJU2yzyCMpC18RLlGysslmtBA" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="2">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="3" data-c="kaisen" data-a="sapporo">
+<div class="ph" data-id="ChIJK4CioqMpC18RBUmXUUWESTo"><span>🍣</span></div>
+<div class="hd"><h3>🍣 원조 데카모리 카이센동야 스스키노</h3><p class="jn">元祖デカ盛り海鮮丼屋 すすきの</p>
+<p class="mt"><b>★4.6</b> (522) · 📍스스키노 · 🕐11:00~15:00, 17:00~22:00</p><p class="tl">곱빼기 카이센동</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">모둠 카이센동 1 + 방어·참치 1</div><div class="cbt">4,880엔</div></div>
+<button class="ord" type="button" data-i="3">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>방어·참치 카이센동<small>ぶり・まぐろ海鮮丼</small></td><td>1,980엔</td></tr><tr><td>모둠 카이센동<small>盛り合わせ海鮮丼</small></td><td>2,900엔</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJK4CioqMpC18RBUmXUUWESTo" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="3">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="4" data-c="kaisen" data-a="sapporo">
+<div class="ph" data-id="ChIJyeUbPK4pC18RZ36yF4P_bg8"><span>🍣</span></div>
+<div class="hd"><h3>🍣 마루산테이 본점 (장외시장)</h3><p class="jn">まるさん亭 本店</p>
+<p class="mt"><b>★4.4</b> (386) · 📍장외시장 · 🕐07:00~14:00</p><p class="tl">중앙도매시장 장외시장 · 아침 식사 · 지하철 니주욘켄역</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">카이센동 2 + 멜론 1</div><div class="cbt">약 7,000~10,000엔</div></div>
+<button class="ord" type="button" data-i="4">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>카이센동<small>海鮮丼</small></td><td>약 3,000~5,000엔</td></tr><tr><td>멜론 (디저트)<small>メロン</small></td><td>500엔 (리뷰)</td></tr></table><p class="tp">💡 아침 일찍 갈 때만.</p></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJyeUbPK4pC18RZ36yF4P_bg8" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="4">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="5" data-c="kaisen" data-a="sapporo">
+<div class="ph" data-id="ChIJE96cEscpC18RYtq_eo49itU"><span>🍣</span></div>
+<div class="hd"><h3>🍣 시하치 선어점 타누키코미치점</h3><p class="jn">すし・海鮮丼 シハチ鮮魚店 狸COMICHI店</p>
+<p class="mt"><b>★4.3</b> (1,837) · 📍타누키코지 · 🕐10:00~22:00</p><p class="tl">타누키코지 · 가성비 · 술 500엔~</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">카이센동 2 + 하이볼 2</div><div class="cbt">약 4,000~5,000엔</div></div>
+<button class="ord" type="button" data-i="5">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>카이센동<small>海鮮丼</small></td><td>1,500~2,000엔</td></tr><tr><td>초밥(식초밥)으로 변경<small>酢飯に変更</small></td><td>+100엔</td></tr><tr><td>술<small>お酒</small></td><td>500엔~</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJE96cEscpC18RYtq_eo49itU" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="5">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="6" data-c="kaisen" data-a="sapporo">
+<div class="ph" data-id="ChIJdRU6UIIpC18RjtDBXUtyk1o"><span>🍣</span></div>
+<div class="hd"><h3>🍣 돈부리차야 (니조시장)</h3><p class="jn">どんぶり茶屋 二条市場店</p>
+<p class="mt"><b>★4</b> (1,296) · 📍니조시장 · 🕐08:00~17:30</p><p class="tl">아침 8시 · 20분 정도 대기</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">카이센동 2 + 구운 홋케 1</div><div class="cbt">약 9,000~10,000엔</div></div>
+<button class="ord" type="button" data-i="6">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>카이센동 (우니·이쿠라·게·새우)<small>海鮮丼</small></td><td>4,000엔대</td></tr><tr><td>구운 홋케<small>ほっけ焼き</small></td><td>메뉴판 확인</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJdRU6UIIpC18RjtDBXUtyk1o" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="6">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="7" data-c="sushi" data-a="sapporo">
+<div class="ph" data-id="ChIJ6bhSnYYpC18ReX697qsoM6M"><span>🍱</span></div>
+<div class="hd"><h3>🍱 스시 사이코우</h3><p class="jn">鮨 彩光</p>
+<p class="mt"><b>★4.8</b> (224) · 📍스스키노 · 🕐17:30~23:00</p><p class="tl">오마카세 · 별점 4.8 · 특별한 저녁</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">오마카세 2인 + 사케 2잔</div><div class="cbt">약 30,000~40,000엔</div></div>
+<button class="ord" type="button" data-i="7">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>오마카세 코스<small>おまかせコース</small></td><td>1인 15,000엔~ (예약 확인)</td></tr></table><p class="tp">💡 예약 필수.</p></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJ6bhSnYYpC18ReX697qsoM6M" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="7">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="8" data-c="sushi" data-a="sapporo">
+<div class="ph" data-id="ChIJAQCQ5J0pC18RNFRa53v1vGg"><span>🍱</span></div>
+<div class="hd"><h3>🍱 스시 카쿠우치 우라·오타루 사케 타카노</h3><p class="jn">鮨角打ち 裏・小樽酒商たかの</p>
+<p class="mt"><b>★4.4</b> (336) · 📍삿포로역~오도리 · 🕐17:00~23:00</p><p class="tl">서서 마시는 사케 + 초밥 안주</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">안주 3 + 사케 4잔 + 와인 2잔</div><div class="cbt">약 7,000엔 (리뷰)</div></div>
+<button class="ord" type="button" data-i="8">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>사케 1잔<small>日本酒</small></td><td>400~1,200엔</td></tr><tr><td>초밥 안주<small>おつまみ寿司</small></td><td>메뉴판 확인</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJAQCQ5J0pC18RNFRa53v1vGg" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="8">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="9" data-c="sushi" data-a="sapporo">
+<div class="ph" data-id="ChIJvxpbaHMpC18RRAn5eez7eRM"><span>🍱</span></div>
+<div class="hd"><h3>🍱 토리톤 기타8조점</h3><p class="jn">回転寿し トリトン 北8条光星店</p>
+<p class="mt"><b>★4.3</b> (5,110) · 📍삿포로역 북쪽 · 🕐11:00~22:00</p><p class="tl">현지인 회전초밥 · 리뷰 5천+ · 삿포로역 북쪽 도보 15분</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">1인 8~10접시 + 새우된장국 1</div><div class="cbt">약 6,000~7,000엔</div></div>
+<button class="ord" type="button" data-i="9">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>참치 중뱃살<small>中トロ</small></td><td>약 500엔대</td></tr><tr><td>연어<small>サーモン</small></td><td>약 200엔대</td></tr><tr><td>가리비<small>ほたて</small></td><td>약 300엔대</td></tr><tr><td>새우된장국<small>えび汁</small></td><td>약 300엔대</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJvxpbaHMpC18RRAn5eez7eRM" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="9">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="10" data-c="sushi" data-a="sapporo">
+<div class="ph" data-id="ChIJo4R12HQpC18RMlI-QkjBrEc"><span>🍱</span></div>
+<div class="hd"><h3>🍱 네무로 하나마루 스텔라플레이스점</h3><p class="jn">回転寿司 根室花まる JRタワーステラプレイス店</p>
+<p class="mt"><b>★4.2</b> (4,085) · 📍삿포로역 · 🕐11:00~22:00</p><p class="tl">회전초밥 대표 · 삿포로역 6층 · 대기표 필수</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">1인 8~10접시 + 꽃게 된장국 1</div><div class="cbt">약 6,000~7,000엔</div></div>
+<button class="ord" type="button" data-i="10">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>연어<small>サーモン</small></td><td>약 200엔대</td></tr><tr><td>가리비<small>ほたて</small></td><td>약 300엔대</td></tr><tr><td>방어<small>ぶり</small></td><td>약 300엔대</td></tr><tr><td>이쿠라 군함<small>いくら</small></td><td>약 400엔대</td></tr><tr><td>우니<small>うに</small></td><td>시가</td></tr><tr><td>꽃게 된장국<small>花咲がにの鉄砲汁</small></td><td>약 400엔대</td></tr></table><p class="tp">💡 입구 발권기에서 번호표 → 앱(EPARK)으로 대기 확인. 점심 피크 1~2시간 대기.</p></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJo4R12HQpC18RMlI-QkjBrEc" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="10">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="11" data-c="lamb" data-a="sapporo">
+<div class="ph" data-id="ChIJhbFHAt0pC18RRaj5i4Mm98Q"><span>🐑</span></div>
+<div class="hd"><h3>🐑 생램 징기스칸 아라타나루 본즈</h3><p class="jn">生ラムジンギスカン 新なるぼんず</p>
+<p class="mt"><b>★4.9</b> (2,952) · 📍스스키노 · 🕐17:00~24:00</p><p class="tl">생램 코스 · 음료 무제한 포함 코스가 편함</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">KIZUNA 코스 2인 (음료 무제한 포함)</div><div class="cbt">약 18,000엔</div></div>
+<button class="ord" type="button" data-i="11">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>KIZUNA 코스 15품 + 음료 무제한<small>KIZUNAコース 飲み放題付き</small></td><td>9,032엔/인</td></tr><tr><td>ENISHI 코스 10품<small>ENISHIコース</small></td><td>예약 사이트 확인</td></tr><tr><td>생막걸리 주전자<small>生マッコリ</small></td><td>1,760엔</td></tr></table><p class="tp">💡 코스는 예약 필수.</p></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJhbFHAt0pC18RRaj5i4Mm98Q" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="11">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="12" data-c="lamb" data-a="sapporo">
+<div class="ph" data-id="ChIJd_cI_BwpC18RCWUaH3_N7Ng"><span>🐑</span></div>
+<div class="hd"><h3>🐑 ori成 징기스칸</h3><p class="jn">ジンギスカン ori成</p>
+<p class="mt"><b>★4.9</b> (1,565) · 📍스스키노 · 🕐11:30~15:00, 17:00~23:00</p><p class="tl">램 사시미·램찹까지 · 점심도 됨 · 2층</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">징기스칸 비교 1 + 머튼 사시미 1 + 밥 2 + 음료 2</div><div class="cbt">약 10,000엔</div></div>
+<button class="ord" type="button" data-i="12">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>엄선 징기스칸 비교 (상램·램프·설로인)<small>厳選ジンギスカン食べ比べ</small></td><td>메뉴판 확인</td></tr><tr><td>나마라 머튼 사시미<small>マトン刺し</small></td><td>메뉴판 확인</td></tr><tr><td>코스 14품<small>コース</small></td><td>예약 시 확인</td></tr></table><p class="tp">💡 점심에 가면 덜 붐벼요.</p></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJd_cI_BwpC18RCWUaH3_N7Ng" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="12">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="13" data-c="lamb" data-a="sapporo">
+<div class="ph" data-id="ChIJt973qoUpC18Rgd_GbYydk9Q"><span>🐑</span></div>
+<div class="hd"><h3>🐑 마사진 스스키노 본점</h3><p class="jn">成吉思汗 まさじん 本店</p>
+<p class="mt"><b>★4.8</b> (4,268) · 📍스스키노 · 🕐17:00~23:00</p><p class="tl">징기스칸 인기 1순위 · 줄 서는 집 · 1인 1음료 필수</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">계단모리 1 + 밥 중 2 + 생맥주 2</div><div class="cbt">약 6,600엔</div></div>
+<button class="ord" type="button" data-i="13">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>엄선 계단모리 (2인분)<small>厳選階段盛り</small></td><td>3,740엔</td></tr><tr><td>밥 소/중/대<small>ライス 小/中/大</small></td><td>220/300/380엔</td></tr><tr><td>생맥주<small>生ビール</small></td><td>약 650엔</td></tr><tr><td>자릿세(오토시)<small>お通し</small></td><td>330엔/인</td></tr></table><p class="tp">💡 오픈 30분 전 줄 서면 첫 회전에 들어가요.</p></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJt973qoUpC18Rgd_GbYydk9Q" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="13">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="14" data-c="lamb" data-a="sapporo">
+<div class="ph" data-id="ChIJ4zKVKG8pC18RC-NYXcFTyH4"><span>🐑</span></div>
+<div class="hd"><h3>🐑 징기스칸 요하치 본점</h3><p class="jn">ジンギスカン 羊八 本店</p>
+<p class="mt"><b>★4.8</b> (950) · 📍스스키노 · 🕐16:00~23:00</p><p class="tl">고급 징기스칸 · 조용함</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">단품 2인분 + 마무리 + 음료 2잔</div><div class="cbt">약 10,180엔 (리뷰)</div></div>
+<button class="ord" type="button" data-i="14">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>단품 2인분(200g)<small>2人前</small></td><td>리뷰 기준</td></tr><tr><td>홋카이도 코스<small>北海道コース</small></td><td>10,000엔/인</td></tr><tr><td>라우스산 토마토주스<small>羅臼産トマトジュース</small></td><td>1,320엔</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJ4zKVKG8pC18RC-NYXcFTyH4" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="14">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="15" data-c="lamb" data-a="sapporo">
+<div class="ph" data-id="ChIJ__9PCWwpC18RpHEvsAli2gg"><span>🐑</span></div>
+<div class="hd"><h3>🐑 삿포로 맥주원</h3><p class="jn">サッポロビール園</p>
+<p class="mt"><b>★4.2</b> (8,706) · 📍삿포로역 동쪽 · 🕐11:30~21:00</p><p class="tl">옛 맥주공장 · 징기스칸 + 맥주 무제한 · 삿포로역에서 택시 10분</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">1명 맥주 무제한 + 1명 음료 무제한</div><div class="cbt">약 10,500엔 (리뷰)</div></div>
+<button class="ord" type="button" data-i="15">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>징기스칸 무제한 + 맥주 무제한 100분<small>ジンギスカン食べ放題・飲み放題</small></td><td>약 5,500~6,000엔/인</td></tr><tr><td>징기스칸 무제한 + 음료(무알콜) 무제한<small>食べ放題・ソフトドリンク飲み放題</small></td><td>약 4,500~5,000엔/인</td></tr><tr><td>삿포로 클래식 생맥주 (단품)<small>サッポロクラシック 生</small></td><td>약 700엔</td></tr></table><p class="tp">💡 저녁은 예약 추천. 공장 한정 「サッポロ生ビール黒ラベル」 비교해 보기.</p></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJ__9PCWwpC18RpHEvsAli2gg" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="15">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="16" data-c="lamb" data-a="sapporo">
+<div class="ph" data-id="ChIJbQQV34UpC18RgzQI7TQon1g"><span>🐑</span></div>
+<div class="hd"><h3>🐑 징기스칸 다루마 본점</h3><p class="jn">成吉思汗 だるま 本店</p>
+<p class="mt"><b>★4</b> (3,294) · 📍스스키노 · 🕐17:00~05:00</p><p class="tl">1954년 창업 원조집 · 카운터석 · 새벽 5시까지</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">징기스칸 2 + 상 램 1 + 밥 2 + 생맥주 2</div><div class="cbt">약 5,500엔</div></div>
+<button class="ord" type="button" data-i="16">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>징기스칸 1인분<small>ジンギスカン</small></td><td>약 1,300엔</td></tr><tr><td>상 램<small>上肉</small></td><td>약 1,500엔</td></tr><tr><td>밥<small>ライス</small></td><td>약 300엔</td></tr><tr><td>생맥주<small>生ビール</small></td><td>약 700엔</td></tr></table><p class="tp">💡 고기 더 시킬 땐 「おかわり」. 마지막에 남은 소스에 차(お茶)를 부어 마셔요.</p></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJbQQV34UpC18RgzQI7TQon1g" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="16">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="17" data-c="yakiniku" data-a="sapporo">
+<div class="ph" data-id="ChIJj28WN1spC18RIas7qPny8jM"><span>🥩</span></div>
+<div class="hd"><h3>🥩 야키니쿠 폰가 스스키노점</h3><p class="jn">焼肉 ポンガ すすきの店</p>
+<p class="mt"><b>★4.9</b> (1,851) · 📍스스키노 · 🕐17:00~03:00</p><p class="tl">전석 개별룸 · 직원이 구워 줌 · 노르베사 B1</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">A5 와규 코스 2인</div><div class="cbt">약 16,000~30,000엔</div></div>
+<button class="ord" type="button" data-i="17">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>명물 타타미 네기탄시오<small>名物 たたみネギタン塩</small></td><td>코스 포함</td></tr><tr><td>A5 흑모와규 코스<small>A5黒毛和牛コース</small></td><td>1인 7,000~20,000엔</td></tr></table><p class="tp">💡 예약 필수.</p></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJj28WN1spC18RIas7qPny8jM" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="17">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="18" data-c="yakiniku" data-a="sapporo">
+<div class="ph" data-id="ChIJnTaoIF8pC18RIr5ytWW5lyk"><span>🥩</span></div>
+<div class="hd"><h3>🥩 홋카이도 야키니쿠 키타우시</h3><p class="jn">北海道焼肉 北うし</p>
+<p class="mt"><b>★4.9</b> (440) · 📍스스키노 · 🕐16:00~23:30</p><p class="tl">홋카이도 와규 오마카세 · 특별한 날</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">오마카세 코스 2인</div><div class="cbt">32,000엔~</div></div>
+<button class="ord" type="button" data-i="18">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>오마카세 코스<small>おまかせコース</small></td><td>16,000엔/인 (세전)</td></tr><tr><td>상위 코스<small>上コース</small></td><td>18,000엔/인</td></tr></table><p class="tp">💡 예약 필수.</p></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJnTaoIF8pC18RIr5ytWW5lyk" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="18">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="19" data-c="yakiniku" data-a="sapporo">
+<div class="ph" data-id="ChIJc5ydckEpC18Ri6W-S1x2umM"><span>🥩</span></div>
+<div class="hd"><h3>🥩 SAPPORO NIKUAZABU</h3><p class="jn">SAPPORO NIKUAZABU</p>
+<p class="mt"><b>★4.8</b> (1,297) · 📍스스키노 · 🕐12:00~15:00, 16:00~22:00</p><p class="tl">코스 · 점심 영업</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">삿포로 코스 2인</div><div class="cbt">13,200엔</div></div>
+<button class="ord" type="button" data-i="19">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>삿포로 코스<small>札幌コース</small></td><td>6,600엔/인</td></tr><tr><td>코스<small>コース</small></td><td>7,700엔/인</td></tr><tr><td>프리미엄 코스<small>プレミアムコース</small></td><td>8,000엔/인</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJc5ydckEpC18Ri6W-S1x2umM" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="19">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="20" data-c="yakiniku" data-a="sapporo">
+<div class="ph" data-id="ChIJR9aHw4UpC18Rwqk-Np2JogI"><span>🥩</span></div>
+<div class="hd"><h3>🥩 대중 야키니쿠 호르몬주장 풍토 본점</h3><p class="jn">大衆焼肉ホルモン酒場 風土 本店</p>
+<p class="mt"><b>★4.7</b> (2,925) · 📍스스키노 · 🕐17:00~05:00</p><p class="tl">새벽 5시까지 · 캐주얼</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">풍토 프리미엄 (2인)</div><div class="cbt">12,000엔</div></div>
+<button class="ord" type="button" data-i="20">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>풍토 프리미엄 (2인)<small>風土プレミアム</small></td><td>12,000엔</td></tr><tr><td>소고기 플레이트 코스<small>牛肉プレートコース</small></td><td>10,000엔</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJR9aHw4UpC18Rwqk-Np2JogI" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="20">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="21" data-c="yakiniku" data-a="sapporo">
+<div class="ph" data-id="ChIJieLN2OopC18RJ1VlnBAQPS0"><span>🥩</span></div>
+<div class="hd"><h3>🥩 야키니쿠 코코카라 스스키노점</h3><p class="jn">焼肉 ここから すすきの店</p>
+<p class="mt"><b>★4.6</b> (1,215) · 📍스스키노 · 🕐17:00~24:00</p><p class="tl">만복 코스 양 많음</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">만복 코스 2인</div><div class="cbt">약 10,000~16,000엔</div></div>
+<button class="ord" type="button" data-i="21">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>만복 코스 (상탄시오·항아리 하라미)<small>満腹コース</small></td><td>예약 시 확인</td></tr><tr><td>우설 모둠<small>タン盛り合わせ</small></td><td>메뉴판 확인</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJieLN2OopC18RJ1VlnBAQPS0" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="21">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="22" data-c="yakiniku" data-a="sapporo">
+<div class="ph" data-id="ChIJDQ9TZIQpC18RNRc44g6CeuU"><span>🥩</span></div>
+<div class="hd"><h3>🥩 개별룸 야키니쿠 츠바메 본점</h3><p class="jn">個室焼肉 つばめ 本店</p>
+<p class="mt"><b>★4.6</b> (795) · 📍스스키노 · 🕐16:00~23:00</p><p class="tl">개별룸 · 우설 모둠 인기</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">우설 모둠 1 + 고기 모둠 1 + 음료 무제한 2</div><div class="cbt">약 12,000엔</div></div>
+<button class="ord" type="button" data-i="22">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>우설 모둠<small>タン盛り合わせ</small></td><td>메뉴판 확인</td></tr><tr><td>음료 무제한 (1시간)<small>飲み放題 1時間</small></td><td>1,300엔/인</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJDQ9TZIQpC18RNRc44g6CeuU" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="22">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="23" data-c="curry" data-a="sapporo">
+<div class="ph" data-id="ChIJn8GXRXQpC18ROE27C3HlsNM"><span>🍛</span></div>
+<div class="hd"><h3>🍛 오쿠시바쇼텐 에키마에 소세이지</h3><p class="jn">奥芝商店 駅前創成寺</p>
+<p class="mt"><b>★4.6</b> (7,015) · 📍삿포로역 · 🕐11:00~15:00, 17:00~21:00</p><p class="tl">새우 육수 수프카레 · 리뷰 7천+</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">치킨 1 + 야채 1, 둘 다 새우 육수 · 맵기 3</div><div class="cbt">약 4,500엔</div></div>
+<button class="ord" type="button" data-i="23">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>새우 육수 치킨 수프카레<small>海老スープ チキンカレー</small></td><td>약 2,000엔대</td></tr><tr><td>맵기<small>辛さ</small></td><td>선택</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJn8GXRXQpC18ROE27C3HlsNM" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="23">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="24" data-c="curry" data-a="sapporo">
+<div class="ph" data-id="ChIJk5D2Z4MpC18RPAvy2fbPqJw"><span>🍛</span></div>
+<div class="hd"><h3>🍛 수프카레 KING 센트럴점</h3><p class="jn">スープカレー KING セントラル</p>
+<p class="mt"><b>★4.5</b> (2,335) · 📍타누키코지 · 🕐11:30~15:30, 17:30~21:30</p><p class="tl">가성비 수프카레</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">치킨 카레 2</div><div class="cbt">2,800엔</div></div>
+<button class="ord" type="button" data-i="24">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>치킨 카레<small>チキンカレー</small></td><td>1,400엔</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJk5D2Z4MpC18RPAvy2fbPqJw" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="24">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="25" data-c="curry" data-a="sapporo">
+<div class="ph" data-id="ChIJe2pmKlUpC18RYXVsYYVZ3QI"><span>🍛</span></div>
+<div class="hd"><h3>🍛 오다시 식당 타누키코지 본점</h3><p class="jn">おだし食堂 狸小路本店</p>
+<p class="mt"><b>★4.5</b> (1,301) · 📍타누키코지 · 🕐11:00~15:00, 17:30~21:00</p><p class="tl">다시 육수 수프카레</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">아부리 치킨 고젠 2</div><div class="cbt">4,380엔</div></div>
+<button class="ord" type="button" data-i="25">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>아부리 치킨 &amp; 브로콜리 고젠<small>炙りチキンとブロッコリー御膳</small></td><td>2,190엔</td></tr><tr><td>맵기 4단계<small>辛さ4</small></td><td>+120엔</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJe2pmKlUpC18RYXVsYYVZ3QI" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="25">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="26" data-c="curry" data-a="sapporo">
+<div class="ph" data-id="ChIJ__8_O54pC18RuVi6K01RIes"><span>🍛</span></div>
+<div class="hd"><h3>🍛 수프카레 TREASURE</h3><p class="jn">スープカレー TREASURE</p>
+<p class="mt"><b>★4.4</b> (1,624) · 📍니조시장 근처 · 🕐11:30~15:00, 17:00~20:30</p><p class="tl">바삭 튀긴 치킨 레그</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">튀긴 레그 1 + 대구·채소 1 · 맵기 2</div><div class="cbt">3,480엔</div></div>
+<button class="ord" type="button" data-i="26">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>바삭 튀긴 레그<small>パリパリ揚げレッグ</small></td><td>1,790엔</td></tr><tr><td>대구튀김·채소 수프카레<small>タラフライと野菜</small></td><td>1,690엔</td></tr><tr><td>맵기 1~5<small>辛さ 1〜5</small></td><td>선택</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJ__8_O54pC18RuVi6K01RIes" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="26">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="27" data-c="ramen" data-a="sapporo">
+<div class="ph" data-id="ChIJ07FgJIQpC18RYkRNPfQgdvw"><span>🍜</span></div>
+<div class="hd"><h3>🍜 라멘 하루카</h3><p class="jn">らーめん 遥</p>
+<p class="mt"><b>★4.8</b> (4,978) · 📍스스키노 · 🕐11:00~15:00, 17:00~23:00</p><p class="tl">별점 4.8 · 리뷰 5천 · 교자도 인기</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">라멘 2 + 교자 1</div><div class="cbt">약 3,000엔</div></div>
+<button class="ord" type="button" data-i="27">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>라멘<small>ラーメン</small></td><td>약 1,300엔</td></tr><tr><td>교자<small>餃子</small></td><td>메뉴판 확인</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJ07FgJIQpC18RYkRNPfQgdvw" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="27">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="28" data-c="ramen" data-a="sapporo">
+<div class="ph" data-id="ChIJn9O8qUkpC18R7Zk1GECCPhY"><span>🍜</span></div>
+<div class="hd"><h3>🍜 삿포로라멘 겐텐 소노2</h3><p class="jn">札幌らーめん 源点 その2</p>
+<p class="mt"><b>★4.7</b> (3,733) · 📍오도리~스스키노 · 🕐07:30~15:00, 17:00~22:00</p><p class="tl">별점 4.7 · 아침 7:30부터</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">대표 라멘 2</div><div class="cbt">약 2,500엔</div></div>
+<button class="ord" type="button" data-i="28">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>라멘<small>ラーメン</small></td><td>약 1,000~1,500엔</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJn9O8qUkpC18R7Zk1GECCPhY" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="28">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="29" data-c="ramen" data-a="sapporo">
+<div class="ph" data-id="ChIJofWoPwApC18Rotkp9mOK6QQ"><span>🍜</span></div>
+<div class="hd"><h3>🍜 라멘 소라 스스키노점</h3><p class="jn">らーめん空 札幌すすきの店</p>
+<p class="mt"><b>★4.5</b> (1,928) · 📍스스키노 · 🕐11:00~03:00</p><p class="tl">미소라멘 · 새벽 3시까지 · 술 마신 뒤 마무리</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">미소라멘 1 + 미소 버터콘 1</div><div class="cbt">약 2,300엔</div></div>
+<button class="ord" type="button" data-i="29">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>미소라멘<small>味噌ラーメン</small></td><td>약 1,000엔</td></tr><tr><td>미소 버터콘<small>味噌バターコーン</small></td><td>약 1,300엔</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJofWoPwApC18Rotkp9mOK6QQ" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="29">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="30" data-c="ramen" data-a="sapporo">
+<div class="ph" data-id="ChIJz4qGso4pC18R4wEprPFt2wE"><span>🍜</span></div>
+<div class="hd"><h3>🍜 에비소바 이치겐 총본점</h3><p class="jn">えびそば 一幻 総本店</p>
+<p class="mt"><b>★4.3</b> (6,484) · 📍스스키노 서쪽 · 🕐11:00~03:00</p><p class="tl">새우 라멘 · 리뷰 6천+ · 새벽 3시까지</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">새우 미소(굵은면) 1 + 새우 소금(가는면) 1, 국물 そのまま</div><div class="cbt">약 2,200엔</div></div>
+<button class="ord" type="button" data-i="30">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>새우 미소<small>えびみそ</small></td><td>약 1,000엔</td></tr><tr><td>새우 소금<small>えびしお</small></td><td>약 1,000엔</td></tr><tr><td>국물 진하기<small>ほどほど / そのまま / あじわい</small></td><td>선택</td></tr><tr><td>면<small>太麺 / 細麺</small></td><td>선택</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJz4qGso4pC18R4wEprPFt2wE" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="30">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="31" data-c="ramen" data-a="sapporo">
+<div class="ph" data-id="ChIJ7eJAZIQpC18Rzy6RhCEmr4c"><span>🍜</span></div>
+<div class="hd"><h3>🍜 스미레 스스키노점</h3><p class="jn">すみれ すすきの店</p>
+<p class="mt"><b>★3.9</b> (3,757) · 📍스스키노 · 🕐11:00~24:00</p><p class="tl">삿포로 미소라멘 대명사 · 진하고 뜨거움</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">미소라멘 1 + 차슈 미소 1</div><div class="cbt">약 2,500엔</div></div>
+<button class="ord" type="button" data-i="31">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>미소라멘<small>味噌ラーメン</small></td><td>약 1,100엔</td></tr><tr><td>차슈 미소<small>チャーシュー味噌</small></td><td>약 1,400엔</td></tr><tr><td>교자<small>餃子</small></td><td>약 400엔</td></tr></table><p class="tp">💡 식권기면 「味噌」 버튼.</p></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJ7eJAZIQpC18Rzy6RhCEmr4c" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="31">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="32" data-c="bar" data-a="sapporo">
+<div class="ph" data-id="ChIJqd783YUpC18RmkVjX3qjO88"><span>🍺</span></div>
+<div class="hd"><h3>🍺 로바다야키 우타리</h3><p class="jn">炉ばた焼 ウタリ</p>
+<p class="mt"><b>★4.8</b> (2,334) · 📍스스키노 · 🕐17:00~23:00</p><p class="tl">화로구이 이자카야 · 별점 4.8</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">홋케 1 + 가리비 1 + 꼬치 모둠 1 + 생맥주 4</div><div class="cbt">약 10,000~12,000엔</div></div>
+<button class="ord" type="button" data-i="32">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>임연수어 구이<small>ほっけ焼き</small></td><td>메뉴판 확인</td></tr><tr><td>가리비 버터구이<small>ほたてバター焼き</small></td><td>메뉴판 확인</td></tr><tr><td>생맥주<small>生ビール</small></td><td>약 700엔</td></tr></table><p class="tp">💡 예약 추천.</p></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJqd783YUpC18RmkVjX3qjO88" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="32">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="33" data-c="bar" data-a="sapporo">
+<div class="ph" data-id="ChIJV_7PGoQpC18RbegqpqVbWWs"><span>🍺</span></div>
+<div class="hd"><h3>🍺 우미에 미나미4조점</h3><p class="jn">海へ 南4条店</p>
+<p class="mt"><b>★4.7</b> (2,557) · 📍스스키노 · 🕐16:00~24:00</p><p class="tl">해산물 이자카야 · 세트 + 음료 무제한</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">3,500엔 세트 2 + 음료 무제한 2</div><div class="cbt">약 10,000엔</div></div>
+<button class="ord" type="button" data-i="33">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>세트<small>セット</small></td><td>3,500엔/인</td></tr><tr><td>음료 무제한 120분<small>飲み放題 120分</small></td><td>+1,500엔/인</td></tr></table><p class="tp">💡 예약하고 가면 바로 앉아요.</p></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJV_7PGoQpC18RbegqpqVbWWs" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="33">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="34" data-c="bar" data-a="sapporo">
+<div class="ph" data-id="ChIJexFYUsUpC18RUGwrXrNm0Kk"><span>🍺</span></div>
+<div class="hd"><h3>🍺 개별실 이자카야 하레코</h3><p class="jn">海鮮牡蠣しゃぶと焼き鳥 個室居酒屋 晴れ子</p>
+<p class="mt"><b>★4.7</b> (1,517) · 📍스스키노 · 🕐17:00~24:00</p><p class="tl">굴 샤부샤부 + 야키토리 · 개별실</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">굴 샤부 1 + 야키토리 모둠 1 + 음료 4</div><div class="cbt">약 7,000~8,000엔</div></div>
+<button class="ord" type="button" data-i="34">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>굴 샤부샤부<small>牡蠣しゃぶ</small></td><td>메뉴판 확인</td></tr><tr><td>야키토리 모둠<small>焼き鳥盛り合わせ</small></td><td>메뉴판 확인</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJexFYUsUpC18RUGwrXrNm0Kk" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="34">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="35" data-c="bar" data-a="sapporo">
+<div class="ph" data-id="ChIJBRC5SQApC18RceHC5tDsLNM"><span>🍺</span></div>
+<div class="hd"><h3>🍺 로바타와 오뎅 코로나기</h3><p class="jn">炉端とおでん 呼炉凪来</p>
+<p class="mt"><b>★4.7</b> (1,154) · 📍스스키노 · 🕐16:00~24:00</p><p class="tl">오토시 550엔에 오뎅 무제한</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">오토시 2 + 로바타 2 + 하이볼 4</div><div class="cbt">약 7,000엔</div></div>
+<button class="ord" type="button" data-i="35">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>오뎅 무제한 (오토시)<small>おでん食べ放題（お通し）</small></td><td>550엔/인</td></tr><tr><td>로바타 구이<small>炉端焼き</small></td><td>메뉴판 확인</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJBRC5SQApC18RceHC5tDsLNM" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="35">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="36" data-c="bar" data-a="sapporo">
+<div class="ph" data-id="ChIJAyq9L6ApC18RYxvuf9wdZFE"><span>🍺</span></div>
+<div class="hd"><h3>🍺 사부로 본점</h3><p class="jn">三郎 本店</p>
+<p class="mt"><b>★4.5</b> (1,421) · 📍스스키노 동쪽 · 🕐17:00~24:00</p><p class="tl">현지 이자카야 · 가성비</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">추천 안주 3 + 생맥주 4</div><div class="cbt">약 6,000엔</div></div>
+<button class="ord" type="button" data-i="36">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>꼬치·해산물 안주<small>串・海鮮</small></td><td>메뉴판 확인</td></tr><tr><td>생맥주<small>生ビール</small></td><td>메뉴판 확인</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJAyq9L6ApC18RYxvuf9wdZFE" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="36">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="37" data-c="bar" data-a="sapporo">
+<div class="ph" data-id="ChIJL53WEYQpC18R81qpgaplxok"><span>🍺</span></div>
+<div class="hd"><h3>🍺 일렉트릭 쉽 바</h3><p class="jn">Electric Sheep Bar Susukino</p>
+<p class="mt"><b>★4.5</b> (610) · 📍스스키노 · 🕐18:00~02:00</p><p class="tl">2차 칵테일 바 · 영어 OK</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">칵테일·위스키 2잔씩</div><div class="cbt">약 6,000엔</div></div>
+<button class="ord" type="button" data-i="37">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>음료<small>ドリンク</small></td><td>1인 약 3,000엔</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJL53WEYQpC18R81qpgaplxok" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="37">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="38" data-c="dessert" data-a="sapporo">
+<div class="ph" data-id="ChIJ02KmG4QpC18RGdiqVSNFRWY"><span>🍨</span></div>
+<div class="hd"><h3>🍨 파르페테리아 팔 (시메파르페)</h3><p class="jn">パフェテリア パル</p>
+<p class="mt"><b>★4.5</b> (2,196) · 📍스스키노 · 🕐18:00~24:00</p><p class="tl">시메파르페 대표 · 22시에도 30분 대기</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">서로 다른 시즌 파르페 2</div><div class="cbt">약 4,000~6,000엔</div></div>
+<button class="ord" type="button" data-i="38">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>시즌 파르페 (6종 안팎)<small>季節のパフェ</small></td><td>1,980~3,080엔</td></tr><tr><td>피스타치오 &amp; 초콜릿 파르페<small>ピスタチオとショコラのパフェ</small></td><td>1,980엔</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJ02KmG4QpC18RGdiqVSNFRWY" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="38">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="39" data-c="dessert" data-a="sapporo">
+<div class="ph" data-id="ChIJlzLd54QpC18RzmXdPPRFLdA"><span>🍨</span></div>
+<div class="hd"><h3>🍨 파르페테리아 미르 (시메파르페)</h3><p class="jn">パフェテリア ミル</p>
+<p class="mt"><b>★4.5</b> (1,145) · 📍스스키노 · 🕐18:00~24:00</p><p class="tl">팔의 자매점 · 작품 같은 파르페</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">딸기 콩다이후쿠 1 + 서양배·블루치즈 1</div><div class="cbt">5,560엔</div></div>
+<button class="ord" type="button" data-i="39">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>딸기 콩다이후쿠 파르페<small>苺豆大福パフェ</small></td><td>2,480엔</td></tr><tr><td>낙엽 공 파르페<small>落ち葉のパフェ</small></td><td>2,780엔</td></tr><tr><td>서양배·블루치즈 파르페<small>洋梨とブルーチーズのパフェ</small></td><td>3,080엔</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJlzLd54QpC18RzmXdPPRFLdA" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="39">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="40" data-c="dessert" data-a="sapporo">
+<div class="ph" data-id="ChIJJ7N36oQpC18RDqKL-jnVxoE"><span>🍨</span></div>
+<div class="hd"><h3>🍨 크리미아 (타누키코지)</h3><p class="jn">クレミア</p>
+<p class="mt"><b>★4.5</b> (486) · 📍타누키코지 · 🕐13:00~21:00</p><p class="tl">쿠키콘 소프트 · 진하고 쫀쫀</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">소프트 2</div><div class="cbt">1,200엔</div></div>
+<button class="ord" type="button" data-i="40">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>크리미아 소프트크림<small>クレミア</small></td><td>600엔</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJJ7N36oQpC18RDqKL-jnVxoE" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="40">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="41" data-c="dessert" data-a="sapporo">
+<div class="ph" data-id="ChIJkzLD35wpC18RTxpPxh8yDgU"><span>🍨</span></div>
+<div class="hd"><h3>🍨 키노토야 오도리공원점 카페</h3><p class="jn">きのとや 大通公園店</p>
+<p class="mt"><b>★4.2</b> (1,368) · 📍오도리 · 🕐10:00~20:00</p><p class="tl">앉아서 먹는 키노토야</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">오무파르페 세트 2</div><div class="cbt">2,400엔</div></div>
+<button class="ord" type="button" data-i="41">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>오무파르페 + 커피 세트<small>オムパフェ コーヒーセット</small></td><td>1,200엔</td></tr><tr><td>극상 우유 소프트<small>極上牛乳ソフト</small></td><td>590엔</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJkzLD35wpC18RTxpPxh8yDgU" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="41">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="42" data-c="dessert" data-a="sapporo">
+<div class="ph" data-id="ChIJ7UKWq1QpC18RN5tu3nsnGBw"><span>🍨</span></div>
+<div class="hd"><h3>🍨 요츠바 화이트 코지 (삿포로역)</h3><p class="jn">よつ葉ホワイトコージ</p>
+<p class="mt"><b>★4.2</b> (1,337) · 📍삿포로역 · 🕐10:00~20:00</p><p class="tl">스텔라플레이스 B1 · 귀국 전</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">파르페 1 + 소프트 1</div><div class="cbt">약 2,500엔</div></div>
+<button class="ord" type="button" data-i="42">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>요츠바 우유 파르페·소프트<small>よつ葉 パフェ・ソフト</small></td><td>1,000~2,000엔대</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJ7UKWq1QpC18RN5tu3nsnGBw" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="42">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="43" data-c="dessert" data-a="sapporo">
+<div class="ph" data-id="ChIJ_ya0-J0pC18RBdiF2CeGBLs"><span>🍨</span></div>
+<div class="hd"><h3>🍨 유키지루시 팔러 본점</h3><p class="jn">雪印パーラー 札幌本店</p>
+<p class="mt"><b>★4.1</b> (2,212) · 📍오도리 · 🕐10:00~19:00</p><p class="tl">1961년 창업 우유 아이스크림</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">파르페 2</div><div class="cbt">약 3,000엔</div></div>
+<button class="ord" type="button" data-i="43">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>파르페<small>パフェ</small></td><td>1,430~1,530엔</td></tr><tr><td>소프트크림<small>ソフトクリーム</small></td><td>메뉴판 확인</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJ_ya0-J0pC18RBdiF2CeGBLs" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="43">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="44" data-c="bakery" data-a="sapporo">
+<div class="ph" data-id="ChIJXYq3oyApC18RIk9TiITOz2I"><span>🥐</span></div>
+<div class="hd"><h3>🥐 Over the moon</h3><p class="jn">Over the moon</p>
+<p class="mt"><b>★4.7</b> (130) · 📍오도리 · 🕐10:00~19:00</p><p class="tl">작은 베이커리 · 별점 4.7</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">타르티 1 + 메론빵 1 + 스콘 1 + 아라크렘 1</div><div class="cbt">1,270엔</div></div>
+<button class="ord" type="button" data-i="44">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>데리야키치킨 타르티<small>照り焼きチキンのタルティーヌ</small></td><td>360엔</td></tr><tr><td>메론빵<small>メロンパン</small></td><td>280엔</td></tr><tr><td>스콘<small>スコーン</small></td><td>230엔</td></tr><tr><td>아라크렘<small>アラクレーム</small></td><td>400엔</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJXYq3oyApC18RIk9TiITOz2I" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="44">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="45" data-c="bakery" data-a="sapporo">
+<div class="ph" data-id="ChIJWXy-b4MpC18RYjv5k1O5U-E"><span>🥐</span></div>
+<div class="hd"><h3>🥐 키노토야 BAKE 폴타운점</h3><p class="jn">KINOTOYA BAKE ポールタウン店</p>
+<p class="mt"><b>★4.6</b> (1,271) · 📍오도리 지하 · 🕐10:00~21:00</p><p class="tl">갓 구운 치즈타르트</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">치즈타르트 4개 + 소프트 1</div><div class="cbt">약 1,500엔</div></div>
+<button class="ord" type="button" data-i="45">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>갓 구운 치즈타르트<small>焼きたてチーズタルト</small></td><td>매장 확인</td></tr><tr><td>극상 우유 소프트<small>極上牛乳ソフト</small></td><td>590엔</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJWXy-b4MpC18RYjv5k1O5U-E" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="45">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="46" data-c="bakery" data-a="sapporo">
+<div class="ph" data-id="ChIJUQDMNZ0pC18RcQCnoLe262U"><span>🥐</span></div>
+<div class="hd"><h3>🥐 돈구리 오도리점</h3><p class="jn">どんぐり 大通店</p>
+<p class="mt"><b>★4.4</b> (2,258) · 📍오도리 · 🕐10:00~21:00</p><p class="tl">원조 치쿠와빵</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">치쿠와빵 2 + 메론빵 1 + 치즈타르트 2</div><div class="cbt">약 1,000엔</div></div>
+<button class="ord" type="button" data-i="46">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>치쿠와빵<small>ちくわパン</small></td><td>매장 확인</td></tr><tr><td>메론빵<small>メロンパン</small></td><td>130엔</td></tr><tr><td>치즈타르트<small>チーズタルト</small></td><td>220엔</td></tr></table><p class="tp">💡 쟁반에 집어서 계산대로.</p></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJUQDMNZ0pC18RcQCnoLe262U" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="46">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="47" data-c="bakery" data-a="sapporo">
+<div class="ph" data-id="ChIJIVUK1nkpC18Rh-gRuab7K_E"><span>🥐</span></div>
+<div class="hd"><h3>🥐 아 통 코테</h3><p class="jn">à ton côté</p>
+<p class="mt"><b>★4.4</b> (260) · 📍버스센터마에 · 🕐09:00~19:00</p><p class="tl">데니시·하드빵</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">럼레이즌 크루아상 2 + 데니시 1</div><div class="cbt">약 1,500엔</div></div>
+<button class="ord" type="button" data-i="47">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>럼레이즌 크루아상<small>ラムレーズンクロワッサン</small></td><td>480엔</td></tr><tr><td>과일 데니시<small>フルーツデニッシュ</small></td><td>매장 확인</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJIVUK1nkpC18Rh-gRuab7K_E" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="47">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="48" data-c="bakery" data-a="sapporo">
+<div class="ph" data-id="ChIJ51Ty3bkpC18Rf2zGyk1_S0I"><span>🥐</span></div>
+<div class="hd"><h3>🥐 블랑제 다이도생명빌딩점</h3><p class="jn">BOUL&#x27;ANGE 大同生命ビル店</p>
+<p class="mt"><b>★4.2</b> (330) · 📍삿포로역~오도리 · 🕐08:00~21:00</p><p class="tl">아침 8시 오픈 · 아침용</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">빵 3개 + 커피 2</div><div class="cbt">약 1,200엔</div></div>
+<button class="ord" type="button" data-i="48">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>크루아상<small>クロワッサン</small></td><td>210엔</td></tr><tr><td>커피 S (빵 구매 시)<small>コーヒー S</small></td><td>270엔</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJ51Ty3bkpC18Rf2zGyk1_S0I" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="48">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="49" data-c="bakery" data-a="sapporo">
+<div class="ph" data-id="ChIJq6qePZwpC18RtS5FF_v5uMA"><span>🥐</span></div>
+<div class="hd"><h3>🥐 키타카로 삿포로 본관</h3><p class="jn">北菓楼 札幌本館</p>
+<p class="mt"><b>★4.2</b> (2,590) · 📍오도리 · 🕐10:00~18:00</p><p class="tl">2층 카페 · 기념품 과자</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">케이크 세트 2</div><div class="cbt">2,500엔</div></div>
+<button class="ord" type="button" data-i="49">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>케이크 세트 (2층 카페)<small>ケーキセット</small></td><td>1,250엔</td></tr><tr><td>바움쿠헨 &#x27;요정의 숲&#x27;<small>妖精の森</small></td><td>매장 확인</td></tr><tr><td>슈크림 &#x27;꿈의 불가사의&#x27;<small>夢不思議</small></td><td>매장 확인</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJq6qePZwpC18RtS5FF_v5uMA" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="49">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="50" data-c="kaisen" data-a="otaru">
+<div class="ph" data-id="ChIJMywLvGnhCl8RIa6OLo5cuQw"><span>🍣</span></div>
+<div class="hd"><h3>🍣 성게 전문점 요이치야</h3><p class="jn">うに専門店 余市屋</p>
+<p class="mt"><b>★4.8</b> (5,572) · 📍오타루 · 🕐10:00~17:00</p><p class="tl">별점 4.8 · 리뷰 5천+ · 운하 근처 우니동</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">생우니동 1 + 우니 반반동 1</div><div class="cbt">약 12,000~16,000엔</div></div>
+<button class="ord" type="button" data-i="50">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>생우니동<small>生うに丼</small></td><td>약 5,000~8,000엔</td></tr><tr><td>우니 반반동<small>うに2色丼</small></td><td>시가</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJMywLvGnhCl8RIa6OLo5cuQw" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="50">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="51" data-c="kaisen" data-a="otaru">
+<div class="ph" data-id="ChIJj79C3KzhCl8RyrFy0-Xccxc"><span>🍣</span></div>
+<div class="hd"><h3>🍣 키타노 돈부리야 타키나미 (산카쿠시장)</h3><p class="jn">北のどんぶり屋 滝波食堂</p>
+<p class="mt"><b>★4.2</b> (3,183) · 📍오타루 · 🕐07:00~17:30</p><p class="tl">오타루역 옆 산카쿠시장 · 원하는 재료 골라 담기</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">골라 담기 덮밥 2 (우니·이쿠라·게·새우)</div><div class="cbt">약 7,000엔</div></div>
+<button class="ord" type="button" data-i="51">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>좋아하는 재료 골라 덮밥<small>お好み丼</small></td><td>약 3,000~4,000엔</td></tr><tr><td>우니·이쿠라동<small>うにいくら丼</small></td><td>시가</td></tr></table><p class="tp">💡 오타루역 바로 왼쪽 시장.</p></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJj79C3KzhCl8RyrFy0-Xccxc" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="51">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="52" data-c="kaisen" data-a="otaru">
+<div class="ph" data-id="ChIJ4VTM3azhCl8RM5ZhLXZvxsY"><span>🍣</span></div>
+<div class="hd"><h3>🍣 아지도코로 타케다 (산카쿠시장)</h3><p class="jn">味処 たけだ</p>
+<p class="mt"><b>★4.1</b> (2,444) · 📍오타루 · 🕐07:00~16:00</p><p class="tl">산카쿠시장 · 게·카이센동</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">카이센동 2</div><div class="cbt">약 6,000~10,000엔</div></div>
+<button class="ord" type="button" data-i="52">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>카이센동<small>海鮮丼</small></td><td>약 3,000~5,000엔</td></tr><tr><td>게 한 마리<small>かに</small></td><td>시가</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJ4VTM3azhCl8RM5ZhLXZvxsY" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="52">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="53" data-c="sushi" data-a="otaru">
+<div class="ph" data-id="ChIJscq1eFHgCl8RFBQUPiUkzQg"><span>🍱</span></div>
+<div class="hd"><h3>🍱 하타스시</h3><p class="jn">はた寿司</p>
+<p class="mt"><b>★4.6</b> (914) · 📍오타루 · 🕐11:00~14:00, 16:30~19:00</p><p class="tl">별점 4.6 · 오마카세 가성비</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">오마카세 11관 2</div><div class="cbt">13,200엔</div></div>
+<button class="ord" type="button" data-i="53">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>오마카세 11관<small>おまかせ 11貫</small></td><td>6,600엔</td></tr></table><p class="tp">💡 저녁은 19시까지라 일찍.</p></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJscq1eFHgCl8RFBQUPiUkzQg" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="53">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="54" data-c="sushi" data-a="otaru">
+<div class="ph" data-id="ChIJuUOVZVHgCl8RCUm0xBUU6Cs"><span>🍱</span></div>
+<div class="hd"><h3>🍱 오타루 마사스시 본점</h3><p class="jn">小樽 政寿司 本店</p>
+<p class="mt"><b>★4.2</b> (2,963) · 📍오타루 · 🕐11:00~15:00, 17:00~21:00</p><p class="tl">스시야도리(초밥거리) 대표 노포</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">상급 니기리 2</div><div class="cbt">약 8,000~12,000엔</div></div>
+<button class="ord" type="button" data-i="54">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>니기리 세트<small>にぎり</small></td><td>약 3,000~6,000엔대</td></tr><tr><td>오타루 지역 생선 니기리<small>小樽前浜にぎり</small></td><td>메뉴판 확인</td></tr></table><p class="tp">💡 점심 오픈 직후가 덜 붐벼요.</p></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJuUOVZVHgCl8RCUm0xBUU6Cs" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="54">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="55" data-c="bar" data-a="otaru">
+<div class="ph" data-id="ChIJk-FOGk3gCl8RQ9Yv9HZnul4"><span>🍺</span></div>
+<div class="hd"><h3>🍺 오타루 창고 No.1 (오타루 맥주)</h3><p class="jn">小樽倉庫No.1</p>
+<p class="mt"><b>★4.1</b> (3,944) · 📍오타루 · 🕐11:00~22:00</p><p class="tl">운하 옆 맥주 양조장 · 목·토 맥주 무제한</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">맥주 무제한 2 + 소시지 모둠 1</div><div class="cbt">약 6,500엔</div></div>
+<button class="ord" type="button" data-i="55">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>오타루 필스너 생맥주<small>小樽ビール ピルスナー</small></td><td>약 800엔~</td></tr><tr><td>맥주 무제한 2시간 (목·토)<small>飲み放題 2時間</small></td><td>2,600엔/인 (리뷰)</td></tr><tr><td>소시지 모둠<small>ソーセージ盛り合わせ</small></td><td>메뉴판 확인</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJk-FOGk3gCl8RQ9Yv9HZnul4" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="55">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="56" data-c="dessert" data-a="otaru">
+<div class="ph" data-id="ChIJA__BjVrgCl8R_mYZYGfWn3I"><span>🍨</span></div>
+<div class="hd"><h3>🍨 르타오 본점</h3><p class="jn">ルタオ 本店</p>
+<p class="mt"><b>★4.3</b> (3,997) · 📍오타루 · 🕐09:00~18:00</p><p class="tl">더블 프로마주 · 2층 카페 · 메르헨 교차로</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">더블 프로마주 세트 2</div><div class="cbt">약 2,500엔</div></div>
+<button class="ord" type="button" data-i="56">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>더블 프로마주 + 음료 세트<small>ドゥーブルフロマージュ ドリンクセット</small></td><td>약 1,000엔대</td></tr><tr><td>홀 케이크 (기념품)<small>ドゥーブルフロマージュ ホール</small></td><td>약 2,000엔대</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJA__BjVrgCl8R_mYZYGfWn3I" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="56">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="57" data-c="dessert" data-a="otaru">
+<div class="ph" data-id="ChIJb54BmlrgCl8RSSKykITg9MM"><span>🍨</span></div>
+<div class="hd"><h3>🍨 기타카로 오타루본관</h3><p class="jn">北菓楼 小樽本館</p>
+<p class="mt"><b>★4.3</b> (1,890) · 📍오타루 · 🕐10:00~18:00</p><p class="tl">슈크림·바움쿠헨 · 르타오 맞은편</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">슈크림 2 + 바움쿠헨 1</div><div class="cbt">약 1,000~2,000엔</div></div>
+<button class="ord" type="button" data-i="57">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>슈크림 &#x27;꿈의 불가사의&#x27;<small>夢不思議</small></td><td>약 200엔</td></tr><tr><td>바움쿠헨 &#x27;요정의 숲&#x27;<small>妖精の森</small></td><td>매장 확인</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJb54BmlrgCl8RSSKykITg9MM" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="57">지도에서 보기</a></p>
+</article>
+<article class="cd" data-i="58" data-c="dessert" data-a="otaru">
+<div class="ph" data-id="ChIJb54BmlrgCl8RBAlguOE736A"><span>🍨</span></div>
+<div class="hd"><h3>🍨 롯카테이 오타루운하점</h3><p class="jn">六花亭 小樽運河店</p>
+<p class="mt"><b>★4.3</b> (1,785) · 📍오타루 · 🕐10:00~18:00</p><p class="tl">마루세이 버터샌드 · 기념품</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">버터샌드 5개입 2박스 (기념품)</div><div class="cbt">약 1,500엔~</div></div>
+<button class="ord" type="button" data-i="58">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>마루세이 버터샌드<small>マルセイバターサンド</small></td><td>1개 약 150엔대 / 박스</td></tr></table></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJb54BmlrgCl8RBAlguOE736A" target="_blank" rel="noopener">구글 지도 길찾기 →</a> <a href="#" class="onmap" data-i="58">지도에서 보기</a></p>
+</article>
+</div>
+<div class="note">
+ <p><b>자주 쓰는 일본어</b> · 2명이요: <b>2名です（にめいです）</b> · 이걸로 주세요: <b>これをください</b> · 계산해 주세요: <b>お会計お願いします</b> · 카드 되나요?: <b>カード使えますか？</b> · 안 맵게: <b>辛さ控えめで</b></p>
+ <p>별점·리뷰 수는 2026-11-30~12-03 구글 지도 기준이에요. 메뉴 가격은 구글 리뷰·가게 메뉴·여행 사이트를 모은 것이고, "약"이 붙은 값은 어림값이에요. 실제 가격은 메뉴판을 확인하세요. 이자카야는 자릿세(お通し, 300~600엔/인)가 붙을 수 있어요. 사진은 구글 지도에서 불러와요.</p>
+ <p><a href="all.html" target="_top">← 삿포로 종합정보</a></p>
+</div>
+</div>
+
+<div id="ov" role="dialog" aria-modal="true" aria-label="일본어 주문 화면">
+ <button class="x" type="button" id="ovx">✕ 닫기</button>
+ <div class="shop" id="ovs"></div>
+ <div class="ppl">2名です</div>
+ <div class="say" id="ovo"></div>
+ <div class="ph2">すみません、注文お願いします。<br>お会計お願いします。</div>
+ <div class="ko" id="ovk"></div>
+</div>
+
+<script>
+var D=[{"n": "世壱屋 (우니 전문) 미나미2조점", "j": "世壱屋 南2条店", "c": "kaisen", "ll": [43.05875, 141.35832], "o": "うに丼を1つ、うにいくら丼を1つお願いします。", "combo": "우니동 1 + 우니·이쿠라동 1", "total": "약 9,000~12,000엔", "r": 4.8}, {"n": "스시돈부리 (카이센동 전문)", "j": "すしどんぶり", "c": "kaisen", "ll": [43.05683, 141.3502], "o": "限定の海鮮丼を2つお願いします。", "combo": "한정 카이센동 2 (매진이면 일반 카이센동 2)", "total": "2,000~6,000엔", "r": 4.7}, {"n": "데메킨 (니조시장)", "j": "海鮮食堂 出目金", "c": "kaisen", "ll": [43.05809, 141.35829], "o": "三色丼を2つ、1つにぼたんえびをトッピングでお願いします。", "combo": "3색동 2 (1개에 보탄에비 추가)", "total": "약 11,300엔", "r": 4.6}, {"n": "원조 데카모리 카이센동야 스스키노", "j": "元祖デカ盛り海鮮丼屋 すすきの", "c": "kaisen", "ll": [43.05382, 141.35404], "o": "盛り合わせ海鮮丼を1つと、ぶりまぐろ海鮮丼を1つお願いします。", "combo": "모둠 카이센동 1 + 방어·참치 1", "total": "4,880엔", "r": 4.6}, {"n": "마루산테이 본점 (장외시장)", "j": "まるさん亭 本店", "c": "kaisen", "ll": [43.07142, 141.32291], "o": "海鮮丼を2つと、メロンを1つお願いします。", "combo": "카이센동 2 + 멜론 1", "total": "약 7,000~10,000엔", "r": 4.4}, {"n": "시하치 선어점 타누키코미치점", "j": "すし・海鮮丼 シハチ鮮魚店 狸COMICHI店", "c": "kaisen", "ll": [43.05804, 141.35528], "o": "海鮮丼を2つと、ハイボールを2つお願いします。", "combo": "카이센동 2 + 하이볼 2", "total": "약 4,000~5,000엔", "r": 4.3}, {"n": "돈부리차야 (니조시장)", "j": "どんぶり茶屋 二条市場店", "c": "kaisen", "ll": [43.05832, 141.35853], "o": "海鮮丼を2つと、ほっけ焼きを1つお願いします。", "combo": "카이센동 2 + 구운 홋케 1", "total": "약 9,000~10,000엔", "r": 4}, {"n": "스시 사이코우", "j": "鮨 彩光", "c": "sushi", "ll": [43.05384, 141.35425], "o": "おまかせコースを2名でお願いします。日本酒をおすすめで2杯お願いします。", "combo": "오마카세 2인 + 사케 2잔", "total": "약 30,000~40,000엔", "r": 4.8}, {"n": "스시 카쿠우치 우라·오타루 사케 타카노", "j": "鮨角打ち 裏・小樽酒商たかの", "c": "sushi", "ll": [43.06262, 141.35187], "o": "おすすめの日本酒を2杯と、お寿司のおつまみを2つお願いします。", "combo": "안주 3 + 사케 4잔 + 와인 2잔", "total": "약 7,000엔 (리뷰)", "r": 4.4}, {"n": "토리톤 기타8조점", "j": "回転寿し トリトン 北8条光星店", "c": "sushi", "ll": [43.07274, 141.36142], "o": "中トロ、サーモン、ほたてを2皿ずつと、えび汁を1つお願いします。", "combo": "1인 8~10접시 + 새우된장국 1", "total": "약 6,000~7,000엔", "r": 4.3}, {"n": "네무로 하나마루 스텔라플레이스점", "j": "回転寿司 根室花まる JRタワーステラプレイス店", "c": "sushi", "ll": [43.06793, 141.35014], "o": "サーモン、ほたて、ぶり、いくらを2皿ずつと、花咲がにの鉄砲汁を1つお願いします。", "combo": "1인 8~10접시 + 꽃게 된장국 1", "total": "약 6,000~7,000엔", "r": 4.2}, {"n": "생램 징기스칸 아라타나루 본즈", "j": "生ラムジンギスカン 新なるぼんず", "c": "lamb", "ll": [43.05491, 141.35285], "o": "KIZUNAコース（飲み放題付き）を2名でお願いします。", "combo": "KIZUNA 코스 2인 (음료 무제한 포함)", "total": "약 18,000엔", "r": 4.9}, {"n": "ori成 징기스칸", "j": "ジンギスカン ori成", "c": "lamb", "ll": [43.05814, 141.35408], "o": "ジンギスカン食べ比べを1つ、マトン刺しを1つ、ライスを2つお願いします。", "combo": "징기스칸 비교 1 + 머튼 사시미 1 + 밥 2 + 음료 2", "total": "약 10,000엔", "r": 4.9}, {"n": "마사진 스스키노 본점", "j": "成吉思汗 まさじん 本店", "c": "lamb", "ll": [43.05565, 141.3513], "o": "厳選階段盛りを1つ、ライス中を2つ、生ビールを2つお願いします。", "combo": "계단모리 1 + 밥 중 2 + 생맥주 2", "total": "약 6,600엔", "r": 4.8}, {"n": "징기스칸 요하치 본점", "j": "ジンギスカン 羊八 本店", "c": "lamb", "ll": [43.0532, 141.35038], "o": "ジンギスカンを2人前と、〆を1つ、ドリンクを2杯お願いします。", "combo": "단품 2인분 + 마무리 + 음료 2잔", "total": "약 10,180엔 (리뷰)", "r": 4.8}, {"n": "삿포로 맥주원", "j": "サッポロビール園", "c": "lamb", "ll": [43.07133, 141.36908], "o": "ジンギスカン食べ放題を2名、1名は飲み放題、1名はソフトドリンク飲み放題でお願いします。", "combo": "1명 맥주 무제한 + 1명 음료 무제한", "total": "약 10,500엔 (리뷰)", "r": 4.2}, {"n": "징기스칸 다루마 본점", "j": "成吉思汗 だるま 本店", "c": "lamb", "ll": [43.05384, 141.35246], "o": "ジンギスカンを2人前、上肉を1人前、ライスを2つ、生ビールを2つお願いします。", "combo": "징기스칸 2 + 상 램 1 + 밥 2 + 생맥주 2", "total": "약 5,500엔", "r": 4}, {"n": "야키니쿠 폰가 스스키노점", "j": "焼肉 ポンガ すすきの店", "c": "yakiniku", "ll": [43.05614, 141.35089], "o": "A5黒毛和牛コースを2名でお願いします。", "combo": "A5 와규 코스 2인", "total": "약 16,000~30,000엔", "r": 4.9}, {"n": "홋카이도 야키니쿠 키타우시", "j": "北海道焼肉 北うし", "c": "yakiniku", "ll": [43.0538, 141.35353], "o": "おまかせコースを2名でお願いします。", "combo": "오마카세 코스 2인", "total": "32,000엔~", "r": 4.9}, {"n": "SAPPORO NIKUAZABU", "j": "SAPPORO NIKUAZABU", "c": "yakiniku", "ll": [43.05634, 141.34568], "o": "札幌コースを2名でお願いします。", "combo": "삿포로 코스 2인", "total": "13,200엔", "r": 4.8}, {"n": "대중 야키니쿠 호르몬주장 풍토 본점", "j": "大衆焼肉ホルモン酒場 風土 本店", "c": "yakiniku", "ll": [43.05379, 141.35355], "o": "風土プレミアムを1つ（2人前）お願いします。", "combo": "풍토 프리미엄 (2인)", "total": "12,000엔", "r": 4.7}, {"n": "야키니쿠 코코카라 스스키노점", "j": "焼肉 ここから すすきの店", "c": "yakiniku", "ll": [43.05628, 141.35556], "o": "満腹コースを2名でお願いします。", "combo": "만복 코스 2인", "total": "약 10,000~16,000엔", "r": 4.6}, {"n": "개별룸 야키니쿠 츠바메 본점", "j": "個室焼肉 つばめ 本店", "c": "yakiniku", "ll": [43.0563, 141.3537], "o": "タン盛り合わせを1つ、お肉の盛り合わせを1つ、飲み放題を2名お願いします。", "combo": "우설 모둠 1 + 고기 모둠 1 + 음료 무제한 2", "total": "약 12,000엔", "r": 4.6}, {"n": "오쿠시바쇼텐 에키마에 소세이지", "j": "奥芝商店 駅前創成寺", "c": "curry", "ll": [43.06679, 141.35434], "o": "海老スープのチキンを1つ、野菜を1つ、辛さは両方3番でお願いします。", "combo": "치킨 1 + 야채 1, 둘 다 새우 육수 · 맵기 3", "total": "약 4,500엔", "r": 4.6}, {"n": "수프카레 KING 센트럴점", "j": "スープカレー KING セントラル", "c": "curry", "ll": [43.05808, 141.35356], "o": "チキンカレーを2つお願いします。", "combo": "치킨 카레 2", "total": "2,800엔", "r": 4.5}, {"n": "오다시 식당 타누키코지 본점", "j": "おだし食堂 狸小路本店", "c": "curry", "ll": [43.05787, 141.35667], "o": "炙りチキンとブロッコリー御膳を2つお願いします。", "combo": "아부리 치킨 고젠 2", "total": "4,380엔", "r": 4.5}, {"n": "수프카레 TREASURE", "j": "スープカレー TREASURE", "c": "curry", "ll": [43.05822, 141.3569], "o": "パリパリ揚げレッグを1つ、タラフライと野菜を1つ、辛さ2番でお願いします。", "combo": "튀긴 레그 1 + 대구·채소 1 · 맵기 2", "total": "3,480엔", "r": 4.4}, {"n": "라멘 하루카", "j": "らーめん 遥", "c": "ramen", "ll": [43.05495, 141.3543], "o": "ラーメンを2つと、餃子を1つお願いします。", "combo": "라멘 2 + 교자 1", "total": "약 3,000엔", "r": 4.8}, {"n": "삿포로라멘 겐텐 소노2", "j": "札幌らーめん 源点 その2", "c": "ramen", "ll": [43.05814, 141.35408], "o": "おすすめのラーメンを2つお願いします。", "combo": "대표 라멘 2", "total": "약 2,500엔", "r": 4.7}, {"n": "라멘 소라 스스키노점", "j": "らーめん空 札幌すすきの店", "c": "ramen", "ll": [43.05593, 141.35115], "o": "味噌ラーメンを1つと、味噌バターコーンを1つお願いします。", "combo": "미소라멘 1 + 미소 버터콘 1", "total": "약 2,300엔", "r": 4.5}, {"n": "에비소바 이치겐 총본점", "j": "えびそば 一幻 総本店", "c": "ramen", "ll": [43.05127, 141.34547], "o": "えびみそ太麺を1つ、えびしお細麺を1つ、スープはそのままでお願いします。", "combo": "새우 미소(굵은면) 1 + 새우 소금(가는면) 1, 국물 そのまま", "total": "약 2,200엔", "r": 4.3}, {"n": "스미레 스스키노점", "j": "すみれ すすきの店", "c": "ramen", "ll": [43.05633, 141.35357], "o": "味噌ラーメンを1つと、チャーシュー味噌を1つお願いします。", "combo": "미소라멘 1 + 차슈 미소 1", "total": "약 2,500엔", "r": 3.9}, {"n": "로바다야키 우타리", "j": "炉ばた焼 ウタリ", "c": "bar", "ll": [43.05389, 141.35202], "o": "ほっけ焼き、ほたてバター焼き、串の盛り合わせを1つずつ、生ビールを2つお願いします。", "combo": "홋케 1 + 가리비 1 + 꼬치 모둠 1 + 생맥주 4", "total": "약 10,000~12,000엔", "r": 4.8}, {"n": "우미에 미나미4조점", "j": "海へ 南4条店", "c": "bar", "ll": [43.05553, 141.3552], "o": "3,500円のセットを2名、飲み放題も2名お願いします。", "combo": "3,500엔 세트 2 + 음료 무제한 2", "total": "약 10,000엔", "r": 4.7}, {"n": "개별실 이자카야 하레코", "j": "海鮮牡蠣しゃぶと焼き鳥 個室居酒屋 晴れ子", "c": "bar", "ll": [43.05514, 141.35432], "o": "牡蠣しゃぶを1つ、焼き鳥盛り合わせを1つ、生ビールを2つお願いします。", "combo": "굴 샤부 1 + 야키토리 모둠 1 + 음료 4", "total": "약 7,000~8,000엔", "r": 4.7}, {"n": "로바타와 오뎅 코로나기", "j": "炉端とおでん 呼炉凪来", "c": "bar", "ll": [43.05542, 141.35446], "o": "炉端焼きのおすすめを2つと、ハイボールを2つお願いします。", "combo": "오토시 2 + 로바타 2 + 하이볼 4", "total": "약 7,000엔", "r": 4.7}, {"n": "사부로 본점", "j": "三郎 本店", "c": "bar", "ll": [43.05652, 141.35772], "o": "おすすめのおつまみを3つと、生ビールを2つお願いします。", "combo": "추천 안주 3 + 생맥주 4", "total": "약 6,000엔", "r": 4.5}, {"n": "일렉트릭 쉽 바", "j": "Electric Sheep Bar Susukino", "c": "bar", "ll": [43.05564, 141.35512], "o": "おすすめのカクテルを2つお願いします。", "combo": "칵테일·위스키 2잔씩", "total": "약 6,000엔", "r": 4.5}, {"n": "파르페테리아 팔 (시메파르페)", "j": "パフェテリア パル", "c": "dessert", "ll": [43.05628, 141.35594], "o": "季節のパフェを2つ、違う種類でお願いします。", "combo": "서로 다른 시즌 파르페 2", "total": "약 4,000~6,000엔", "r": 4.5}, {"n": "파르페테리아 미르 (시메파르페)", "j": "パフェテリア ミル", "c": "dessert", "ll": [43.05685, 141.35074], "o": "苺豆大福パフェを1つと、洋梨とブルーチーズのパフェを1つお願いします。", "combo": "딸기 콩다이후쿠 1 + 서양배·블루치즈 1", "total": "5,560엔", "r": 4.5}, {"n": "크리미아 (타누키코지)", "j": "クレミア", "c": "dessert", "ll": [43.05715, 141.35121], "o": "クレミアを2つお願いします。", "combo": "소프트 2", "total": "1,200엔", "r": 4.5}, {"n": "키노토야 오도리공원점 카페", "j": "きのとや 大通公園店", "c": "dessert", "ll": [43.06142, 141.35229], "o": "オムパフェのコーヒーセットを2つお願いします。", "combo": "오무파르페 세트 2", "total": "2,400엔", "r": 4.2}, {"n": "요츠바 화이트 코지 (삿포로역)", "j": "よつ葉ホワイトコージ", "c": "dessert", "ll": [43.06801, 141.35042], "o": "パフェを1つと、ソフトクリームを1つお願いします。", "combo": "파르페 1 + 소프트 1", "total": "약 2,500엔", "r": 4.2}, {"n": "유키지루시 팔러 본점", "j": "雪印パーラー 札幌本店", "c": "dessert", "ll": [43.0639, 141.35268], "o": "パフェを2つお願いします。", "combo": "파르페 2", "total": "약 3,000엔", "r": 4.1}, {"n": "Over the moon", "j": "Over the moon", "c": "bakery", "ll": [43.06111, 141.35161], "o": "これとこれをください。", "combo": "타르티 1 + 메론빵 1 + 스콘 1 + 아라크렘 1", "total": "1,270엔", "r": 4.7}, {"n": "키노토야 BAKE 폴타운점", "j": "KINOTOYA BAKE ポールタウン店", "c": "bakery", "ll": [43.05756, 141.35288], "o": "焼きたてチーズタルトを4つと、ソフトクリームを1つお願いします。", "combo": "치즈타르트 4개 + 소프트 1", "total": "약 1,500엔", "r": 4.6}, {"n": "돈구리 오도리점", "j": "どんぐり 大通店", "c": "bakery", "ll": [43.06039, 141.35563], "o": "ちくわパン2つ、メロンパン1つ、チーズタルト2つください。", "combo": "치쿠와빵 2 + 메론빵 1 + 치즈타르트 2", "total": "약 1,000엔", "r": 4.4}, {"n": "아 통 코테", "j": "à ton côté", "c": "bakery", "ll": [43.06226, 141.3609], "o": "ラムレーズンクロワッサンを2つと、デニッシュを1つください。", "combo": "럼레이즌 크루아상 2 + 데니시 1", "total": "약 1,500엔", "r": 4.4}, {"n": "블랑제 다이도생명빌딩점", "j": "BOUL'ANGE 大同生命ビル店", "c": "bakery", "ll": [43.06468, 141.35157], "o": "パンと、コーヒーのSを2つください。", "combo": "빵 3개 + 커피 2", "total": "약 1,200엔", "r": 4.2}, {"n": "키타카로 삿포로 본관", "j": "北菓楼 札幌本館", "c": "bakery", "ll": [43.06194, 141.34887], "o": "ケーキセットを2つお願いします。", "combo": "케이크 세트 2", "total": "2,500엔", "r": 4.2}, {"n": "성게 전문점 요이치야", "j": "うに専門店 余市屋", "c": "kaisen", "ll": [43.19523, 141.00417], "o": "生うに丼を1つと、うに2色丼を1つお願いします。", "combo": "생우니동 1 + 우니 반반동 1", "total": "약 12,000~16,000엔", "r": 4.8}, {"n": "키타노 돈부리야 타키나미 (산카쿠시장)", "j": "北のどんぶり屋 滝波食堂", "c": "kaisen", "ll": [43.19895, 140.99385], "o": "お好み丼を2つ、うに・いくら・かに・えびでお願いします。", "combo": "골라 담기 덮밥 2 (우니·이쿠라·게·새우)", "total": "약 7,000엔", "r": 4.2}, {"n": "아지도코로 타케다 (산카쿠시장)", "j": "味処 たけだ", "c": "kaisen", "ll": [43.19866, 140.99388], "o": "海鮮丼を2つお願いします。", "combo": "카이센동 2", "total": "약 6,000~10,000엔", "r": 4.1}, {"n": "하타스시", "j": "はた寿司", "c": "sushi", "ll": [43.19461, 141.00089], "o": "おまかせ11貫を2人前お願いします。", "combo": "오마카세 11관 2", "total": "13,200엔", "r": 4.6}, {"n": "오타루 마사스시 본점", "j": "小樽 政寿司 本店", "c": "sushi", "ll": [43.19427, 141.00011], "o": "おすすめのにぎりを2人前お願いします。", "combo": "상급 니기리 2", "total": "약 8,000~12,000엔", "r": 4.2}, {"n": "오타루 창고 No.1 (오타루 맥주)", "j": "小樽倉庫No.1", "c": "bar", "ll": [43.19911, 141.00252], "o": "飲み放題を2名と、ソーセージの盛り合わせを1つお願いします。", "combo": "맥주 무제한 2 + 소시지 모둠 1", "total": "약 6,500엔", "r": 4.1}, {"n": "르타오 본점", "j": "ルタオ 本店", "c": "dessert", "ll": [43.19131, 141.00743], "o": "ドゥーブルフロマージュのドリンクセットを2つお願いします。", "combo": "더블 프로마주 세트 2", "total": "약 2,500엔", "r": 4.3}, {"n": "기타카로 오타루본관", "j": "北菓楼 小樽本館", "c": "dessert", "ll": [43.19178, 141.00729], "o": "夢不思議を2つと、妖精の森を1つください。", "combo": "슈크림 2 + 바움쿠헨 1", "total": "약 1,000~2,000엔", "r": 4.3}, {"n": "롯카테이 오타루운하점", "j": "六花亭 小樽運河店", "c": "dessert", "ll": [43.1919, 141.00763], "o": "マルセイバターサンドの5個入りを2つください。", "combo": "버터샌드 5개입 2박스 (기념품)", "total": "약 1,500엔~", "r": 4.3}];
+var area="sapporo",cat="all",gm=null,mk=[],iw=null,PL=null;
+var cards=document.querySelectorAll(".cd");
+var IC={kaisen:"🍣",sushi:"🍱",lamb:"🐑",yakiniku:"🥩",curry:"🍛",ramen:"🍜",bar:"🍺",dessert:"🍨",bakery:"🥐"};
+function vis(i){var d=D[i],c=cards[i];var a=c.getAttribute("data-a");return (area==="all"||a===area)&&(cat==="all"||d.c===cat)}
+function apply(){var n=0,i;for(i=0;i<cards.length;i++){var v=vis(i);cards[i].className=v?"cd":"cd hide";if(v)n++}
+ document.getElementById("cnt").textContent=n+"곳 · 별점 높은 순";
+ var b=document.querySelectorAll(".area button");for(i=0;i<b.length;i++)b[i].setAttribute("aria-pressed",b[i].getAttribute("data-a")===area?"true":"false");
+ b=document.querySelectorAll(".chips button");for(i=0;i<b.length;i++)b[i].setAttribute("aria-pressed",b[i].getAttribute("data-c")===cat?"true":"false");
+ pins();photos()}
+document.querySelector(".area").onclick=function(e){var t=e.target;if(t.tagName==="BUTTON"){area=t.getAttribute("data-a");apply()}};
+document.querySelector(".chips").onclick=function(e){var t=e.target;if(t.tagName==="BUTTON"){cat=t.getAttribute("data-c");apply()}};
+function openOrder(i){var d=D[i];document.getElementById("ovs").textContent=d.j+"  ("+d.n+")";document.getElementById("ovo").textContent=d.o;
+ document.getElementById("ovk").textContent="한국어: "+d.combo+" · 예상 "+d.total;document.getElementById("ov").className="on";
+ try{history.pushState({ov:1},"")}catch(e){}}
+function closeOrder(){document.getElementById("ov").className=""}
+document.getElementById("ovx").onclick=function(){closeOrder();try{history.back()}catch(e){}};
+window.onpopstate=closeOrder;
+document.getElementById("grid").onclick=function(e){var t=e.target;
+ if(t.className==="ord"){openOrder(+t.getAttribute("data-i"))}
+ else if(t.className==="onmap"){e.preventDefault();var i=+t.getAttribute("data-i");if(gm){var m=null;for(var k=0;k<mk.length;k++)if(mk[k].i===i)m=mk[k];
+   if(m){gm.panTo(m.getPosition());gm.setZoom(17);google.maps.event.trigger(m,"click")}window.scrollTo(0,document.getElementById("map").offsetTop-120)}}};
+function pins(){if(!gm)return;var g=google.maps,b=new g.LatLngBounds(),n=0;for(var k=0;k<mk.length;k++)mk[k].setMap(null);mk=[];
+ D.forEach(function(d,i){if(!vis(i))return;var m=new g.Marker({map:gm,position:{lat:d.ll[0],lng:d.ll[1]},icon:{path:g.SymbolPath.CIRCLE,scale:0},label:{text:IC[d.c],fontSize:"20px"},title:d.n});m.i=i;
+  m.addListener("click",function(){var el=document.createElement("div");el.style.cssText="color:#222;font-size:13px;max-width:200px";var t=document.createElement("b");t.textContent=d.n+" ★"+d.r;el.appendChild(t);
+   el.appendChild(document.createElement("br"));el.appendChild(document.createTextNode("👫 "+d.combo+" · "+d.total));iw.setContent(el);iw.open(gm,m)});
+  mk.push(m);b.extend(m.getPosition());n++});
+ if(n)gm.fitBounds(b,24)}
+var shown={};
+function photos(){if(!PL)return;for(var i=0;i<cards.length;i++){if(!vis(i)||shown[i])continue;shown[i]=1;(function(c){var el=c.querySelector(".ph");
+  try{var p=new PL({id:el.getAttribute("data-id")});p.fetchFields({fields:["photos"]}).then(function(){var x=(p.photos||[])[0];if(!x)return;
+   var im=document.createElement("img");im.alt="";im.loading="lazy";im.src=x.getURI({maxWidth:600});el.appendChild(im);
+   var a=(x.authorAttributions||[])[0];if(a){var s=document.createElement("small");s.textContent="📷 "+a.displayName+" · Google";el.appendChild(s)}})["catch"](function(){})}catch(e){}})(cards[i])}}
+function __egl(){var g=google.maps;gm=new g.Map(document.getElementById("map"),{center:{lat:43.0570,lng:141.3530},zoom:14,gestureHandling:"greedy",mapTypeControl:false,streetViewControl:false,fullscreenControl:false,clickableIcons:false});
+ iw=new g.InfoWindow();pins();
+ try{g.importLibrary("places").then(function(l){PL=l.Place;photos()})}catch(e){}}
+apply();
+</script>
+<script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAA9EFrNWCj6KPlz1Rna_ab950MeYht1uo&callback=__egl&loading=async&language=ko&region=JP"></script>
+</body>
+</html>
