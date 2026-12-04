@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>노보리베츠 온천·맛집</title>
+<meta name="description" content="노보리베츠 당일온천 4곳(요금·수건·시간)과 맛집 5곳(2인 조합·일본어 주문), 지도">
+<meta property="og:type" content="website">
+<meta property="og:title" content="♨️ 노보리베츠 당일온천·맛집 (12/4)">
+<meta property="og:description" content="타키모토칸·사기리유·그랜드호텔·세키스이테이 / 엔마켄·아지지만·아스트라·도산코프린·노보진">
+<meta property="og:image" content="https://kkhgold.github.io/sapporo-food-tour/og.jpg">
+<style>
+:root{--bg:#f6f1ea;--card:#fff;--fg:#1d1a16;--muted:#6b6258;--line:#e6ddd1;--accent:#c2410c;--ok:#15803d;--soft:#fff4e8;--ink:#3b2a1a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14110e;--card:#1e1a16;--fg:#efe8df;--muted:#a89e92;--line:#342d26;--accent:#fb923c;--ok:#4ade80;--soft:#2a2119;--ink:#f3dcc4;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14110e;--card:#1e1a16;--fg:#efe8df;--muted:#a89e92;--line:#342d26;--accent:#fb923c;--ok:#4ade80;--soft:#2a2119;--ink:#f3dcc4;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;word-break:keep-all;background:var(--bg);color:var(--fg);font:15px/1.55 "Noto Sans KR",system-ui,-apple-system,sans-serif;padding:0 16px 60px;overflow-x:hidden}
+.wrap{max-width:820px;margin:0 auto}
+header{padding-top:20px}
+.eb{font:600 12px ui-monospace,monospace;letter-spacing:.08em;color:var(--accent)}
+h1{font-size:28px;line-height:1.2;margin:4px 0;color:var(--ink)}
+.sub{color:var(--muted);font-size:13px;margin:0}
+.bar{position:sticky;top:0;z-index:6;background:var(--bg);padding:8px 0 6px}
+.area{display:flex;gap:6px;margin-bottom:6px}
+.area button{flex:1;font:inherit;font-weight:700;padding:7px 0;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--fg)}
+.area button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips button{flex:0 0 auto;font:inherit;font-size:14px;font-weight:700;padding:5px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--fg)}
+.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+#map{height:34vh;min-height:220px;max-height:340px;border-radius:14px;overflow:hidden;background:var(--line);margin-top:4px}
+.cnt{font-size:13px;color:var(--muted);margin:8px 0 0}
+.grid{display:grid;gap:12px;margin-top:8px}
+@media (min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+.cd{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.cd.hide{display:none}
+.ph{height:150px;background:var(--soft);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.ph span{font-size:44px;opacity:.5}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph small{position:absolute;right:6px;bottom:4px;font-size:9px;color:#fff;text-shadow:0 0 3px #000}
+.hd{padding:10px 14px 0}
+.hd h3{margin:0;font-size:17px;line-height:1.3}
+.jn{margin:0;font-size:12px;color:var(--muted)}
+.mt{margin:4px 0 0;font-size:13px;color:var(--muted)}.mt b{color:var(--accent);font-size:15px}
+.tl{margin:2px 0 0;font-size:13px}
+.cb{margin:10px 14px 0;background:var(--soft);border-radius:12px;padding:8px 10px}
+.cbh{font-size:12px;font-weight:700;color:var(--accent)}.cbm{font-size:14px;font-weight:600}.cbt{font:700 16px ui-monospace,monospace;color:var(--ink)}
+.ord{margin:8px 14px 0;font:inherit;font-weight:700;padding:10px;border-radius:12px;border:0;background:var(--accent);color:#fff}
+details{margin:8px 14px 0}summary{font-size:13px;font-weight:700;color:var(--muted);cursor:pointer}
+.mn{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}.mn td{border-top:1px solid var(--line);padding:5px 2px;vertical-align:top}
+.mn td small{display:block;color:var(--muted);font-size:11px}.mn td:last-child{text-align:right;white-space:nowrap;font-weight:700;padding-left:8px}
+.tp{font-size:12px;color:var(--muted);margin:6px 0 0}
+.lk{margin:8px 14px 12px;font-size:13px;display:flex;justify-content:space-between}.lk a{color:var(--accent);font-weight:700;text-decoration:none}
+#ov{position:fixed;inset:0;z-index:50;background:#fff;color:#111;display:none;flex-direction:column;padding:24px 20px;overflow:auto}
+#ov.on{display:flex}
+#ov .x{align-self:flex-end;font:inherit;font-size:16px;font-weight:700;border:0;background:#eee;border-radius:10px;padding:8px 14px}
+#ov .shop{font-size:15px;color:#666;margin-top:10px}
+#ov{word-break:normal;overflow-wrap:anywhere;line-break:strict}
+#ov .say{font:700 30px/1.5 "Hiragino Sans","Noto Sans JP",sans-serif;margin:16px 0}
+#ov .ppl{font:700 24px "Hiragino Sans","Noto Sans JP",sans-serif;background:#fde68a;border-radius:12px;padding:10px 14px;align-self:flex-start;margin-top:8px}
+#ov .ko{font-size:14px;color:#555;margin-top:16px;border-top:1px solid #ddd;padding-top:12px}
+#ov .ph2{font:600 18px "Hiragino Sans","Noto Sans JP",sans-serif;margin-top:14px;line-height:1.9}
+.note{font-size:12px;color:var(--muted);margin-top:16px}
+a{color:var(--accent)}
+.tg{margin:0;font-size:12px;font-weight:700;color:var(--accent)}
+.kv{margin:8px 14px 0;border-collapse:collapse;font-size:13px}.kv th{text-align:left;white-space:nowrap;padding:3px 10px 3px 0;color:var(--muted);font-weight:700;vertical-align:top}.kv td{padding:3px 0}
+.fit{margin:8px 14px 0;font-size:13px;font-weight:600;background:var(--soft);border-radius:10px;padding:6px 10px}
+h2{font-size:20px;margin:22px 0 4px;color:var(--ink)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:12px;font-size:14px}.box ol,.box ul{margin:4px 0 0;padding-left:20px}
+nav a{font-size:13px;font-weight:700;text-decoration:none;margin-right:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="eb">NOBORIBETSU · 12.4 (금) · 와쿠와쿠 투어</div>
+ <h1>♨️ 노보리베츠 온천·맛집</h1>
+ <p class="sub">11:40 도착 → 지옥계곡 → 점심 → 당일온천 · 2인 기준 · 별점은 구글 지도</p>
+ <nav><a href="#on">♨️ 당일온천</a><a href="#fd">🍜 맛집</a><a href="#tip">🧼 온천 매너</a></nav>
+</header>
+<div class="box"><b>⏱ 추천 순서 (투어 집합 시간 꼭 확인!)</b><ol>
+ <li><b>11:40</b> 도착 → 지옥계곡 산책 (20~30분, 길이 얼어 미끄러움)</li>
+ <li><b>12:10</b> 점심: 빨리 먹으려면 <b>엔마켄</b>(지옥라멘)이나 <b>아지지만</b>(14시 마감·현금)</li>
+ <li><b>13:00</b> 온천: 시간 넉넉하면 <b>타키모토칸</b>, 짧으면 <b>사기리유</b>(500엔)</li>
+ <li>집합 15분 전에 나오기 · 머리 말릴 시간 챙기기</li></ol></div>
+<div class="bar" style="position:static"><div id="map"></div></div>
+<h2 id="on">♨️ 당일온천 4곳</h2>
+<div class="grid" id="g1">
+<article class="cd"><div class="ph" data-id="ChIJUQ-Tw8NmdV8RePLgOusQ_hE"><span>♨️</span></div><div class="hd"><p class="tg">♨️ 대표 · 지옥계곡 바로 앞</p><h3>다이이치 타키모토칸</h3><p class="jn">第一滝本館</p>
+<p class="mt"><b>★4.3</b> (6,545)</p><p class="tl">노보리베츠에서 가장 유명한 인기 료칸이에요. 탕 종류가 많고 물·탕 관리가 좋아요. 지옥계곡에서 제일 가깝고 지옥계곡이 보여요. 다른 곳보다 비싼 편이에요.</p></div>
+<table class="kv"><tr><th>💴 요금</th><td>약 2,250엔/인 (현장 확인)</td></tr><tr><th>🧺 수건</th><td>무료 제공</td></tr><tr><th>🕐 시간</th><td>9:00~18:00경 (입장 마감 1시간 전)</td></tr></table>
+<p class="fit">✅ 11:40 도착 후 바로 이용 가능</p><p class="lk"><a href="https://maps.app.goo.gl/VKejiKUG4yH9tatK7" target="_blank" rel="noopener">구글 지도 →</a><a href="#" class="onmap" data-i="0">지도에서 보기</a></p></article>
+<article class="cd"><div class="ph" data-id="ChIJP-vTmMZmdV8RMKwQG1grf6w"><span>♨️</span></div><div class="hd"><p class="tg">💰 가장 저렴 · 동네 목욕탕</p><h3>유모토 사기리유 (대중탕)</h3><p class="jn">夢元さぎり湯</p>
+<p class="mt"><b>★4.4</b> (2,127)</p><p class="tl">현지인이 다니는 대중탕이에요. 작지만 유황물이 진하고 사우나도 있어요. 노천탕은 없어요. (리뷰 요약)</p></div>
+<table class="kv"><tr><th>💴 요금</th><td>500엔/인 · 수건·샴푸까지 약 800엔</td></tr><tr><th>🧺 수건</th><td>유료 (수건·샴푸 각각 100~400엔, 드라이기 동전)</td></tr><tr><th>🕐 시간</th><td>9:00~21:00</td></tr></table>
+<p class="fit">✅ 시간 걱정 없음 · 동전 준비</p><p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJP-vTmMZmdV8RMKwQG1grf6w" target="_blank" rel="noopener">구글 지도 →</a><a href="#" class="onmap" data-i="1">지도에서 보기</a></p></article>
+<article class="cd"><div class="ph" data-id="ChIJnSiZScZmdV8Rui-ZB43nN18"><span>♨️</span></div><div class="hd"><p class="tg">🌲 노천탕 분위기 · 사우나</p><h3>노보리베츠 그랜드 호텔</h3><p class="jn">登別グランドホテル</p>
+<p class="mt"><b>★4.1</b> (2,868)</p><p class="tl">노천탕 분위기가 좋고 사우나 시설이 좋아요. 사우나는 홀수 날 여성, 짝수 날 남성이 써요.</p></div>
+<table class="kv"><tr><th>💴 요금</th><td>약 2,000엔/인 (현장 확인)</td></tr><tr><th>🧺 수건</th><td>무료 제공</td></tr><tr><th>🕐 시간</th><td>12:30경~ (현장 확인)</td></tr></table>
+<p class="fit">⚠️ 당일입욕이 낮 12:30쯤 시작 · 오늘(4일, 짝수 날) 사우나는 남성</p><p class="lk"><a href="https://maps.app.goo.gl/pQN9Xyp9BS6pRa6Y6" target="_blank" rel="noopener">구글 지도 →</a><a href="#" class="onmap" data-i="2">지도에서 보기</a></p></article>
+<article class="cd"><div class="ph" data-id="ChIJT2yTFN1mdV8RX-3trFMv5qU"><span>♨️</span></div><div class="hd"><p class="tg">🏞 오유누마 연계 동선</p><h3>노보리베츠 세키스이테이</h3><p class="jn">登別石水亭</p>
+<p class="mt"><b>★3.8</b> (3,746)</p><p class="tl">오유누마를 구경하고 들르기 좋은 동선이에요. 겨울에는 오유누마에 들어갈 수 없으니 동선을 짤 때 주의하세요.</p></div>
+<table class="kv"><tr><th>💴 요금</th><td>약 1,000엔대 (현장 확인)</td></tr><tr><th>🧺 수건</th><td>유료</td></tr><tr><th>🕐 시간</th><td>현장 확인</td></tr></table>
+<p class="fit">⚠️ 온천가 중심에서 약 700m 언덕 위 · 겨울엔 비추천</p><p class="lk"><a href="https://maps.app.goo.gl/K5djgze1tQJ8xnem7" target="_blank" rel="noopener">구글 지도 →</a><a href="#" class="onmap" data-i="3">지도에서 보기</a></p></article>
+</div>
+<h2 id="fd">🍜 맛집 5곳</h2>
+<div class="grid" id="grid">
+<article class="cd"><div class="ph" data-id="ChIJ6Z8DFw1ndV8Rm9fq5a7ZJVg"><span>🍜</span></div><div class="hd"><p class="tg">🍜 라멘</p><h3>엔마켄</h3><p class="jn">閻魔軒</p>
+<p class="mt"><b>★4.4</b> (306) · 🕐11:00~15:00</p><p class="tl">💬 노보리베츠의 시그니처 지옥라멘을 맛볼 수 있는 맛집</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">엔마 라멘 1 + 시오 라멘 1 + 교자 1</div><div class="cbt">약 2,700엔</div></div>
+<button class="ord" type="button" data-i="4">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>엔마(지옥) 라멘<small>閻魔ラーメン</small></td><td>약 1,200엔</td></tr><tr><td>매운 엔마 라멘<small>辛い閻魔ラーメン</small></td><td>약 1,300엔</td></tr><tr><td>시오 라멘<small>塩ラーメン</small></td><td>약 1,000엔</td></tr><tr><td>교자<small>餃子</small></td><td>약 500엔</td></tr></table><p class="tp">💡 한국인에겐 신라면보다 조금 더 매운 정도. 매운 걸 좋아하면 &#x27;辛さ増し(맵게)&#x27;.</p></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJ6Z8DFw1ndV8Rm9fq5a7ZJVg" target="_blank" rel="noopener">구글 지도 →</a><a href="#" class="onmap" data-i="4">지도에서 보기</a></p></article>
+<article class="cd"><div class="ph" data-id="ChIJUQ-Tw8NmdV8RgExKEdSF4A8"><span>🍜</span></div><div class="hd"><p class="tg">🍜 라멘</p><h3>아지지만</h3><p class="jn">味自慢</p>
+<p class="mt"><b>★4.2</b> (243) · 🕐11:30~14:00</p><p class="tl">💬 노부부가 하는 집 · 바지락 같은 시오 국물, 새우완탕멘 강추 (리뷰 요약)</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">시오 라멘 1 + 새우완탕멘 1</div><div class="cbt">약 2,300엔</div></div>
+<button class="ord" type="button" data-i="5">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>시오 라멘<small>塩ラーメン</small></td><td>950엔</td></tr><tr><td>새우완탕멘<small>海老ワンタン麺</small></td><td>메뉴판 확인</td></tr><tr><td>콘버터 라멘<small>コーンバターラーメン</small></td><td>메뉴판 확인</td></tr></table><p class="tp">💡 💴 현금만. 14시에 닫으니 일찍. 밖에서 기다리면 인원 물어보고 안내해 줘요.</p></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJUQ-Tw8NmdV8RgExKEdSF4A8" target="_blank" rel="noopener">구글 지도 →</a><a href="#" class="onmap" data-i="5">지도에서 보기</a></p></article>
+<article class="cd"><div class="ph" data-id="ChIJQ-5LmMZmdV8ROtYKmIg1ieE"><span>🍕</span></div><div class="hd"><p class="tg">🍕 피자</p><h3>피제리아 아스트라</h3><p class="jn">PIZZERIA ASTRA</p>
+<p class="mt"><b>★4.7</b> (1,116) · 🕐11:00~15:00, 17:00~20:00 · 화·수 휴무</p><p class="tl">💬 노보리베츠 숨은 강자 · 와사비 피자가 일품 (화·수 휴무)</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">생와사비 피자 1 + 마르게리타 1</div><div class="cbt">약 4,300엔</div></div>
+<button class="ord" type="button" data-i="6">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>노보리베츠 생와사비 피자<small>登別温泉 生わさびピザ</small></td><td>약 2,500엔</td></tr><tr><td>궁극의 마르게리타<small>究極のマルゲリータ</small></td><td>약 1,800엔</td></tr><tr><td>맥주<small>ビール</small></td><td>약 700엔</td></tr></table><p class="tp">💡 통와사비를 눈앞에서 갈아 줘요. 1인 1피자 분위기. 오늘(금) 영업.</p></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJQ-5LmMZmdV8ROtYKmIg1ieE" target="_blank" rel="noopener">구글 지도 →</a><a href="#" class="onmap" data-i="6">지도에서 보기</a></p></article>
+<article class="cd"><div class="ph" data-id="ChIJm8uz3XJndV8RjL6bOYAwvtI"><span>🍛</span></div><div class="hd"><p class="tg">🍛 수프카레</p><h3>도산코 프린</h3><p class="jn">どさんこぷりん</p>
+<p class="mt"><b>★4.3</b> (598) · 🕐11:00~20:00</p><p class="tl">💬 작은 가게의 수프카레 · 엄청 특별하진 않고 무난 · 푸딩 디저트 유명</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">해물 수프카레 1 + 함박 수프카레 1 + 푸딩 2</div><div class="cbt">약 4,500엔</div></div>
+<button class="ord" type="button" data-i="7">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>해물 수프카레<small>シーフードスープカレー</small></td><td>약 1,800엔</td></tr><tr><td>함박 수프카레<small>ハンバーグスープカレー</small></td><td>약 1,700엔</td></tr><tr><td>푸딩<small>ぷりん</small></td><td>약 500엔</td></tr><tr><td>바스크 치즈케이크<small>バスクチーズケーキ</small></td><td>메뉴판 확인</td></tr></table><p class="tp">💡 QR 주문 · 한국어 되는 직원도 있대요. 매운맛 단계는 2 정도가 무난.</p></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJm8uz3XJndV8RjL6bOYAwvtI" target="_blank" rel="noopener">구글 지도 →</a><a href="#" class="onmap" data-i="7">지도에서 보기</a></p></article>
+<article class="cd"><div class="ph" data-id="ChIJSbLt2HZndV8RdtWDOlZ4RBk"><span>🥩</span></div><div class="hd"><p class="tg">🥩 야키니쿠</p><h3>노보진</h3><p class="jn">北海道BBQ のぼ陣</p>
+<p class="mt"><b>★4</b> (609) · 🕐11:30~21:00</p><p class="tl">💬 많이 붐비지 않고 정말 무난한 야키니쿠 가게</p></div>
+<div class="cb"><div class="cbh">👫 2인 추천 조합</div><div class="cbm">규카츠 1 + 징기스칸 정식 1</div><div class="cbt">약 5,000~6,000엔</div></div>
+<button class="ord" type="button" data-i="8">🗣 직원에게 보여주기 (일본어 주문)</button>
+<details><summary>메뉴·가격 보기</summary><table class="mn"><tr><td>규카츠 (개인 화로에 구워 먹기)<small>牛カツ</small></td><td>메뉴판 확인</td></tr><tr><td>징기스칸 정식<small>ジンギスカン定食</small></td><td>메뉴판 확인</td></tr><tr><td>장어덮밥<small>うな丼</small></td><td>메뉴판 확인</td></tr></table><p class="tp">💡 키오스크 결제. 리뷰상 가격은 조금 센 편. 2층 · 대기는 계단에서.</p></details>
+<p class="lk"><a href="https://www.google.com/maps/place/?q=place_id:ChIJSbLt2HZndV8RdtWDOlZ4RBk" target="_blank" rel="noopener">구글 지도 →</a><a href="#" class="onmap" data-i="8">지도에서 보기</a></p></article>
+</div>
+<div class="box" id="tip"><b>🧼 온천 매너·준비물</b><ul>
+ <li>탕에 들어가기 전에 몸을 씻어요. 작은 수건은 탕에 담그지 말고 머리 위에.</li>
+ <li>탈의실부터 사진 촬영 금지. 문신이 있으면 입장을 거절당할 수 있어요(가리는 패치 준비).</li>
+ <li>동전(100엔·10엔): 사물함·드라이기에 필요해요.</li>
+ <li>유황 온천이라 은 액세서리는 빼 두세요(검게 변해요).</li>
+ <li>밖은 영하라 나와서 머리를 꼭 말리고 모자 쓰기.</li></ul></div>
+<p class="note">요금·시간은 리뷰·안내 기준이라 바뀌었을 수 있어요. 한줄평은 직접 정리해 주신 내용이고, 아지지만·사기리유는 구글 리뷰 요약이에요.</p>
+</div>
+<div id="ov"><button class="x" id="ovx" type="button">✕ 닫기</button><div class="shop" id="ovs"></div><div class="ppl">2名です</div><div class="say" id="ovo"></div>
+<div class="ph2">お会計お願いします。<br><small>(계산해 주세요)</small></div><div class="ko" id="ovk"></div></div>
+<script>
+var D=[{"n": "다이이치 타키모토칸", "ll": [42.49475, 141.14451], "e": "♨️", "s": "약 2,250엔/인 (현장 확인)"}, {"n": "유모토 사기리유 (대중탕)", "ll": [42.49228, 141.14309], "e": "♨️", "s": "500엔/인 · 수건·샴푸까지 약 800엔"}, {"n": "노보리베츠 그랜드 호텔", "ll": [42.49195, 141.14187], "e": "♨️", "s": "약 2,000엔/인 (현장 확인)"}, {"n": "노보리베츠 세키스이테이", "ll": [42.4998, 141.14172], "e": "♨️", "s": "약 1,000엔대 (현장 확인)"}, {"n": "엔마켄", "ll": [42.49383, 141.1433], "e": "🍜", "s": "엔마 라멘 1 + 시오 라멘 1 + 교자 1 · 약 2,700엔", "j": "閻魔軒", "o": "閻魔ラーメンを1つ、塩ラーメンを1つ、餃子を1つお願いします。", "combo": "엔마 라멘 1 + 시오 라멘 1 + 교자 1", "total": "약 2,700엔"}, {"n": "아지지만", "ll": [42.49409, 141.14352], "e": "🍜", "s": "시오 라멘 1 + 새우완탕멘 1 · 약 2,300엔", "j": "味自慢", "o": "塩ラーメンを1つと、海老ワンタン麺を1つお願いします。", "combo": "시오 라멘 1 + 새우완탕멘 1", "total": "약 2,300엔"}, {"n": "피제리아 아스트라", "ll": [42.4928, 141.14294], "e": "🍕", "s": "생와사비 피자 1 + 마르게리타 1 · 약 4,300엔", "j": "PIZZERIA ASTRA", "o": "生わさびピザを1つと、マルゲリータを1つお願いします。", "combo": "생와사비 피자 1 + 마르게리타 1", "total": "약 4,300엔"}, {"n": "도산코 프린", "ll": [42.49426, 141.14365], "e": "🍛", "s": "해물 수프카레 1 + 함박 수프카레 1 + 푸딩 2 · 약 4,500엔", "j": "どさんこぷりん", "o": "シーフードスープカレーを1つ、ハンバーグスープカレーを1つ、ぷりんを2つお願いします。", "combo": "해물 수프카레 1 + 함박 수프카레 1 + 푸딩 2", "total": "약 4,500엔"}, {"n": "노보진", "ll": [42.4944, 141.14378], "e": "🥩", "s": "규카츠 1 + 징기스칸 정식 1 · 약 5,000~6,000엔", "j": "北海道BBQ のぼ陣", "o": "牛カツを1つと、ジンギスカン定食を1つお願いします。", "combo": "규카츠 1 + 징기스칸 정식 1", "total": "약 5,000~6,000엔"}],gm=null,mk=[],iw=null;
+function openOrder(i){var d=D[i];document.getElementById("ovs").textContent=d.j+"  ("+d.n+")";document.getElementById("ovo").textContent=d.o;
+ document.getElementById("ovk").textContent="한국어: "+d.combo+" · 예상 "+d.total;document.getElementById("ov").className="on";try{history.pushState({ov:1},"")}catch(e){}}
+function closeOrder(){document.getElementById("ov").className=""}
+document.getElementById("ovx").onclick=function(){closeOrder();try{history.back()}catch(e){}};
+window.onpopstate=closeOrder;
+document.body.onclick=function(e){var t=e.target;
+ if(t.className==="ord"){openOrder(+t.getAttribute("data-i"))}
+ else if(t.className==="onmap"){e.preventDefault();var i=+t.getAttribute("data-i");if(gm&&mk[i]){gm.panTo(mk[i].getPosition());gm.setZoom(18);google.maps.event.trigger(mk[i],"click")}window.scrollTo(0,document.getElementById("map").offsetTop-10)}};
+function __ngl(){var g=google.maps;gm=new g.Map(document.getElementById("map"),{center:{lat:42.4940,lng:141.1435},zoom:16,gestureHandling:"greedy",mapTypeControl:false,streetViewControl:false,fullscreenControl:false,clickableIcons:false});
+ iw=new g.InfoWindow();var b=new g.LatLngBounds();
+ D.forEach(function(d,i){var m=new g.Marker({map:gm,position:{lat:d.ll[0],lng:d.ll[1]},icon:{path:g.SymbolPath.CIRCLE,scale:0},label:{text:d.e,fontSize:"22px"},title:d.n});mk.push(m);b.extend(m.getPosition());
+  m.addListener("click",function(){var el=document.createElement("div");el.style.cssText="color:#222;font-size:13px;max-width:210px";var t=document.createElement("b");t.textContent=d.n;el.appendChild(t);el.appendChild(document.createElement("br"));el.appendChild(document.createTextNode(d.s));iw.setContent(el);iw.open(gm,m)})});
+ var hell=new g.Marker({map:gm,position:{lat:42.4966,lng:141.1478},icon:{path:g.SymbolPath.CIRCLE,scale:0},label:{text:"👹",fontSize:"24px"},title:"지옥계곡"});b.extend(hell.getPosition());
+ hell.addListener("click",function(){iw.setContent("지옥계곡 (地獄谷) 전망대");iw.open(gm,hell)});
+ gm.fitBounds(b,20);
+ try{g.importLibrary("places").then(function(l){var ph=document.querySelectorAll(".ph");for(var i=0;i<ph.length;i++)(function(el){try{var p=new l.Place({id:el.getAttribute("data-id")});p.fetchFields({fields:["photos"]}).then(function(){var x=(p.photos||[])[0];if(!x)return;
+  var im=document.createElement("img");im.alt="";im.loading="lazy";im.src=x.getURI({maxWidth:600});el.appendChild(im);var a=(x.authorAttributions||[])[0];if(a){var s=document.createElement("small");s.textContent="📷 "+a.displayName+" · Google";el.appendChild(s)}})["catch"](function(){})}catch(e){}})(ph[i])})}catch(e){}}
+</script>
+<script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAA9EFrNWCj6KPlz1Rna_ab950MeYht1uo&callback=__ngl&loading=async&language=ko&region=JP"></script>
+</body>
+</html>
